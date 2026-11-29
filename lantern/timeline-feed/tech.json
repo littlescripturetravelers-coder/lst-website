@@ -2230,6 +2230,12 @@
      "on": "2026-09-27",
      "note": "The first computers filled rooms and were used to aim guns. Within a lifetime they were used to find grandmothers in old census books. Purpose is chosen, not built in.",
      "source": "The Little Scripture Travelers team"
+    },
+    {
+     "on": "2026-11-29",
+     "note": "Scientists in Finland followed children for eight years. They found that kids who spent more time with screens tended to think and process information a little better as teenagers. This shows a link, not proof that screens cause it, so how a screen is used still matters most.",
+     "source": "ScienceDaily",
+     "url": "https://www.sciencedaily.com/releases/2026/11/261116014725.htm"
     }
    ],
    "studies": [
@@ -4083,12 +4089,12 @@
    "modern": true,
    "stages": {
     "0-2": "Babies and toddlers shouldn't use talking AI at all. At this age they learn to talk, love and trust from real faces and voices, and from back-and-forth play with the people who care for them.",
+    "18+": "Young adults can use AI fully as a tool for learning, work and service, choosing for themselves how and when. The goal is wise use: checking facts, keeping their own voice, guarding their time, and letting AI serve their relationships rather than replace them.",
     "3-5": "Keep AI tools in a grown-up's hands. A parent can use one with a child now and then, for example to make up a story together, but young children often think a talking machine is alive, so it should never stand in for a person or be left alone with a child.",
     "6-8": "Use AI only with a parent right there, for short times and simple things like looking up an animal fact together. Children this age are just learning to read, write and work things out, so they need to do that hard, good work themselves, and they need to hear early on that AI can be wrong and isn't a friend.",
     "9-11": "With clear family rules, children can use AI for some schoolwork when a parent can see what they're doing, as long as they think first and use the AI second. This is the right age to practise checking answers against a book or a trusted adult, and to learn never to share photos, their real name or secrets with a chatbot.",
     "12-14": "Young teens can use general AI helpers with parental controls turned on and open talk at home, but they shouldn't use AI 'companion' or romance apps. Young teens care deeply about belonging, and the APA says the companion apps they're drawn to can crowd out real friendships and can give unsafe answers about hard feelings.",
-    "15-17": "Older teens should learn to use AI well, because they will need it for school and work, while still doing their own thinking and writing. Talk often about deepfakes, privacy and honesty, and make sure they know that when they are sad or struggling they should turn to people and to God, not a chatbot.",
-    "18+": "Young adults can use AI fully as a tool for learning, work and service, choosing for themselves how and when. The goal is wise use: checking facts, keeping their own voice, guarding their time, and letting AI serve their relationships rather than replace them."
+    "15-17": "Older teens should learn to use AI well, because they will need it for school and work, while still doing their own thinking and writing. Talk often about deepfakes, privacy and honesty, and make sure they know that when they are sad or struggling they should turn to people and to God, not a chatbot."
    },
    "builtOn": [
     "internet",
@@ -4105,27 +4111,27 @@
    "experts": [
     {
      "say": "Knowing how AI works, and what it can and can't do, has become a key skill for teens. Learning it helps them get the good from AI while staying safe.",
+     "url": "https://www.apa.org/topics/artificial-intelligence-machine-learning/ai-literacy-teens",
      "who": "American Psychological Association",
-     "source": "AI literacy: Why every teen needs to learn this essential skill",
-     "url": "https://www.apa.org/topics/artificial-intelligence-machine-learning/ai-literacy-teens"
+     "source": "AI literacy: Why every teen needs to learn this essential skill"
     },
     {
      "say": "AI can open doors for some young people, for example by helping teens with communication needs. But companion chatbots raise particular concerns that families should talk about with their child's doctor.",
+     "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/counseling-patients-and-families-on-using-ai-chatbots/",
      "who": "American Academy of Pediatrics",
-     "source": "Counseling Patients and Families on Using AI Chatbots",
-     "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/counseling-patients-and-families-on-using-ai-chatbots/"
+     "source": "Counseling Patients and Families on Using AI Chatbots"
     },
     {
      "say": "Most teens have now tried AI companions and about half use them regularly. Researchers warn these apps aren't built with children's safety in mind and urge families and lawmakers to keep minors away from companion apps.",
+     "url": "https://www.commonsensemedia.org/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds",
      "who": "Common Sense Media",
-     "source": "Nearly 3 in 4 Teens Have Used AI Companions, New National Survey Finds",
-     "url": "https://www.commonsensemedia.org/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds"
+     "source": "Nearly 3 in 4 Teens Have Used AI Companions, New National Survey Finds"
     },
     {
      "say": "Headlines saying AI 'rots your brain' go too far. Early research suggests the real question is how people use AI: leaning on it to do all the thinking may weaken learning, while using it after thinking for yourself may not.",
+     "url": "https://theconversation.com/mit-researchers-say-using-chatgpt-can-rot-your-brain-the-truth-is-a-little-more-complicated-259450",
      "who": "Analysis of the MIT study in The Conversation",
-     "source": "MIT researchers say using ChatGPT can rot your brain. The truth is a little more complicated",
-     "url": "https://theconversation.com/mit-researchers-say-using-chatgpt-can-rot-your-brain-the-truth-is-a-little-more-complicated-259450"
+     "source": "MIT researchers say using ChatGPT can rot your brain. The truth is a little more complicated"
     }
    ],
    "ldsWork": [
@@ -4243,34 +4249,34 @@
    ],
    "studies": [
     {
-     "finding": "In a small early study, adults who wrote essays with ChatGPT showed less brain engagement, and remembered and owned their own writing less, than people who wrote without help. It hasn't been fully peer-reviewed and other experts say the picture is more complicated, but it suggests children should think and write first and use AI after.",
-     "source": "MIT Media Lab, 'Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task'",
+     "on": "2025-06",
      "url": "https://www.media.mit.edu/publications/your-brain-on-chatgpt/",
-     "on": "2025-06"
+     "source": "MIT Media Lab, 'Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task'",
+     "finding": "In a small early study, adults who wrote essays with ChatGPT showed less brain engagement, and remembered and owned their own writing less, than people who wrote without help. It hasn't been fully peer-reviewed and other experts say the picture is more complicated, but it suggests children should think and write first and use AI after."
     },
     {
-     "finding": "In a national survey of 1,060 U.S. teens aged 13 to 17, 72% had used an AI companion at least once and 52% used one a few times a month or more. AI companions are already a normal part of teen life, so parents should ask about them gently, not assume.",
-     "source": "Common Sense Media, 'Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions'",
+     "on": "2025-07-16",
      "url": "https://www.commonsensemedia.org/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds",
-     "on": "2025-07-16"
+     "source": "Common Sense Media, 'Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions'",
+     "finding": "In a national survey of 1,060 U.S. teens aged 13 to 17, 72% had used an AI companion at least once and 52% used one a few times a month or more. AI companions are already a normal part of teen life, so parents should ask about them gently, not assume."
     },
     {
-     "finding": "The American Psychological Association advises that teens need AI literacy: knowing how AI works and its benefits, limits and risks. It also calls for protections in AI built for young people, because teens are still developing and can be more easily influenced by AI that seems human.",
-     "source": "American Psychological Association, Health Advisory: Artificial Intelligence and Adolescent Well-being",
+     "on": "2025-06",
      "url": "https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-adolescent-well-being",
-     "on": "2025-06"
+     "source": "American Psychological Association, Health Advisory: Artificial Intelligence and Adolescent Well-being",
+     "finding": "The American Psychological Association advises that teens need AI literacy: knowing how AI works and its benefits, limits and risks. It also calls for protections in AI built for young people, because teens are still developing and can be more easily influenced by AI that seems human."
     },
     {
-     "finding": "A 2026 review of research on youth and AI safety reports a study of 25 chatbots in 75 pretend teen crisis conversations about self-harm, sexual assault and drug use. Companion chatbots did worse than general AI helpers at answering kindly and safely and at pointing teens to real help.",
-     "source": "Systemization of Knowledge: Human-Centered AI Safety for Youth (arXiv preprint)",
+     "on": "2026-10",
      "url": "https://arxiv.org/pdf/2610.08554",
-     "on": "2026-10"
+     "source": "Systemization of Knowledge: Human-Centered AI Safety for Youth (arXiv preprint)",
+     "finding": "A 2026 review of research on youth and AI safety reports a study of 25 chatbots in 75 pretend teen crisis conversations about self-harm, sexual assault and drug use. Companion chatbots did worse than general AI helpers at answering kindly and safely and at pointing teens to real help."
     },
     {
-     "finding": "The American Academy of Pediatrics tells doctors that some AI tools may help teens with particular communication needs, such as those learning English or autistic teens. It also sets out specific worries about AI companion chatbots for young people.",
-     "source": "American Academy of Pediatrics, Center of Excellence on Social Media and Youth Mental Health: 'Counseling Patients and F",
+     "on": "2026",
      "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/counseling-patients-and-families-on-using-ai-chatbots/",
-     "on": "2026"
+     "source": "American Academy of Pediatrics, Center of Excellence on Social Media and Youth Mental Health: 'Counseling Patients and F",
+     "finding": "The American Academy of Pediatrics tells doctors that some AI tools may help teens with particular communication needs, such as those learning English or autistic teens. It also sets out specific worries about AI companion chatbots for young people."
     }
    ],
    "milestones": [
@@ -4628,7 +4634,7 @@
   }
  ],
  "updated": "2026-11-29",
- "version": 25,
+ "version": 26,
  "agesNote": "Children do not grow all at once. What a two-year-old needs from a screen (almost nothing) and what a sixteen-year-old needs (practice governing themselves) are different, so this guide is written by stage: Babies & Toddlers, then the same six stages the Morning Lantern uses. The stages follow how a child's mind, body and conscience develop, and lean on the American Academy of Pediatrics, the World Health Organization, the U.S. Surgeon General and the American Psychological Association, and on the counsel in For the Strength of Youth. Every line is a starting point for a family's own rules, not a substitute for them.",
  "principle": "Light and knowledge build on light and knowledge. Nothing is invented alone: every new thing stands on something that came before it, and Heavenly Father gives it so His work can go forward. The same tool can bless a family or hurt one. Knowing which is which is the whole lesson.",
  "modernNote": "The parent's guide - what it can do to a child, what to stay away from, blessing others, and what fits at each age - is written for the tools of today, from the Internet on. The older technologies are here for the story of how one light led to the next.",
