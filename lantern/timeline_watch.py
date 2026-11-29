@@ -171,7 +171,13 @@ def slug(s):
     return s[:40] or "item"
 
 def clean_str(v, n=600):
-    return re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+    """Too long is cut at the last whole sentence (or word) that fits, never in the middle of a word (29 Nov 2026: "Membe")."""
+    t = re.sub(r"\s+", " ", str(v or "")).strip()
+    if len(t) <= n: return t
+    cut = t[:n]; end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    if end >= n // 2: return cut[:end + 1]
+    sp = cut.rfind(" ")
+    return (cut[:sp] if sp > 0 else cut).rstrip(",;:") + "..."
 
 def clean_list(v, n=6, m=220):
     if not isinstance(v, list): return []
