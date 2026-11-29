@@ -246,6 +246,9 @@ def run_deep(body):
     items = [x for x in body.get("items", []) if isinstance(x, dict) and x.get("id")]
     due = sorted([x for x in items if not x.get("deep_on") or x.get("deep_on") < (datetime.date.today() - datetime.timedelta(days=45)).isoformat()],
                  key=lambda x: (x.get("deep_on") or "", -int(bool(x.get("modern")))))[:DEEP_PER_RUN]
+    only = [x.strip() for x in (os.environ.get("DEEP_ONLY") or "").split(",") if x.strip()]
+    if only:  # a card asked for by hand (Levi, 29 Nov 2026: finish the AI card), whatever its date
+        due = [x for x in items if x["id"] in only]
     instructions = ("You write the parent's guide in a family guide called Technology for Good, for parents raising children in faith. " + TEXT_RULES +
         " Be accurate and current: rest every claim about effects on children on research or on the guidance of bodies such as the American "
         "Academy of Pediatrics, the World Health Organization, the U.S. Surgeon General, the American Psychological Association, peer-reviewed "
@@ -287,7 +290,10 @@ def run_deep(body):
         if len(stages) < 5 or not studies:
             print("deep:", it["id"], "answer too thin, kept the old guide"); continue
         it["stages"] = stages; it["studies"] = studies; it["experts"] = experts
-        it["future"] = clean_list(ans.get("future"), 4, 220); it["work"] = clean_list(ans.get("work"), 4, 260); it["ldsWork"] = clean_list(ans.get("ldsWork"), 3, 260)
+        # an empty part of a new answer never wipes out what the card already had
+        for k, n, w in (("future", 4, 220), ("work", 4, 260), ("ldsWork", 3, 260)):
+            v = clean_list(ans.get(k), n, w)
+            if v or not it.get(k): it[k] = v
         it["deep_on"] = TODAY; done += 1
         print("deep:", it["id"], "written:", len(stages), "stages,", len(studies), "studies,", len(experts), "experts")
     print("deep: %d cards" % done)
