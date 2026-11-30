@@ -179,6 +179,21 @@ def clean_str(v, n=600):
     sp = cut.rfind(" ")
     return (cut[:sp] if sp > 0 else cut).rstrip(",;:") + "..."
 
+EVENT_STOP = {"with","from","that","this","their","they","about","after","into","over","more","than","have","what","when","where","which","will","first","new","news","children","child","kids","teens"}
+def _event_words(t):
+    w = set(re.findall(r"[a-z]{4,}", str(t or "").lower())) - EVENT_STOP
+    return {x[:-1] if x.endswith("s") and len(x) > 4 else x for x in w}
+def same_event(a, b):
+    """Two milestones are one event when their titles share at least half their words (a word of four letters or
+    more, plural or not) and their dates are within three weeks of each other."""
+    wa, wb = _event_words(a.get("t")), _event_words(b.get("t"))
+    if not wa or not wb or len(wa & wb) < 2 or len(wa & wb) / min(len(wa), len(wb)) < 0.5: return False
+    try:
+        da = datetime.date.fromisoformat(str(a.get("on"))[:10]); db = datetime.date.fromisoformat(str(b.get("on"))[:10])
+        return abs((da - db).days) <= 21
+    except Exception:
+        return True
+
 def clean_list(v, n=6, m=220):
     if not isinstance(v, list): return []
     return [clean_str(x, m) for x in v if clean_str(x, m)][:n]
@@ -203,10 +218,12 @@ def run_tech(body):
               "learned (one note with on, note, source, url). If nothing truly new, new_items is [].\n"
               "3. MILESTONES: the most important new milestones in roughly the last 30 days for any technology in the list, above all "
               "AI (a major new model or ability, a first in law or regulation, a new risk for children, a big adoption in schools or homes). "
+              "Milestones already listed (never give one of these again, even from another source): %s. "
               "At most 3, each a real dated event with a source: tech (id from the list), on (YYYY-MM-DD), t (a short title), de (1-2 plain "
               "sentences), source, url. If none, milestones is [].\n\n"
               "Answer with JSON only, exactly: {\"notes\":[{\"tech\":\"id\",\"on\":\"YYYY-MM-DD\",\"note\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}],"
-              "\"new_items\":[{...}],\"milestones\":[{\"tech\":\"id\",\"on\":\"YYYY-MM-DD\",\"t\":\"...\",\"de\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}]}") % (TODAY, listing)
+              "\"new_items\":[{...}],\"milestones\":[{\"tech\":\"id\",\"on\":\"YYYY-MM-DD\",\"t\":\"...\",\"de\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}]}") % (TODAY, listing,
+              "; ".join("%s (%s)" % (x.get("t"), x.get("on")) for it2 in items for x in (it2.get("milestones") or [])[-12:]) or "none yet")
     ans = ask(instructions, prompt)
     added_notes = 0; added_items = 0
     for n in [x for x in (ans.get("notes") or []) if isinstance(x, dict)][:5]:
@@ -235,12 +252,16 @@ def run_tech(body):
         if card["what"] and card["good"] and card["dangers"]:
             items.append(card); ids.append(nid); added_items += 1
     added_ms = 0
+    every_ms = [x for it2 in items for x in (it2.get("milestones") or [])]
     for m in [x for x in (ans.get("milestones") or []) if isinstance(x, dict)][:3]:
         it = next((x for x in items if x["id"] == str(m.get("tech", ""))), None)
         url = clean_str(m.get("url"), 300); t = clean_str(m.get("t"), 90); on = clean_str(m.get("on"), 10)
         if not it or not t or not re.match(r"^https?://", url) or not re.match(r"^\d{4}-\d{2}-\d{2}$", on): continue
-        if any(x.get("url") == url or x.get("t") == t for x in it.get("milestones", [])): continue
-        it.setdefault("milestones", []).append({"on": on, "t": t, "de": clean_str(m.get("de"), 400), "source": clean_str(m.get("source"), 120) or "source", "url": url, "added": TODAY})
+        # the same news told by another paper, or filed under another technology, is the same milestone (30 Nov 2026:
+        # New York's chatbot-toy ban came in four times)
+        if any(x.get("url") == url or x.get("t") == t or same_event(x, {"t": t, "on": on}) for x in every_ms): continue
+        ms = {"on": on, "t": t, "de": clean_str(m.get("de"), 400), "source": clean_str(m.get("source"), 120) or "source", "url": url, "added": TODAY}
+        it.setdefault("milestones", []).append(ms); every_ms.append(ms)
         added_ms += 1
     print("tech: %d notes, %d new technologies, %d milestones" % (added_notes, added_items, added_ms))
     return added_notes + added_items + added_ms
