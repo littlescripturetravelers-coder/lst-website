@@ -4104,3 +4104,33 @@ html[data-theme="light"] .member-bar { background: transparent; }
 /* the last two menus open toward the left so they never run off the screen */
 .main-nav li.nav-inside .nav-dropdown-panel,
 .main-nav li.has-dropdown:last-child .nav-dropdown-panel { left: auto !important; right: 0 !important; }
+
+/* ============================================================
+   PAGE MARGIN — My Account, Settings, "Page margins" (Levi, 1 Dec 2026)
+   html[data-margin] set from <head> by js/lst-theme.js (lst_margin).
+   Narrow = less room at the sides (the words take more of the screen);
+   Wide = more room at the sides. Standard changes nothing. The header,
+   the member pages' bands and the footer still run edge to edge; only the
+   column the words sit in gets wider or slimmer. Phones are left alone.
+   ============================================================ */
+@media (min-width: 700px) {
+  /* The column the words sit in: a block straight inside one of the page's full-width bands. */
+  /* NARROW: that column may grow to nearly the whole screen */
+  html[data-margin="narrow"] :is(body, main, .sa) > :is(section, article, aside, div, header:not(.site-header)) > :is(div, article):not(.stars):not([aria-hidden="true"]),
+  html[data-margin="narrow"] :is(.container:not(.footer-inner), .mp-in, .mp-hero-in, .legal-wrap, .sa .wrap) {
+    max-width: min(1520px, 94vw) !important; }
+  html[data-margin="narrow"] :is(p, li) { max-width: 92ch; }
+  html[data-margin="narrow"] .tl-page #lst-tonight { max-width: min(960px, 94vw); }
+
+  /* WIDE: that column keeps its place but gets more room at each side */
+  html[data-margin="wide"] :is(body, main, .sa) > :is(section, article, aside, div, header:not(.site-header)) > :is(div, article):not(.stars):not([aria-hidden="true"]) {
+    padding-left: clamp(16px, 8vw, 200px) !important; padding-right: clamp(16px, 8vw, 200px) !important; box-sizing: border-box; }
+  html[data-margin="wide"] .tl-page #lst-tonight { max-width: 560px; }
+}
+/* the three choices' little pictures: a page with its margins */
+.mg .mg-ico { width: 26px; height: 20px; border-radius: 4px; background: var(--fill-06); border: 1.5px solid var(--edge-22); display: inline-flex; justify-content: center; align-items: stretch; padding: 3px 0; }
+.mg .mg-ico i { display: block; background: var(--gold, #F5C518); border-radius: 2px; opacity: .85; }
+.mg-narrow .mg-ico i { width: 20px; }
+.mg-standard .mg-ico i { width: 14px; }
+.mg-wide .mg-ico i { width: 8px; }
+@media (min-width: 700px) { html[data-margin="wide"] .legal-wrap { padding-left: clamp(16px, 8vw, 200px) !important; padding-right: clamp(16px, 8vw, 200px) !important; } }
