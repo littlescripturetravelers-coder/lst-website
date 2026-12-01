@@ -2135,3 +2135,9 @@ this look on their own. (Song-leader sheets and Primary songs are PDFs Levi adds
   wrong half the year).
 - ⚠️ Not yet done (part 2): one-row header (member bar), footer restyle, Our Story trim, outdated
   "A change for our families" email banner, index-default/index-july still on the old hero copy.
+
+## 44. Brand refresh, part 2: the header (1 Dec 2026)
+- **Promotional banner removed** ("A change for our families…", `.app-move-banner`) from every page — Levi: it had run long enough.
+- **New logo in the header**: `images/logo-travelers.webp` (the circular four-Travelers badge, transparent, no white plate). The wordmark in it reads "Scripture Travelers", so the header keeps the text "Little Scripture Travelers" beside it.
+- **Top row restyled** (brand-refresh header block at the foot of style.css): Nunito links, compact white dropdown cards under each item instead of the full-width panel, gold pill button. **Bottom row kept**: the member bar ("Inside your subscription" — The Morning Lantern first, in gold, then the rest).
+- **Bug fixed**: "My Account" in the top row had no `has-dropdown` class on 55 pages, so its dropdown (My Account / Lantern Archive / How to Cancel) never opened.

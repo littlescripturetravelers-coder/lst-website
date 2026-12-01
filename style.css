@@ -3924,3 +3924,39 @@ html[data-theme="light"] .bs-art {
 }
 /* the sky is drawn, not photographed: no stretching, no blur */
 .lst-sky-bg { background-image: var(--lst-sky) !important; background-size: auto !important; background-repeat: no-repeat !important; }
+
+/* ── BRAND REFRESH: header (Dec 2026) ─────────────────────────────
+   Top row: logo, navigation with compact dropdown cards, the one gold
+   button. Bottom row: the member bar (what's inside the subscription).
+   The old promotional banner above the header is gone. */
+.site-header { background: rgba(18,31,69,.9); border-bottom: 1px solid var(--edge-08); }
+html[data-theme="light"] .site-header { background: rgba(255,255,255,.92); }
+.logo-mark img { width:56px; height:auto; border-radius:0 !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+.logo-name { font-weight:700; font-size:.95rem; }
+.main-nav ul { gap: .25rem; }
+.main-nav a { font-family: var(--font-body, Nunito, sans-serif); font-weight:700; font-size:.92rem; color: var(--ink-78); }
+.main-nav li.has-dropdown { position: relative; }
+.main-nav li.has-dropdown > a { padding:.55rem .65rem; border-radius:10px; }
+.main-nav li.has-dropdown > a:hover,
+.main-nav li.has-dropdown.open > a { color: var(--ink); background: var(--fill-06); }
+.nav-dropdown-panel {
+  position: absolute !important; top: calc(100% + 6px) !important; left: 0 !important; right: auto !important;
+  width: 300px; padding: .5rem; background: #fff; border: 0; border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.3); opacity: 0; transform: translateY(6px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+}
+.main-nav li.has-dropdown.open .nav-dropdown-panel { opacity: 1; transform: none; }
+.nav-dropdown-inner { display: block; max-width: none; padding: 0; }
+.nav-dropdown-item { padding: .6rem .8rem; border-radius: 10px; }
+.nav-dropdown-item:hover, .nav-dropdown-item:focus { background: #EEF2FB; }
+.nav-dropdown-item-title { font-family: var(--font-body, Nunito, sans-serif); font-weight: 800; font-size: .95rem; color: #1B2D5F; margin-bottom: .1rem; }
+.nav-dropdown-item-desc { font-size: .78rem; color: #5a6688; }
+.nav-cta { border-radius: 999px; }
+/* bottom row: the Morning Lantern and everything inside the subscription */
+.member-bar { background: rgba(12,22,52,.92); border-top: 1px solid var(--edge-08); }
+html[data-theme="light"] .member-bar { background: #F4F6FB; }
+.member-bar-label { font-family: var(--font-body, Nunito, sans-serif); font-weight: 800; opacity: 1; color: var(--gold-ink); }
+.member-bar a { font-family: var(--font-body, Nunito, sans-serif); color: var(--ink-78); }
+.member-bar a:first-of-type { color: var(--gold-ink); }
+.logo-name { line-height: 1.15; }
+.logo-text { display:flex; flex-direction:column; justify-content:center; }
