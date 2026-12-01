@@ -2141,3 +2141,13 @@ this look on their own. (Song-leader sheets and Primary songs are PDFs Levi adds
 - **New logo in the header**: `images/logo-travelers.webp` (the circular four-Travelers badge, transparent, no white plate). The wordmark in it reads "Scripture Travelers", so the header keeps the text "Little Scripture Travelers" beside it.
 - **Top row restyled** (brand-refresh header block at the foot of style.css): Nunito links, compact white dropdown cards under each item instead of the full-width panel, gold pill button. **Bottom row kept**: the member bar ("Inside your subscription" — The Morning Lantern first, in gold, then the rest).
 - **Bug fixed**: "My Account" in the top row had no `has-dropdown` class on 55 pages, so its dropdown (My Account / Lantern Archive / How to Cancel) never opened.
+
+## 45. The five-part night (1 Dec 2026)
+Levi confirmed the parts of every nightly story: Story · Live It (Scripture Traveler of the Night) · Feel It
+(a feeling moment with the Five Stones) · Remember It ("Remember This") · Share It (A Parent's Heart prompt →
+the parent's own story and testimony). The lullaby closes the night. Home page `#a-night` shows the five
+parts, Levi's adaptable routine (app reminder → start tonight's song → teeth + child picks pajamas → own copy
+of the scriptures open beside the story → the five parts → lullaby) and his founder note (8 months with his
+girls; not always perfect). our-story.html's mission line uses the same names. ⚠️ books.html still
+describes the PRINTED book's four pages (Anchor, Story, Feel It · Remember It, Parent Connection); that is
+the page layout, not the rhythm, so it was left alone.

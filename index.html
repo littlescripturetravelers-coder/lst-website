@@ -464,6 +464,30 @@
     @media (max-width: 900px) { .tn-grid { grid-template-columns:1fr; } .lx { grid-template-columns:1fr; gap:2rem; } }
     @media (prefers-reduced-motion: reduce) { .lx-card.is-new { animation:none; } }
   </style>
+
+  <style>
+    /* A NIGHT WITH LST (Dec 2026) — theme tokens only, so all three themes read. */
+    .a-night { background: var(--page-2); }
+    .an-parts { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:1rem; padding:0; margin:0 0 3rem; }
+    .an-parts li { background:var(--fill-06); border:1px solid var(--edge-12); border-radius:20px; padding:1.25rem; }
+    .an-n { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--gold); color:var(--on-gold); font-weight:800; margin-bottom:.75rem; }
+    .an-parts h3 { font-family:var(--font-display); font-size:1.15rem; color:var(--ink); margin:0 0 .35rem; }
+    .an-parts p { font-size:.95rem; color:var(--ink-78); margin:0; }
+    .an-wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:start; }
+    .an-routine { background:var(--fill-04); border:1px solid var(--edge-12); border-radius:22px; padding:1.75rem; }
+    .an-h { font-family:var(--font-display); font-size:1.35rem; color:var(--ink); margin:0 0 1rem; }
+    .an-steps { margin:0; padding-left:1.25rem; display:grid; gap:.7rem; }
+    .an-steps li { color:var(--ink-78); }
+    .an-steps strong { color:var(--ink); }
+    .an-fine { margin:1rem 0 0; font-size:.9rem; color:var(--ink-62); }
+    .an-note { margin:0; background:var(--surface); border:1px solid var(--gold); border-radius:22px; padding:1.75rem; }
+    .an-kicker { font-weight:800; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-ink); }
+    .an-note blockquote { margin:.75rem 0 1rem; font-style:normal; }
+    .an-note blockquote p { color:var(--ink-85); margin:0 0 .75rem; font-size:1.05rem; line-height:1.6; }
+    .an-note figcaption { font-weight:800; color:var(--ink); }
+    @media (max-width: 1000px) { .an-parts { grid-template-columns:1fr 1fr; } .an-wrap { grid-template-columns:1fr; } }
+    @media (max-width: 560px) { .an-parts { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
 <script>
@@ -1162,6 +1186,52 @@
             <div class="lx-cards" role="tabpanel" data-lx="cards"></div>
             <div class="lx-foot">The opening of each card is shown. Subscribers read every card in full, every morning.</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── A NIGHT WITH LST (Dec 2026): the five-part rhythm, an adaptable
+         bedtime routine, and Levi's own note. Five parts confirmed by Levi
+         1 Dec 2026: Story, Live It (Traveler of the Night), Feel It (Five
+         Stones), Remember It, Share It (A Parent's Heart → parent's story and
+         testimony). Keep these names in step with our-story.html. -->
+    <section class="a-night section-pad" id="a-night">
+      <div class="container">
+        <div class="tn-head">
+          <div class="section-label">✦ A NIGHT WITH LITTLE SCRIPTURE TRAVELERS ✦</div>
+          <h2>Every story has five small parts</h2>
+          <p>Ten quiet minutes, the same gentle rhythm every night. Children thrive on routine, and night after night, this one teaches them to love being in the scriptures every day.</p>
+        </div>
+        <ol class="an-parts">
+          <li><span class="an-n">1</span><h3>The Story</h3><p>Tonight's true scripture story, told in the smallest words that still carry the meaning.</p></li>
+          <li><span class="an-n">2</span><h3>Live It</h3><p>The Scripture Traveler of the Night shows your child how to live the story in their own day.</p></li>
+          <li><span class="an-n">3</span><h3>Feel It</h3><p>A feeling moment with the Five Stones helps your child name a feeling and choose well.</p></li>
+          <li><span class="an-n">4</span><h3>Remember It</h3><p>One "Remember This" line helps your child see themselves in Heavenly Father's word.</p></li>
+          <li><span class="an-n">5</span><h3>Share It</h3><p>A Parent's Heart gives you a question to ponder, so you can share your own story and testimony.</p></li>
+        </ol>
+
+        <div class="an-wrap">
+          <div class="an-routine">
+            <h3 class="an-h">Our bedtime routine (make it yours)</h3>
+            <ol class="an-steps">
+              <li><strong>Set a reminder in the app.</strong> It tells you when it's time to start getting ready for bed.</li>
+              <li><strong>Start tonight's song.</strong> When the lullaby begins, the children know bedtime is coming.</li>
+              <li><strong>Get ready together.</strong> Brush teeth, and let each child choose their own pajamas.</li>
+              <li><strong>Open the scriptures beside the story.</strong> Keep your own copy of the scriptures with you, so your children see where tonight's story comes from.</li>
+              <li><strong>Read the five parts.</strong> Story, Live It, Feel It, Remember It, Share It.</li>
+              <li><strong>Let the lullaby close the night.</strong> Lights low, voices soft.</li>
+            </ol>
+            <p class="an-fine">Every family is different. Change the order, skip a step, or add your own.</p>
+          </div>
+          <figure class="an-note">
+            <span class="an-kicker">From Levi, the founder</span>
+            <blockquote>
+              <p>I have done this with my girls for about eight months. Some nights are really special. The Spirit is there, and we're able to point it out to our daughters. Other nights, they don't listen to the story at all.</p>
+              <p>It isn't always perfect, and it's okay to miss a night. But night after night, it helps me know I'm trying. And it's always there, ready, whenever we can do it.</p>
+            </blockquote>
+            <figcaption>Levi Lewis, dad and founder</figcaption>
+          </figure>
         </div>
       </div>
     </section>
