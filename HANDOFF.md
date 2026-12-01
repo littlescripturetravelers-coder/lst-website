@@ -2176,7 +2176,7 @@ What's included (cream), Roots before the storm, the All-Access plan card, real 
 tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
 - The design's CSS is scoped under `.sa` and its colours are `--sa-*`, so it never collides with
   style.css tokens. Sections that stay on site tokens (#a-night, #testimonials) sit outside `.sa`.
-- **The Morning Lantern example** (#lantern-example) uses the design's phone card look but shows EVERY real
+- **The Morning Lantern example** (#lantern-example) starts with Tonight's Resources (the same three buttons as the app: Lantern Lullaby, tonight's lullaby, tonight's story) and shows the Atonement (LDS) / The Gospel (Christian) as its own card after A Parent's Heart. It uses the design's phone card look but shows EVERY real
   card, in the real order, at all three depths (Quick 7 · Medium 15 · Deep 26, counted from the files) for
   both editions of lantern/children-are-a-gift/. The text is embedded in index.html (full text, links on the
   Resources card). Re-extract if that night's files change.
