@@ -2111,3 +2111,45 @@ this look on their own. (Song-leader sheets and Primary songs are PDFs Levi adds
 - NOT locked yet: the night folders themselves (`lantern/<slug>/<slug>.html` picture book and the Morning
   Lantern editions) are plain public files in this public repo. Locking those means moving them out of the
   public repo — a bigger change to the nightly pipeline; ask Levi before doing it.
+
+## 43. Brand refresh, part 1 (1 Dec 2026)
+> Levi: make the whole site match the Brand Style Sheet v2.0; clean backgrounds (the photo skies looked
+> soft); theme switch under Account only; show what a night really contains.
+
+- **Traditional is Midnight Navy now.** The brand-refresh block at the foot of `style.css` sets
+  `--page/--page-2/--page-3/--surface` to the brand navy family (#14244F / #1B2D5F / #24396F / #22376F),
+  and the Light theme's `.on-photo` pin to the same. Dark and Light tokens are untouched.
+- **One drawn sky, no photographs.** `--lst-sky` (style.css) is a gradient with crisp drawn stars. Every
+  hero that used `images/hero-bg.jpg`, `sky-blue.jpg`, `sky-star.jpg` or `sky-ground.jpg` as a
+  background now uses `background-image: var(--lst-sky)` (16 pages). The JPGs stay in images/ because
+  `js/lst-library.js` tiles and one index.html `<img>` still use them.
+- **Theme control: My Account only.** `js/lst-theme.js` no longer adds the dots to the header or the
+  phone menu. `[data-theme-picker]` slots (My Account) still get it; the saved theme still applies
+  everywhere from `<head>`.
+- **Home: "Try a whole night, free" (#try-a-night) + real Morning Lantern example (#lantern-example).**
+  Story tile → sample.html (read-aloud), the night's lullaby MP3 inline, and a phone-style Lantern with
+  edition (LDS/Christian) and depth tabs (Quick 6 / Medium 14 / Deep 25 cards). The cards are the real
+  labels + opening words of `lantern/children-are-a-gift/` both editions, embedded in index.html. If the
+  Lantern's card list changes, re-extract them (labels by `card-label`, tiers by `tab-quick/deep/heavenly`).
+- Hero copy rewritten; "Mountain Standard Time (Denver)" → "Mountain Time" on the home page (it is
+  wrong half the year).
+- ⚠️ Not yet done (part 2): one-row header (member bar), footer restyle, Our Story trim, outdated
+  "A change for our families" email banner, index-default/index-july still on the old hero copy.
+
+## 44. Brand refresh, part 2: the header (1 Dec 2026)
+- **Promotional banner removed** ("A change for our families…", `.app-move-banner`) from every page — Levi: it had run long enough.
+- **New logo in the header**: `images/logo-travelers.webp` (the circular four-Travelers badge, transparent, no white plate). The wordmark in it reads "Scripture Travelers", so the header keeps the text "Little Scripture Travelers" beside it.
+- **Top row restyled** (brand-refresh header block at the foot of style.css): Nunito links, compact white dropdown cards under each item instead of the full-width panel, gold pill button. **Bottom row kept**: the member bar ("Inside your subscription" — The Morning Lantern first, in gold, then the rest).
+- **Bug fixed**: "My Account" in the top row had no `has-dropdown` class on 55 pages, so its dropdown (My Account / Lantern Archive / How to Cancel) never opened.
+
+## 45. The five-part night (1 Dec 2026)
+Levi confirmed the parts of every nightly story: Story · Live It (Scripture Traveler of the Night) · Feel It
+(a feeling moment with the Five Stones) · Remember It ("Remember This") · Share It (A Parent's Heart prompt →
+the parent's own story and testimony). The lullaby closes the night. Home page `#a-night` shows the five
+parts, Levi's adaptable routine (app reminder → start tonight's song → teeth + child picks pajamas → own copy
+of the scriptures open beside the story → the five parts → lullaby) and his founder note (8 months with his
+girls; not always perfect). our-story.html's mission line uses the same names. ⚠️ books.html still
+describes the PRINTED book's four pages (Anchor, Story, Feel It · Remember It, Parent Connection); that is
+the page layout, not the rhythm, so it was left alone.
+- (same day) books.html "Inside Each Story" now shows the same five parts (was the printed book's four pages), using the real
+  text of Week 2 · Night 1 "Israel Wants a King" (lantern/jun-08-israel-wants-a-king/) for each example.

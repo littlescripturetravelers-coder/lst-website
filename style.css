@@ -3878,3 +3878,88 @@ html[data-theme="light"] .lav-modalhost .modal { background: #ffffff; }
 
 /* the brand icons before js/line-icons.js fills them (Levi, 23 Nov 2026): the room they take, so nothing moves */
 i[data-lli]{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em}
+
+/* ════════════════════════════════════════════════════════════════
+   BRAND REFRESH — Dec 2026 (Brand Style Sheet v2.0)
+
+   1. Traditional now sits on the brand's own Midnight Navy (#1B2D5F)
+      instead of the near-black navy the site drifted to. Dark and Light
+      keep their own tokens (their selectors are more specific).
+   2. --lst-sky is the ONE night sky for every hero: a clean gradient with
+      crisp drawn stars. It replaces the photographs (hero-bg.jpg,
+      sky-*.jpg), which went soft and blotchy when stretched to full width.
+      Use it as   background-image: var(--lst-sky);
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --page:    #14244F;
+  --page-2:  #1B2D5F;
+  --page-3:  #24396F;
+  --surface: #22376F;
+  --lst-sky:
+    radial-gradient(1.4px 1.4px at 8% 14%,  rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(1px 1px     at 17% 32%, rgba(255,255,255,.7)  50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 26% 9%,  rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 34% 48%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 43% 18%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1px 1px     at 52% 6%,  rgba(255,255,255,.7)  50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 28%, rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 69% 12%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 77% 40%, rgba(255,255,255,.8)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 85% 8%,  rgba(255,255,255,.75) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 93% 24%, rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 5% 62%,  rgba(255,255,255,.5)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 96% 66%, rgba(255,255,255,.5)  50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 30% 22%, rgba(245,197,24,.85)  50%, transparent 51%),
+    radial-gradient(2px 2px     at 72% 18%, rgba(245,197,24,.75)  50%, transparent 51%),
+    radial-gradient(900px 420px at 78% -10%, rgba(91,211,220,.16), transparent 62%),
+    radial-gradient(700px 380px at 12% 0%,   rgba(245,197,24,.09), transparent 60%),
+    linear-gradient(180deg, #24397C 0%, #1B2D5F 50%, #14244F 100%);
+}
+/* a hero that used a photograph keeps its pinned (dark) palette in Light,
+   so it must match the refreshed navy too */
+html[data-theme="light"] .on-photo,
+html[data-theme="light"] .on-dark,
+html[data-theme="light"] .bs-art {
+  --page: #14244F; --page-2: #1B2D5F; --page-3: #24396F; --surface: #22376F;
+}
+/* the sky is drawn, not photographed: no stretching, no blur */
+.lst-sky-bg { background-image: var(--lst-sky) !important; background-size: auto !important; background-repeat: no-repeat !important; }
+
+/* ── BRAND REFRESH: header (Dec 2026) ─────────────────────────────
+   Top row: logo, navigation with compact dropdown cards, the one gold
+   button. Bottom row: the member bar (what's inside the subscription).
+   The old promotional banner above the header is gone. */
+.site-header { background: rgba(18,31,69,.9); border-bottom: 1px solid var(--edge-08); }
+html[data-theme="light"] .site-header { background: rgba(255,255,255,.92); }
+.logo-mark img { width:56px; height:auto; border-radius:0 !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+.logo-name { font-weight:700; font-size:.95rem; }
+.main-nav ul { gap: .25rem; }
+.main-nav a { font-family: var(--font-body, Nunito, sans-serif); font-weight:700; font-size:.92rem; color: var(--ink-78); }
+.main-nav li.has-dropdown { position: relative; }
+.main-nav li.has-dropdown > a { padding:.55rem .65rem; border-radius:10px; }
+.main-nav li.has-dropdown > a:hover,
+.main-nav li.has-dropdown.open > a { color: var(--ink); background: var(--fill-06); }
+.nav-dropdown-panel {
+  position: absolute !important; top: calc(100% + 6px) !important; left: 0 !important; right: auto !important;
+  width: 300px; padding: .5rem; background: #fff; border: 0; border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.3); opacity: 0; transform: translateY(6px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+}
+.main-nav li.has-dropdown.open .nav-dropdown-panel { opacity: 1; transform: none; }
+.nav-dropdown-inner { display: block; max-width: none; padding: 0; }
+.nav-dropdown-item { padding: .6rem .8rem; border-radius: 10px; }
+.nav-dropdown-item:hover, .nav-dropdown-item:focus { background: #EEF2FB; }
+.nav-dropdown-item-title { font-family: var(--font-body, Nunito, sans-serif); font-weight: 800; font-size: .95rem; color: #1B2D5F; margin-bottom: .1rem; }
+.nav-dropdown-item-desc { font-size: .78rem; color: #5a6688; }
+.nav-cta { border-radius: 999px; }
+/* bottom row: the Morning Lantern and everything inside the subscription */
+.member-bar { background: rgba(12,22,52,.92); border-top: 1px solid var(--edge-08); }
+html[data-theme="light"] .member-bar { background: #F4F6FB; }
+.member-bar-label { font-family: var(--font-body, Nunito, sans-serif); font-weight: 800; opacity: 1; color: var(--gold-ink); }
+.member-bar a { font-family: var(--font-body, Nunito, sans-serif); color: var(--ink-78); }
+.member-bar a:first-of-type { color: var(--gold-ink); }
+.logo-name { line-height: 1.15; }
+.logo-text { display:flex; flex-direction:column; justify-content:center; }
+/* Levi (1 Dec): the Morning Lantern row matches the top row exactly. */
+.member-bar { background: transparent; }
+html[data-theme="light"] .member-bar { background: transparent; }
