@@ -2151,3 +2151,5 @@ of the scriptures open beside the story → the five parts → lullaby) and his 
 girls; not always perfect). our-story.html's mission line uses the same names. ⚠️ books.html still
 describes the PRINTED book's four pages (Anchor, Story, Feel It · Remember It, Parent Connection); that is
 the page layout, not the rhythm, so it was left alone.
+- (same day) books.html "Inside Each Story" now shows the same five parts (was the printed book's four pages), using the real
+  text of Week 2 · Night 1 "Israel Wants a King" (lantern/jun-08-israel-wants-a-king/) for each example.
