@@ -2167,3 +2167,18 @@ mission (#why) → the plan (#plans, unchanged Payhip/app-screens block) → rea
 #story, #blog, #books, #watch, the old #join signup band (an empty `<div id="join">` stays because
 js/lst-signup.js links to #join in free mode). Header, footer, SEO:FAQ block, lightboxes and every script
 are untouched. Home dropdown links now point at the new sections or at the full pages.
+
+## 47. Home page = Levi's approved design file (1 Dec 2026)
+Levi sent back the stand-alone design file and asked for the home page to look exactly like it, with the
+real Morning Lantern content. index.html `<main>` is now that design: hero, How it works, Try a whole night
+(story + song), the five parts (#a-night, unchanged), Travelers (cream), What you gain, the Morning Lantern,
+What's included (cream), Roots before the storm, the All-Access plan card, real App Store reviews, Begin
+tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
+- The design's CSS is scoped under `.sa` and its colours are `--sa-*`, so it never collides with
+  style.css tokens. Sections that stay on site tokens (#a-night, #testimonials) sit outside `.sa`.
+- **The Morning Lantern example** (#lantern-example) uses the design's phone card look but shows EVERY real
+  card, in the real order, at all three depths (Quick 7 · Medium 15 · Deep 26, counted from the files) for
+  both editions of lantern/children-are-a-gift/. The text is embedded in index.html (full text, links on the
+  Resources card). Re-extract if that night's files change.
+- Removed (Levi): the old #plans block ("The Lantern" plan card, app-screen gallery, flip-through story).
+  The app screens and flip-through still live on subscribe.html.
