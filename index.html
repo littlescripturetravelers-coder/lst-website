@@ -565,6 +565,9 @@
 .sa .hero .body{color:var(--sa-muted);max-width:580px;margin-bottom:32px}
 .sa .hero .fine{margin-top:18px;font-size:15px;color:var(--sa-muted)}
 .sa .hero .fine strong{color:var(--sa-gold)}
+.sa .badge-plate.hero-four{max-width:640px}
+@media (min-width:900px){.sa .hero .wrap{grid-template-columns:1fr 1.05fr;gap:32px}}
+.sa .badge-plate.hero-four img{width:100%;height:auto;display:block}
 .sa .badge-plate{max-width:440px;margin:0 auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4)) drop-shadow(0 0 40px rgba(245,197,24,.18))}
 @media (max-width:880px){.sa .hero .wrap{grid-template-columns:1fr;text-align:center}
 .sa .hero .sub,.sa .hero .body{margin-left:auto;margin-right:auto}
@@ -657,6 +660,8 @@
 .sa x-footer a:hover{color:#fff}
 .sa .badge-plate.sa-clear{background:none;padding:0;box-shadow:none;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4)) drop-shadow(0 0 40px rgba(245,197,24,.18));max-width:440px}
 .sa .badge-plate.sa-clear img{border-radius:0}
+.sa .badge-plate.sa-clear.hero-four{max-width:640px;width:100%}
+@media (max-width:899px){.sa .badge-plate.sa-clear.hero-four{max-width:520px}}
 .sa .sa-try{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .sa .sa-tile{display:flex;flex-direction:column;gap:8px;background:var(--sa-navy-soft);border:1px solid rgba(255,255,255,.08);border-radius:var(--sa-radius);padding:26px 24px;text-decoration:none;color:#fff}
 .sa a.sa-tile:hover{border-color:var(--sa-gold)}
@@ -1058,7 +1063,7 @@
       </div>
       <p class="fine">A new story every morning by 5 AM Mountain Time, on our website or app. <strong>Free every Sunday.</strong></p>
     </div>
-    <div class="badge-plate sa-clear"><img src="images/logo-travelers.webp" alt="Little Scripture Travelers logo: Beau, Scout, Willow, and Wren under a golden star" width="480" height="470"></div>
+    <div class="badge-plate hero-four sa-clear"><img src="images/travelers-hero.webp" alt="Beau, Scout, Willow, and Wren, the four Little Scripture Travelers, smiling together" width="1600" height="1138" fetchpriority="high"></div>
   </div>
 </section>
 <!-- HOW IT WORKS -->

@@ -2190,3 +2190,7 @@ tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
 - style.css "THE MORNING LANTERN PAGE" block; `.tl-cards` re-declares the light-theme tokens so the older `.rd-*` rules read dark-on-paper in every theme.
 - The home page has no "Read today's Morning Lantern" buttons (Levi, 1 Dec 2026): the Lantern is for members; the sample section ends with the free-trial button.
 - js/lst-read.js names the Christian edition's separate card "The Gospel".
+
+## 49. Home hero: the four Travelers, no background (1 Dec 2026)
+- images/travelers-hero.webp (1600×1138, clear background) replaces the round logo in the home hero (`.badge-plate.hero-four`). Made from Levi's starry-sky group picture: background removed (rembg isnet-general-use), the faded star taken out, cropped to the children, upscaled 2× with Lanczos and sharpened, saved at 1600 px wide.
+- Laptop: picture column 1.05fr beside the text, up to 640 px wide. Phone: up to 520 px, above the headline.
