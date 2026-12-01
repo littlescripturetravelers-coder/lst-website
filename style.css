@@ -3960,3 +3960,6 @@ html[data-theme="light"] .member-bar { background: #F4F6FB; }
 .member-bar a:first-of-type { color: var(--gold-ink); }
 .logo-name { line-height: 1.15; }
 .logo-text { display:flex; flex-direction:column; justify-content:center; }
+/* Levi (1 Dec): the Morning Lantern row matches the top row exactly. */
+.member-bar { background: transparent; }
+html[data-theme="light"] .member-bar { background: transparent; }
