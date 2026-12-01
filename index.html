@@ -26,7 +26,7 @@
   <style>
     /* Hero uses real background image */
     .hero {
-      background-image: url('images/hero-bg.jpg');
+      background-image: var(--lst-sky); /* brand refresh: drawn sky, no photo */
       background-size: cover;
       background-position: center top;
     .hero::before {
@@ -412,6 +412,58 @@
   <meta name="apple-itunes-app" content="app-id=6793999173" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.littlescripturetravelers.com/#org", "name": "Little Scripture Travelers", "legalName": "Little Scripture Travelers Bedtime Stories, LLC", "url": "https://www.littlescripturetravelers.com/", "logo": "https://www.littlescripturetravelers.com/images/logo-badge.jpg", "email": "littlescripturetravelers@gmail.com", "founder": {"@type": "Person", "name": "Levi Lewis"}, "sameAs": ["https://www.youtube.com/@LittleScriptureTravelers", "https://www.instagram.com/scripturetravelers", "https://www.facebook.com/profile.php?id=61589835130657", "https://www.tiktok.com/@little.scripture", "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173"]}, {"@type": "WebSite", "@id": "https://www.littlescripturetravelers.com/#site", "url": "https://www.littlescripturetravelers.com/", "name": "Little Scripture Travelers", "publisher": {"@id": "https://www.littlescripturetravelers.com/#org"}}, {"@type": "MobileApplication", "name": "Little Scripture Travelers", "operatingSystem": "iOS", "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173", "installUrl": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173", "description": "Bedtime scripture stories for families: a new story, lullaby and parent study every night.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://www.littlescripturetravelers.com/#org"}}, {"@type": "Product", "name": "Little Scripture Travelers subscription", "description": "A new scripture bedtime story, lullaby and Morning Lantern parent study every night. First 7 days free.", "brand": {"@id": "https://www.littlescripturetravelers.com/#org"}, "image": "https://www.littlescripturetravelers.com/images/travelers-group.jpg", "offers": [{"@type": "Offer", "name": "Monthly", "price": "6.99", "priceCurrency": "USD", "url": "https://www.littlescripturetravelers.com/subscribe.html#plans", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Yearly", "price": "49.00", "priceCurrency": "USD", "url": "https://www.littlescripturetravelers.com/subscribe.html#plans", "availability": "https://schema.org/InStock"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Little Scripture Travelers?", "acceptedAnswer": {"@type": "Answer", "text": "A nightly scripture bedtime story for young children, with a lullaby and a short parent study called the Morning Lantern. A new night is waiting every morning by 5 AM Mountain Time, on the website and in the iPhone app."}}, {"@type": "Question", "name": "Is it for Latter-day Saint (LDS) families or other Christian families?", "acceptedAnswer": {"@type": "Answer", "text": "Both. There are two editions: one for members of The Church of Jesus Christ of Latter-day Saints that follows the Come, Follow Me reading schedule, and one for Christian families of any church."}}, {"@type": "Question", "name": "What ages is it for?", "acceptedAnswer": {"@type": "Answer", "text": "The stories are written for children ages three to eight, in the smallest words that still carry the meaning."}}, {"@type": "Question", "name": "How long does a bedtime story take?", "acceptedAnswer": {"@type": "Answer", "text": "About ten quiet minutes. There is nothing to prepare and nothing to look up."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The first 7 days are free. After that it is $6.99 a month or $49 a year, and you can cancel anytime."}}, {"@type": "Question", "name": "What else comes with the subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Coloring pages you can color online or print, printables (story book pages, crossword puzzles, quizzes, history tests and weekly charts), Quizlet-style flashcards and tests, the scriptures with chapter summaries and study guides, the Virtue Library, Family Stories, a Journal, a family scrapbook that can turn a loved one's handwriting into a font, and the Five Stones feelings tool in every story. The Sacred World Timeline is free for everyone."}}, {"@type": "Question", "name": "Can I read a story before I sign up?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A whole night is free to read with nothing to join, on the free sample page."}}]}]}</script>
   <!-- /SEO:HEAD -->
+
+  <style>
+    /* TRY A WHOLE NIGHT + Morning Lantern example (brand refresh, Dec 2026).
+       The section is a drawn night sky in every theme (.on-photo pins its
+       palette). The example's card faces are paper in every theme, so their
+       colours are fixed on purpose. */
+    .try-night { background-color: var(--page-2); }
+    .tn-head { text-align:center; max-width:720px; margin:0 auto 2.5rem; }
+    .tn-head p { color: var(--ink-78); margin-top:.75rem; }
+    .tn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+    .tn-tile { display:flex; flex-direction:column; gap:.5rem; background:var(--fill-06); border:1px solid var(--edge-12); border-radius:22px; padding:1.5rem; text-decoration:none; color:var(--ink); transition:transform .15s ease, border-color .15s ease; }
+    a.tn-tile:hover { transform:translateY(-3px); border-color:var(--gold); }
+    .tn-kicker { font-weight:800; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-ink); }
+    .tn-tile h3 { font-family:var(--font-display); font-size:1.35rem; color:var(--ink); margin:0; }
+    .tn-tile p { color:var(--ink-78); font-size:1rem; margin:0; }
+    .tn-tile audio { width:100%; margin:.25rem 0; }
+    .tn-go { margin-top:auto; font-weight:800; color:var(--gold-ink); text-decoration:none; }
+    .lx { display:grid; grid-template-columns:.9fr 1.1fr; gap:3rem; align-items:start; margin-top:4rem; scroll-margin-top:140px; text-align:left; }
+    .lx-copy p { color:var(--ink-78); margin:.75rem 0 1.25rem; }
+    .lx-list { list-style:none; display:grid; gap:.75rem; margin:0 0 1.75rem; padding:0; }
+    .lx-list li { color:var(--ink-78); padding-left:1.5rem; position:relative; }
+    .lx-list li::before { content:"✦"; position:absolute; left:0; color:var(--gold-ink); }
+    .lx-list strong { color:var(--ink); }
+    .lx-phone { background:#fff; border-radius:30px; overflow:hidden; box-shadow:0 30px 70px var(--shadow), 0 0 0 8px var(--fill-08); }
+    .lx-top { background:#1B2D5F; padding:1.1rem 1.25rem 0; color:#fff; }
+    .lx-meta { display:flex; justify-content:space-between; align-items:center; font-size:.8rem; font-weight:700; color:rgba(255,255,255,.8); }
+    .lx-badge { background:rgba(91,211,220,.2); color:#5BD3DC; padding:.2rem .6rem; border-radius:999px; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; font-weight:800; }
+    .lx-eyebrow { font-size:.75rem; color:rgba(255,255,255,.75); margin-top:.6rem; }
+    .lx-title { font-family:var(--font-display); font-weight:600; font-size:1.5rem; color:#fff; margin-top:.15rem; }
+    .lx-ref { font-size:.85rem; font-weight:700; color:#F5C518; }
+    .lx-eds { display:flex; gap:.4rem; margin-top:.75rem; flex-wrap:wrap; }
+    .lx-eds button { font:700 .78rem Nunito, sans-serif; border:1px solid rgba(255,255,255,.4); background:transparent; color:#fff; border-radius:999px; padding:.3rem .8rem; cursor:pointer; }
+    .lx-eds button[aria-pressed="true"] { background:#F5C518; border-color:#F5C518; color:#07112e; }
+    .lx-tabs { display:flex; gap:.35rem; margin-top:.8rem; }
+    .lx-tabs button { flex:1; font:800 .85rem Nunito, sans-serif; background:transparent; border:0; color:rgba(255,255,255,.8); padding:.65rem .25rem; border-radius:14px 14px 0 0; cursor:pointer; }
+    .lx-tabs button small { display:block; font-weight:700; font-size:.68rem; opacity:.85; }
+    .lx-tabs button[aria-selected="true"] { background:#F4F6FB; color:#1B2D5F; }
+    .lx-eds button:focus-visible, .lx-tabs button:focus-visible { outline:3px solid #5BD3DC; outline-offset:2px; }
+    .lx-cards { background:#F4F6FB; padding:1rem; display:grid; gap:.75rem; max-height:560px; overflow:auto; }
+    .lx-card { background:#fff; border-radius:16px; padding:.9rem 1rem; border-left:5px solid #D9A227; box-shadow:0 2px 8px rgba(27,45,95,.06); }
+    .lx-card.is-new { animation: lxIn .35s ease; }
+    @keyframes lxIn { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
+    .lx-card .k { font-weight:800; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:#8a6400; }
+    .lx-card .h { font-family:var(--font-display); font-weight:600; font-size:1.02rem; color:#07112e; margin-top:.15rem; }
+    .lx-card .x { white-space:pre-line; font-size:.92rem; line-height:1.55; color:#33416B; margin-top:.25rem; }
+    .lx-card.t1 { border-left-color:#F5C518; }
+    .lx-card.t2 { border-left-color:#5BD3DC; }
+    .lx-card.t3 { border-left-color:#9C6FB6; }
+    .lx-foot { background:#fff; padding:.75rem 1.25rem; font-size:.8rem; color:#5a6688; border-top:1px solid #E6EAF4; }
+    @media (max-width: 900px) { .tn-grid { grid-template-columns:1fr; } .lx { grid-template-columns:1fr; gap:2rem; } }
+    @media (prefers-reduced-motion: reduce) { .lx-card.is-new { animation:none; } }
+  </style>
 </head>
 <body>
 <script>
@@ -757,13 +809,12 @@
       <div class="hero-content">
         <h1>Scripture bedtime stories that build <em>brave little hearts</em></h1>
         <p class="hero-sub">Ten quiet minutes with one scripture story, and a lifetime of faith that begins tonight.</p>
-        <p class="hero-desc">A new illustrated scripture story is waiting for you by 5 AM Mountain Standard Time (Denver), on the website or in the app, whichever is closer to hand. Guided by four little travelers your child will love, and every story closes with a "Remember This" moment that helps your child see themselves in Heavenly Father's word.</p>
+        <p class="hero-desc">Every night, four little Travelers your child will love step into a true scripture story, then show your child how to live it. Each story ends with a "Remember This" moment that helps your child see themselves in Heavenly Father's word, name their feelings, and learn how the Holy Ghost feels. There's no prep for you: just read, sing, and share.</p>
         <div class="hero-actions">
           <a href="/subscribe.html#plans" class="btn btn-gold btn-lg" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
           <a href="https://apps.apple.com/app/little-scripture-travelers/id6793999173" target="_blank" rel="noopener" class="btn btn-outline btn-lg" style="display:inline-flex;align-items:center;gap:.5rem;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.44 2.2-1.17 2.99-.79.86-2.06 1.52-3.11 1.44-.13-1.1.45-2.24 1.15-2.97.79-.85 2.15-1.47 3.13-1.46zM20.7 17.02c-.55 1.27-.81 1.84-1.52 2.96-.99 1.56-2.39 3.5-4.12 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.52 1.01-4.06.99-1.73-.01-3.05-1.76-4.04-3.32-2.77-4.36-3.06-9.47-1.35-12.19 1.21-1.93 3.13-3.06 4.93-3.06 1.84 0 2.99 1.01 4.51 1.01 1.47 0 2.37-1.01 4.5-1.01 1.6 0 3.3.87 4.51 2.38-3.96 2.17-3.32 7.83.66 9.72z"/></svg>Download on the App Store</a>
         </div>
-        <p class="hero-note">Ready when you are. Your story, lullaby and parent prompt are waiting each morning by 5 AM Mountain Standard Time (Denver), on the website or in the app.</p>
-        <p class="hero-note" style="color: var(--gold-ink); font-weight: 700; margin-top: 0.5rem;">✦ Available Now ✦</p>
+        <p class="hero-note">A new story every morning by 5 AM Mountain Time, on our website or app. <a href="#try-a-night" style="color:var(--gold-ink);font-weight:800;">Try a whole night free &darr;</a></p>
       </div>
       
     </section>
@@ -1049,11 +1100,81 @@
     <!-- ── END HOME SUBSCRIPTION SECTION ── -->
 
     <!-- WHAT'S INSIDE -->
+
+    <!-- ── TRY A WHOLE NIGHT (brand refresh, Dec 2026) ──
+         A real free night: the story (read to you, words lighting up), the
+         song, and that night's real Morning Lantern at all three depths.
+         The Lantern cards are the real labels and opening words of
+         lantern/children-are-a-gift/ (both editions), excerpts only. -->
+    <section class="try-night section-pad on-photo" id="try-a-night" style="background-image:var(--lst-sky);">
+      <div class="container">
+        <div class="tn-head">
+          <div class="section-label">✦ TRY A WHOLE NIGHT, FREE ✦</div>
+          <h2>See exactly what your family gets</h2>
+          <p>This is a real night from the app: the story, the song, and the Morning Lantern that prepares you for it. No sign-up needed.</p>
+        </div>
+        <div class="tn-grid">
+          <a class="tn-tile" href="sample.html">
+            <span class="tn-kicker">Tonight's story</span>
+            <h3>Children Are a Gift</h3>
+            <p>Turn the illustrated pages with Willow, or tap play and hear the story read to you, each line lighting up as it is read.</p>
+            <span class="tn-go">Read the story &rarr;</span>
+          </a>
+          <div class="tn-tile">
+            <span class="tn-kicker">Tonight's song</span>
+            <h3>The lullaby for this night</h3>
+            <p>Every story has its own lullaby, written to carry the lesson gently into sleep.</p>
+            <audio controls preload="none" src="lantern/children-are-a-gift/children-are-a-gift-lullaby.mp3" aria-label="Tonight's lullaby for Children Are a Gift"></audio>
+            <a class="tn-go" href="lantern/children-are-a-gift/children-are-a-gift-lullaby.html">See the words &rarr;</a>
+          </div>
+          <a class="tn-tile" href="#lantern-example">
+            <span class="tn-kicker">For you, in the morning</span>
+            <h3>The Morning Lantern</h3>
+            <p>A gospel study tied to tonight's story, in a quick, medium or deep read. Try it below.</p>
+            <span class="tn-go">Open the example &darr;</span>
+          </a>
+        </div>
+
+        <div class="lx" id="lantern-example">
+          <div class="lx-copy">
+            <div class="section-label">✦ THE MORNING LANTERN ✦</div>
+            <h2>Light your Lantern before the lights go low.</h2>
+            <p>Each morning, the Morning Lantern prepares you for tonight's lesson. Pick the depth your morning allows. Every card here is from this real night.</p>
+            <ul class="lx-list">
+              <li><strong>Quick read, 6 cards:</strong> tonight's story, the Traveler of the Night, the verse of the day, and A Parent's Heart for Tonight</li>
+              <li><strong>Medium read, 14 cards:</strong> adds history, word studies, a prophet's or teacher's words, and conversation starters</li>
+              <li><strong>Deep read, 25 cards:</strong> adds the full passage, cross-references, commentary, connecting the dots, and study tactics</li>
+            </ul>
+            <a href="/subscribe.html#plans" class="btn btn-gold btn-lg" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
+          </div>
+          <div class="lx-phone" aria-label="Example Morning Lantern">
+            <div class="lx-top">
+              <div class="lx-meta"><span>The Morning Lantern</span><span class="lx-badge">Real example</span></div>
+              <div class="lx-eyebrow" data-lx="eyebrow"></div>
+              <div class="lx-title" data-lx="title"></div>
+              <div class="lx-ref" data-lx="ref"></div>
+              <div class="lx-eds" role="group" aria-label="Edition">
+                <button type="button" data-ed="lds" aria-pressed="true">Latter-day Saint</button>
+                <button type="button" data-ed="christian" aria-pressed="false">Christian</button>
+              </div>
+              <div class="lx-tabs" role="tablist" aria-label="Depth">
+                <button type="button" role="tab" data-tier="1" aria-selected="true">Quick<small>6 cards</small></button>
+                <button type="button" role="tab" data-tier="2" aria-selected="false">Medium<small>14 cards</small></button>
+                <button type="button" role="tab" data-tier="3" aria-selected="false">Deep read<small>25 cards</small></button>
+              </div>
+            </div>
+            <div class="lx-cards" role="tabpanel" data-lx="cards"></div>
+            <div class="lx-foot">The opening of each card is shown. Subscribers read every card in full, every morning.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="inside-section section-pad" id="inside">
       <div class="container inside-layout">
         <div class="inside-text">
           <div class="section-label">✦ WHAT IS WAITING EACH MORNING ✦</div>
-          <h2>A complete bedtime scripture experience, waiting for you each morning by 5 AM Mountain Standard Time (Denver), on the website and in the app.</h2>
+          <h2>A complete bedtime scripture experience, waiting for you each morning by 5 AM Mountain Time, on the website and in the app.</h2>
           <ul class="inside-list" role="list">
             <li><span class="star-bullet">✦</span> <strong>An illustrated scripture story</strong>: short, vivid, guided by the four Travelers</li>
             <li><span class="star-bullet">✦</span> <strong>A lullaby</strong>: gentle music to close the story and settle little hearts</li>
@@ -1076,7 +1197,7 @@
           <div class="step-card">
             <div class="step-badge">STEP 1</div>
             <h3>Start The Lantern</h3>
-            <p>The Lantern is our founding subscription: a nightly scripture story and a signature lullaby, waiting on the website and in the app every morning by 5 AM Mountain Standard Time (Denver). Available now.</p>
+            <p>The Lantern is our founding subscription: a nightly scripture story and a signature lullaby, waiting on the website and in the app every morning by 5 AM Mountain Time. Available now.</p>
           </div>
           <div class="step-card">
             <div class="step-badge">STEP 2</div>
@@ -1086,7 +1207,7 @@
           <div class="step-card">
             <div class="step-badge">STEP 3</div>
             <h3>Read It Before Bedtime</h3>
-            <p>Your story arrives at 5 AM Mountain Standard Time (Denver) so you can read it first, reflect on the parent prompt, and come to bedtime already prepared. That quiet preparation is what turns bedtime into a sacred experience.</p>
+            <p>Your story arrives at 5 AM Mountain Time so you can read it first, reflect on the parent prompt, and come to bedtime already prepared. That quiet preparation is what turns bedtime into a sacred experience.</p>
           </div>
           <div class="step-card">
             <div class="step-badge">STEP 4</div>
@@ -1134,7 +1255,7 @@
             </div>
             <div class="way-badge">7-DAY FREE TRIAL</div>
             <h3>Subscribe to The Lantern</h3>
-            <p>Your story, lullaby, and parent prompt are waiting each morning by 5 AM Mountain Standard Time (Denver), on the website or in the app, giving you the day to read it yourself, reflect on the parent prompt, and come to bedtime ready to share from the heart.</p>
+            <p>Your story, lullaby, and parent prompt are waiting each morning by 5 AM Mountain Time, on the website or in the app, giving you the day to read it yourself, reflect on the parent prompt, and come to bedtime ready to share from the heart.</p>
             <a href="subscribe.html" class="btn btn-outline" onclick="return openTrialSignup()">Start The Lantern →</a>
           </div>
         </div>
@@ -2103,7 +2224,7 @@
   <script>
   (function(){
     const MEDIA = {
-      story:   { name:'Nightly Scripture Story & PDF', desc:'A 5–10 minute illustrated bedtime story featuring Beau, Scout, Willow, and Wren — waiting on the website and in the app by 5 AM Mountain Standard Time (Denver) every morning, with a beautifully formatted PDF ready to read on any device or print for a binder.', mediaHTML:'__PDF_FLIPPER__' },
+      story:   { name:'Nightly Scripture Story & PDF', desc:'A 5–10 minute illustrated bedtime story featuring Beau, Scout, Willow, and Wren — waiting on the website and in the app by 5 AM Mountain Time every morning, with a beautifully formatted PDF ready to read on any device or print for a binder.', mediaHTML:'__PDF_FLIPPER__' },
       lullaby: { name:'The Lantern Lullaby',               desc:'Little Scripture Travelers\' signature lullaby — the same comforting song every night, with printable lyrics and a sung audio recording to ease little ones into sleep.',               mediaHTML:'' },
       nightlullaby: { name:'Nightly Lullaby', desc:'A new lullaby each night, written to match that night\'s scripture story — so the song and the lesson close out bedtime together.', mediaHTML:'' },
       chart:   { name:'Weekly Scripture Chart',        desc:'A single printable page with all five stories for the week — key scriptures and themes. Perfect for the fridge or Family Home Evening.', mediaHTML:'' },
@@ -3178,5 +3299,38 @@
 <script src="js/lst-signup.js"></script>
   <script src="js/lst-signed-in.js"></script>
   <script src="js/lst-app-peek.js" defer></script>
+  <script>
+  /* Morning Lantern example: real cards from the free sample night,
+     lantern/children-are-a-gift/ (both editions). Opens on the family's
+     own edition (lst:edition, set by js/lst-edition.js). */
+  (function () {
+    var DATA = {"lds": {"head": ["September 7, 2026  ★  Week 1 · Night 6 · Story 6", "Children Are a Gift", "Psalm 127:3"], "cards": [{"t": 1, "l": "A Parent's Heart for Tonight", "h": "Before the lights go low", "x": "1. When have you felt your family was a sacred gift from Heavenly Father? Share that tender awareness.\n2. How do you invite Heavenly Father to help “build your house”? Tell about a way He’s strengthened your home.\n3. Did a grandparent or ancestor build a home of faith and love? Describe the family…"}, {"t": 1, "l": "Tonight's Scripture Story", "h": "Children Are a Gift", "x": "Heavenly Father loves families very much. One of the Psalms is a happy song all about home and children. “Unless Heavenly Father helps build the house, the builders work for nothing,” the song says. That means Heavenly Father is the one who helps our family and home grow strong and happy. Then the…"}, {"t": 1, "l": "Scripture Traveler of the Night", "h": "Willow the Warm", "x": "\"Warm hugs, warm hearts!\" Willow fits tonight because she cherishes the people in her home. In Willow’s world today: at dinner, Willow looked around at everyone laughing together and felt her heart go warm. “I’m so glad you’re my family,” she said, and gave her little brother a hug — even though…"}, {"t": 1, "l": "The Heart of Tonight's Story", "h": "", "x": "Gospel Principle: There are two builders in tonight's psalm, and only One of them can make a house stand. Except the LORD build the house, they labour in vain that build it. That is not a word against working hard; the psalm assumes the labour and the early rising and the late nights. It is a word…"}, {"t": 1, "l": "Verse of the Day", "h": "", "x": "\"Lo, children are an heritage of the LORD: and the fruit of the womb is his reward.\" Psalm 127:3 (KJV) ↗ Simple truth: Weigh the two nouns the psalmist chose. Heritage is inheritance language — in Israel, the portion of land a family received from the Lord and passed to its children, never sold…"}, {"t": 2, "l": "Why This Story Matters", "h": "", "x": "Most homes are not lost in one bad decision. They are worn down by a quieter thing: the belief that everything depends on the parents, and that if they simply worked harder the house would hold. Tonight's psalm goes at that belief directly and takes it apart in a single line. Except the LORD build…"}, {"t": 2, "l": "Historical Background", "h": "", "x": "Psalm 127 is one of the fifteen Songs of Ascents — Psalms 120 through 134 — each headed in the King James Version A Song of degrees. They are pilgrim songs, sung by families going up to Jerusalem for the feasts: short, portable psalms about houses, sleep, harvests, brothers dwelling together, and…"}, {"t": 2, "l": "The Psalm Next Door — Psalm 128", "h": "", "x": "The picture in tonight's story — a mom and dad and their little ones gathered close, like young plants growing round a table full of love — comes from the psalm immediately after tonight's. Psalm 127 and Psalm 128 sit side by side in the Songs of Ascents, and they are plainly a pair: the first says…"}, {"t": 2, "l": "Word Study — Psalm 127:1, 3", "h": "", "x": "Bayit (בַּיִת) Shav (שָׁוְא) Nachalah (נַחֲלָה) Bayit — “house” (v. 1). Hebrew uses one word for three things English separates: the building, the household living in it, and the family line that continues after them. When the psalm says the Lord builds the bayit , all three are in view at once. He…"}, {"t": 2, "l": "A Song for Solomon", "h": "", "x": "Behind the first line of tonight's psalm stands one of the most beautiful reversals in scripture. In 2 Samuel 7 , David tells Nathan that he intends to build the Lord a house — a temple, at last, instead of a tent. The answer that comes back that night turns the sentence around: David will not…"}, {"t": 3, "l": "The Full Passage in Context", "h": "", "x": "What comes before. Psalm 126, the pilgrim song just ahead of tonight's, is about a homecoming so unexpected that we were like them that dream , and it ends with a promise about work that looks like loss: they that sow in tears shall reap in joy … he that goeth forth and weepeth, bearing precious…"}, {"t": 3, "l": "Second Word Study — Psalm 127:2–5", "h": "", "x": "Sakar (שָׂכָר) Yedid (יְדִיד) Ashrey (אַשְׁרֵי) Sakar — “reward” (v. 3). Wages: what a labourer is handed at the end of the day, the same everyday word a hired worker would use. Set beside nachalah in the same verse it makes a deliberately mixed picture — an inheritance you did nothing to earn, and…"}, {"t": 3, "l": "Cross-References", "h": "", "x": "2 Samuel 7:11 ↗ — The LORD telleth thee that he will make thee an house. David offers to build the Lord a house and is told the giving runs the other way. Tonight's first verse is that promise turned into a proverb. Psalm 128:3 ↗ — Thy children like olive plants round about thy table. The picture…"}, {"t": 3, "l": "Commentary — What Has Been Taught", "h": "", "x": "Readers have taken Psalm 127 two ways for a very long time, and both are in the text. The first is pastoral: it is a psalm against anxious striving, and its centre is verse 2 — the Lord gives His beloved sleep. Read that way it belongs beside the Savior's teaching about the lilies and the sparrows,…"}, {"t": 3, "l": "A Doctrinal Thread — The House Heavenly Father Builds", "h": "", "x": "Genesis 33:5. Esau asks Jacob who the people with him are, and Jacob answers, the children which God hath graciously given thy servant. The oldest wording of tonight's verse in the Old Testament, and it is spoken by a nervous man on a road, not a preacher. 1 Samuel 1:27–28. Hannah, who had waited…"}, {"t": 2, "l": "From a Latter-day Prophet", "h": "", "x": "“Let us relish life as we live it, find joy in the journey, and share our love with friends and family.” — President Thomas S. Monson · “Finding Joy in the Journey,” October 2008 General Conference ↗ Read it at ChurchofJesusChrist.org That is Psalm 127 turned into counsel a family can act on…"}, {"t": 2, "l": "Conversation Starter", "h": "", "x": "\"Who helps build a happy home?\" \"What does the song say children are?\" Then turn it toward them: \"Who in your family are you thankful for tonight?\" <div"}, {"t": 2, "l": "Go-Deeper Conversation", "h": "", "x": "\"If someone watched our week without hearing a word of it, would they conclude that this house is being built by Heavenly Father, or by me?\" \"Verse 3 calls a child an inheritance. Where have I been treating one of mine as a project to be finished instead of a portion to be received?\" \"What is the…"}, {"t": 1, "l": "Apply It — For You, Today", "h": "", "x": "Take the verse apart before you use it. Bayit — a house, a household, and a family line, all in one word. Shav — hollow, empty, wind: effort with nothing inside it. Nachalah — the family's allotted inheritance, not to be sold. Verse 1 with verse 3 reads, in effect: the household you are building is…"}, {"t": 3, "l": "Three Questions to Sit With This Week", "h": "", "x": "1. The psalm says the watchman wakes in vain . What am I currently keeping watch over that Heavenly Father has never asked me to guard alone?\n2. An inheritance is received and then handed on. What did I receive from the home I grew up in that I want to hand on — and what am I handing on without…"}, {"t": 3, "l": "Connecting the Dots", "h": "Where this doctrine begins, how it grows, and how it reaches your kitchen table", "x": "The idea in tonight's psalm starts long before the psalm. In Genesis, children arrive in the story as something given rather than achieved: Eve names her first son with the sentence I have gotten a man from the LORD , Jacob presents his household to Esau as the children which God hath graciously…"}, {"t": 3, "l": "Five Voices", "h": "Prophets, apostles and leaders on gratitude and the people in your house", "x": "Five voices rather than ten. These are the quotations this year's Morning Lantern has already checked at their sources, so every line below can be followed to the talk it came from. They are all on tonight's applied virtue — gratitude — which is exactly what the Remember This question asks for: who…"}, {"t": 3, "l": "Three Passages to Sit With", "h": "Three full chapters matched to tonight's text", "x": "Psalm 127 · A Song of degrees for Solomon The Songs of Ascents · Psalms 120–134 \"Except the LORD build the house\" Five verses; read them twice, once for the parents and once for the children. The first time, stop at so he giveth his beloved sleep and ask what you were planning to stay awake over.…"}, {"t": 3, "l": "Study Tactics — Going to Another Level", "h": "Four Latter-day Saint study methods, sized for tonight", "x": "1 · Scripture journaling — twenty minutes, one page. Open Psalm 127 and copy the five verses out by hand, leaving a wide margin. In the margin beside verses 1 and 2, write the labour you are actually doing this month. Beside verses 3 to 5, write your children's names. Do nothing else with it.…"}, {"t": 3, "l": "One Invitation This Week", "h": "", "x": "Name the gift out loud, once a day, at the table. Take the Remember This question and make it the week's habit: who in your family are you thankful for tonight? Each person names one person in the house and one specific reason — not “because she's nice”, but the actual thing she did or the actual…"}]}, "christian": {"head": ["September 7, 2026  ★  Week 1 · Night 6 · Story 6", "Children Are a Gift", "Psalm 127:3"], "cards": [{"t": 1, "l": "A Parent's Heart for Tonight", "h": "Before the lights go low", "x": "1. When have you felt your family was a sacred gift from Heavenly Father? Share that tender awareness.\n2. How do you invite Heavenly Father to help “build your house”? Tell about a way He’s strengthened your home.\n3. Did a grandparent or ancestor build a home of faith and love? Describe the family…"}, {"t": 1, "l": "Tonight's Scripture Story", "h": "Children Are a Gift", "x": "Heavenly Father loves families very much. One of the Psalms is a happy song all about home and children. “Unless Heavenly Father helps build the house, the builders work for nothing,” the song says. That means Heavenly Father is the one who helps our family and home grow strong and happy. Then the…"}, {"t": 1, "l": "Scripture Traveler of the Night", "h": "Willow the Warm", "x": "\"Warm hugs, warm hearts!\" Willow fits tonight because she cherishes the people in her home. In Willow’s world today: at dinner, Willow looked around at everyone laughing together and felt her heart go warm. “I’m so glad you’re my family,” she said, and gave her little brother a hug — even though…"}, {"t": 1, "l": "The Heart of Tonight's Story", "h": "", "x": "Gospel Principle: There are two builders in tonight's psalm, and only One of them can make a house stand. Unless the LORD builds the house, the builders labor in vain. That is not a word against working hard; the psalm assumes the labour and the early rising and the late nights. It is a word about…"}, {"t": 1, "l": "Verse of the Day", "h": "", "x": "\"Children are a heritage from the LORD, offspring a reward from him.\" Psalm 127:3 (NIV) ↗ Simple truth: Weigh the two nouns the psalmist chose. Heritage is inheritance language — in Israel, the portion of land a family received from the Lord and passed to its children, never sold off. Reward is…"}, {"t": 2, "l": "Why This Story Matters", "h": "", "x": "Most homes are not lost in one bad decision. They are worn down by a quieter thing: the belief that everything depends on the parents, and that if they simply worked harder the house would hold. Tonight's psalm goes at that belief directly and takes it apart in a single line. Unless the LORD builds…"}, {"t": 2, "l": "Historical Background", "h": "", "x": "Psalm 127 is one of the fifteen Songs of Ascents — Psalms 120 through 134 — each headed A song of ascents in most modern translations and A Song of degrees in the King James. They are pilgrim songs, sung by families going up to Jerusalem for the feasts: short, portable psalms about houses, sleep,…"}, {"t": 2, "l": "The Psalm Next Door — Psalm 128", "h": "", "x": "The picture in tonight's story — a mom and dad and their little ones gathered close, like young plants growing round a table full of love — comes from the psalm immediately after tonight's. Psalm 127 and Psalm 128 sit side by side in the Songs of Ascents, and they are plainly a pair: the first says…"}, {"t": 2, "l": "Word Study — Psalm 127:1, 3", "h": "", "x": "Bayit (בַּיִת) Shav (שָׁוְא) Nachalah (נַחֲלָה) Bayit — “house” (v. 1). Hebrew uses one word for three things English separates: the building, the household living in it, and the family line that continues after them. When the psalm says the Lord builds the bayit , all three are in view at once. He…"}, {"t": 2, "l": "A Song for Solomon", "h": "", "x": "Behind the first line of tonight's psalm stands one of the most beautiful reversals in scripture. In 2 Samuel 7 , David tells the prophet Nathan that he intends to build the Lord a house — a temple, at last, instead of a tent. The answer that comes back that night turns the sentence around: David…"}, {"t": 3, "l": "The Full Passage in Context", "h": "", "x": "What comes before. Psalm 126, the pilgrim song just ahead of tonight's, is about a homecoming so unexpected that the people were like those who dreamed , and it ends with a promise about work that looks like loss: those who sow with tears will reap with songs of joy, and the one who goes out…"}, {"t": 3, "l": "Second Word Study — Psalm 127:2–5", "h": "", "x": "Sakar (שָׂכָר) Yedid (יְדִיד) Ashrey (אַשְׁרֵי) Sakar — “reward” (v. 3). Wages: what a labourer is handed at the end of the day, the same everyday word a hired worker would use. Set beside nachalah in the same verse it makes a deliberately mixed picture — an inheritance you did nothing to earn, and…"}, {"t": 3, "l": "Cross-References", "h": "", "x": "2 Samuel 7:11 ↗ — The LORD himself will establish a house for you. David offers to build the Lord a house and is told the giving runs the other way. Tonight's first verse is that promise turned into a proverb. Psalm 128:3 ↗ — Your children will be like olive shoots around your table. The picture…"}, {"t": 3, "l": "Commentary — What Has Been Taught", "h": "", "x": "Readers have taken Psalm 127 two ways for a very long time, and both are in the text. The first is pastoral: it is a psalm against anxious striving, and its centre is verse 2 — the Lord grants sleep to those He loves. Read that way it belongs beside the Lord's teaching about the lilies and the…"}, {"t": 3, "l": "A Doctrinal Thread — The House God Builds", "h": "", "x": "Genesis 33:5. Esau asks Jacob who the people with him are, and Jacob answers, they are the children God has graciously given your servant. The oldest wording of tonight's verse in the Old Testament, and it is spoken by a nervous man on a road, not a preacher. 1 Samuel 1:27–28. Hannah, who had…"}, {"t": 2, "l": "A Word from a Trusted Teacher", "h": "", "x": "“When we come to the end of ourselves, we come to the beginning of God.” — Billy Graham · Till Armageddon, as collected in “100 Quotes from Billy Graham,” Billy Graham Evangelistic Association of Canada ↗ Read it at billygraham.ca That is Psalm 127:1–2 in a single sentence. The psalm spends two…"}, {"t": 2, "l": "Conversation Starter", "h": "", "x": "\"Who helps build a happy home?\" \"What does the song say children are?\" Then turn it toward them: \"Who in your family are you thankful for tonight?\" <div"}, {"t": 2, "l": "Go-Deeper Conversation", "h": "", "x": "\"If someone watched our week without hearing a word of it, would they conclude that this house is being built by God, or by me?\" \"Verse 3 calls a child an inheritance. Where have I been treating one of mine as a project to be finished instead of a portion to be received?\" \"What is the worry I keep…"}, {"t": 1, "l": "Apply It — For You, Today", "h": "", "x": "Take the verse apart before you use it. Bayit — a house, a household, and a family line, all in one word. Shav — hollow, empty, wind: effort with nothing inside it. Nachalah — the family's allotted inheritance, not to be sold. Verse 1 with verse 3 reads, in effect: the household you are building is…"}, {"t": 3, "l": "Three Questions to Sit With This Week", "h": "", "x": "1. The psalm says the guards stand watch in vain . What am I currently keeping watch over that God has never asked me to guard alone?\n2. An inheritance is received and then handed on. What did I receive from the home I grew up in that I want to hand on — and what am I handing on without meaning to?…"}, {"t": 3, "l": "Connecting the Dots", "h": "Where this doctrine begins, how it grows, and how it reaches your kitchen table", "x": "The idea in tonight's psalm starts long before the psalm. In Genesis, children arrive in the story as something given rather than achieved: Eve names her first son saying she has brought forth a man with the help of the LORD , Jacob presents his household to Esau as the children God has graciously…"}, {"t": 3, "l": "Ten Verses", "h": "Scripture on the house God builds, and the children He gives", "x": "Ten passages, read straight through. Tonight's outside voice is on the card above; the rest of this night is scripture's own, because on the subject of who gives a child the Bible is not short of things to say. The wording is the New International Version — worth checking against your own copy as…"}, {"t": 3, "l": "Three Passages to Sit With", "h": "Three full chapters matched to tonight's text", "x": "Psalm 127 · A song of ascents. Of Solomon. The Songs of Ascents · Psalms 120–134 \"Unless the LORD builds the house\" Five verses; read them twice, once for the parents and once for the children. The first time, stop at he grants sleep to those he loves and ask what you were planning to stay awake…"}, {"t": 3, "l": "Study Tactics — Going to Another Level", "h": "Five quiet-time methods, sized for tonight", "x": "1 · SOAP — fifteen minutes. Scripture, Observation, Application, Prayer. Write out Psalm 127:1–3 by hand. Observe one thing only: who is doing the building. Apply it to one specific piece of this week. Then pray it back — name the house, name the children, and stop. 2 · Verse mapping — twenty…"}, {"t": 3, "l": "One Invitation This Week", "h": "", "x": "Name the gift out loud, once a day, at the table. Take the Remember This question and make it the week's habit: who in your family are you thankful for tonight? Each person names one person in the house and one specific reason — not “because she's nice”, but the actual thing she did or the actual…"}]}};
+    var root = document.getElementById('lantern-example'); if (!root) return;
+    var ed = 'lds', tier = 1;
+    try { if (localStorage.getItem('lst:edition') === 'christian') ed = 'christian'; } catch (e) {}
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function draw() {
+      var d = DATA[ed], html = '';
+      root.querySelector('[data-lx="eyebrow"]').textContent = d.head[0];
+      root.querySelector('[data-lx="title"]').textContent = d.head[1];
+      root.querySelector('[data-lx="ref"]').textContent = "Tonight's Scripture · " + d.head[2];
+      d.cards.forEach(function (c) {
+        if (c.t > tier) return;
+        html += '<div class="lx-card t' + c.t + (c.t === tier && tier > 1 ? ' is-new' : '') + '"><div class="k">' + esc(c.l) + '</div>' +
+                (c.h ? '<div class="h">' + esc(c.h) + '</div>' : '') + '<div class="x">' + esc(c.x) + '</div></div>';
+      });
+      root.querySelector('[data-lx="cards"]').innerHTML = html;
+      root.querySelectorAll('[data-ed]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ed') === ed ? 'true' : 'false'); });
+      root.querySelectorAll('[data-tier]').forEach(function (b) { b.setAttribute('aria-selected', +b.getAttribute('data-tier') === tier ? 'true' : 'false'); });
+    }
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-ed')) { ed = b.getAttribute('data-ed'); draw(); }
+      if (b.hasAttribute('data-tier')) { tier = +b.getAttribute('data-tier'); draw(); }
+    });
+    draw();
+  })();
+  </script>
+
 </body>
 </html>

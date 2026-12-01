@@ -15,10 +15,8 @@
    family who chose Light gets a flash of navy on every page, which looks like
    a fault.
 
-   WHERE THE CONTROL IS: the header, at the right, just before the subscribe
-   button — the corner where a reader looks for settings, and where the app
-   keeps its own theme chip. Also written out in full on My Account, because
-   that is where somebody goes looking for it if they miss the header.
+   WHERE THE CONTROL IS: My Account only (Dec 2026, Levi's call), wherever a
+   page carries [data-theme-picker]. Not in the header or phone menu.
 
    ⚠️ Colours are tokens now (see the top of style.css). If you add a rule with
    a literal `color: rgba(255,255,255,…)` or `color: #fff`, it will be right in
@@ -117,32 +115,10 @@
 
   function place() {
     if (locked()) return;
-    /* the header, just before the subscribe button */
-    if (!document.getElementById("lst-theme-head")) {
-      var cta = document.querySelector(".header-inner .nav-cta") ||
-                document.querySelector(".header-inner .btn-gold");
-      if (cta && cta.parentNode) {
-        cta.parentNode.insertBefore(group("lst-theme-head", false), cta);
-      } else {
-        var inner = document.querySelector(".header-inner");
-        if (inner) inner.appendChild(group("lst-theme-head", false));
-      }
-    }
-    /* the phone menu, at the foot of it — the header dots are too small a
-       target once the nav has collapsed to a burger, so on a phone the
-       control lives where the rest of the menu lives */
-    var mob = document.querySelector(".mobile-nav");
-    if (mob && !document.getElementById("lst-theme-mob")) {
-      var wrap = document.createElement("div");
-      wrap.className = "th-mob";
-      var cap = document.createElement("span");
-      cap.className = "th-mob-cap";
-      cap.textContent = "Colour theme";
-      wrap.appendChild(cap);
-      wrap.appendChild(group("lst-theme-mob", true));
-      mob.appendChild(wrap);
-    }
-
+    /* Dec 2026 (Levi): the theme control lives on My Account ONLY.
+       It used to be added to the header and the phone menu as well; those
+       were taken out so the header holds navigation and the one gold button.
+       The saved choice still applies on every page from <head>. */
     /* and spelled out wherever a page asks for it */
     var slots = document.querySelectorAll("[data-theme-picker]");
     for (var i = 0; i < slots.length; i++) {

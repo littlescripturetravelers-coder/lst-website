@@ -20,7 +20,7 @@
   <script src="js/lst-edition.js"></script>
   <style>
     .page-hero {
-      background-image: url('images/sky-blue.jpg');
+      background-image: var(--lst-sky); /* brand refresh: drawn sky, no photo */
       background-size: cover;
       background-position: center;
       position: relative;
@@ -84,7 +84,7 @@
     }
     .blog-featured-img {
       min-height: 280px;
-      background: url('images/hero-bg.jpg') center/cover;
+      background: var(--lst-sky);
       position: relative;
     }
     .blog-featured-img::after {

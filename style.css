@@ -3878,3 +3878,49 @@ html[data-theme="light"] .lav-modalhost .modal { background: #ffffff; }
 
 /* the brand icons before js/line-icons.js fills them (Levi, 23 Nov 2026): the room they take, so nothing moves */
 i[data-lli]{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em}
+
+/* ════════════════════════════════════════════════════════════════
+   BRAND REFRESH — Dec 2026 (Brand Style Sheet v2.0)
+
+   1. Traditional now sits on the brand's own Midnight Navy (#1B2D5F)
+      instead of the near-black navy the site drifted to. Dark and Light
+      keep their own tokens (their selectors are more specific).
+   2. --lst-sky is the ONE night sky for every hero: a clean gradient with
+      crisp drawn stars. It replaces the photographs (hero-bg.jpg,
+      sky-*.jpg), which went soft and blotchy when stretched to full width.
+      Use it as   background-image: var(--lst-sky);
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --page:    #14244F;
+  --page-2:  #1B2D5F;
+  --page-3:  #24396F;
+  --surface: #22376F;
+  --lst-sky:
+    radial-gradient(1.4px 1.4px at 8% 14%,  rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(1px 1px     at 17% 32%, rgba(255,255,255,.7)  50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 26% 9%,  rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 34% 48%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 43% 18%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1px 1px     at 52% 6%,  rgba(255,255,255,.7)  50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 28%, rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 69% 12%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 77% 40%, rgba(255,255,255,.8)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 85% 8%,  rgba(255,255,255,.75) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 93% 24%, rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 5% 62%,  rgba(255,255,255,.5)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 96% 66%, rgba(255,255,255,.5)  50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 30% 22%, rgba(245,197,24,.85)  50%, transparent 51%),
+    radial-gradient(2px 2px     at 72% 18%, rgba(245,197,24,.75)  50%, transparent 51%),
+    radial-gradient(900px 420px at 78% -10%, rgba(91,211,220,.16), transparent 62%),
+    radial-gradient(700px 380px at 12% 0%,   rgba(245,197,24,.09), transparent 60%),
+    linear-gradient(180deg, #24397C 0%, #1B2D5F 50%, #14244F 100%);
+}
+/* a hero that used a photograph keeps its pinned (dark) palette in Light,
+   so it must match the refreshed navy too */
+html[data-theme="light"] .on-photo,
+html[data-theme="light"] .on-dark,
+html[data-theme="light"] .bs-art {
+  --page: #14244F; --page-2: #1B2D5F; --page-3: #24396F; --surface: #22376F;
+}
+/* the sky is drawn, not photographed: no stretching, no blur */
+.lst-sky-bg { background-image: var(--lst-sky) !important; background-size: auto !important; background-repeat: no-repeat !important; }
