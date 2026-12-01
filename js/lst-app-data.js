@@ -85,6 +85,12 @@
   }
 
   /* ======================================================== FAMILY STORIES */
+  function dateOfRow(r) {
+    var m = /^night:(\d{4}-\d{2}-\d{2})$/.exec(String(r.story_id || ""));
+    if (m) return m[1];
+    if (r.year != null) return null;               /* a history story is dated by its year */
+    return r.created_at ? String(r.created_at).slice(0, 10) : null;
+  }
   var family = {
     /* Everything this account has, newest first. */
     list: function () {
@@ -110,7 +116,9 @@
         authorId: r.user_id || null,
         authorName: r.author_name || "",
         other: !!(me && r.user_id && r.user_id !== me),
-        date: r.entry_date || null,
+        /* the day it belongs to: its own date, else the night it answered (story_id night:YYYY-MM-DD),
+           else the day it was written */
+        date: r.entry_date || dateOfRow(r),
         title: r.story_title || r.title || "",     // `title` = older website rows
         scripture: r.scripture || "",
         answers: Array.isArray(r.answers) ? r.answers : [],
@@ -125,7 +133,7 @@
         year: r.year == null ? null : r.year,
         storyId: r.story_id || "",
         kind: r.kind || (r.entry_date ? "journal" : "history"),
-        sortKey: r.entry_date || (r.year != null ? String(r.year) + "-99-99" : "0000-00-00")
+        sortKey: r.entry_date || (r.year != null ? String(r.year) + "-99-99" : (dateOfRow(r) || "0000-00-00"))
       };
     },
 
@@ -177,8 +185,13 @@
       var key = "night:" + (night.date || night.id || "");
       var who = extra.person || "";
 
-      var find = sb().from("family_stories").select("*")
-        .eq("story_id", key).eq("kind", "journal");
+      /* THE NIGHT'S DATE (Levi, 1 Dec 2026: "the answers do need to be under the date that the questions
+         were included in the morning lantern"). The night's own row is found by its story_id or, if the
+         phone wrote it first, by its date - so the website and the app share ONE row for the night (the
+         account keeps one per person per date) and a website answer joins it rather than being lost. */
+      var nd = /^\d{4}-\d{2}-\d{2}$/.test(String(night.date || "")) ? String(night.date) : null;
+      var find = sb().from("family_stories").select("*").eq("user_id", uid())
+        .or(nd ? 'story_id.eq."' + key + '",entry_date.eq.' + nd : 'story_id.eq."' + key + '"');
 
       return find.then(function (res) {
         var rows = (res && res.data) || [];
@@ -220,6 +233,10 @@
           story_id: key,
           updated_at: new Date().toISOString()
         };
+        /* the grown-up's own answers carry the night's date (a child's row keeps it in story_id, since
+           the account holds one dated row per person and the grown-up's is that one) */
+        if (!who && nd) row.entry_date = nd;
+        if (mine && mine.story_title && !night.title) row.story_title = mine.story_title;
 
         if (mine) return sb().from("family_stories").update(row).eq("id", mine.id);
         return sb().from("family_stories").insert(row);
@@ -231,8 +248,9 @@
     answersFor: function (night) {
       if (!ready()) return Promise.resolve([]);
       var key = "night:" + (night.date || night.id || "");
+      var nd = /^\d{4}-\d{2}-\d{2}$/.test(String(night.date || "")) ? String(night.date) : null;
       return sb().from("family_stories").select("*")
-        .eq("story_id", key).eq("kind", "journal")
+        .or(nd ? 'story_id.eq."' + key + '",entry_date.eq.' + nd : 'story_id.eq."' + key + '"')
         .then(function (res) {
           if (res.error) return [];
           /* only this person's own answers fill their boxes - never someone else's in the family */
