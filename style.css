@@ -3963,3 +3963,133 @@ html[data-theme="light"] .member-bar { background: #F4F6FB; }
 /* Levi (1 Dec): the Morning Lantern row matches the top row exactly. */
 .member-bar { background: transparent; }
 html[data-theme="light"] .member-bar { background: transparent; }
+
+/* ============================================================
+   THE MORNING LANTERN PAGE (tonight.html) — the home page sample's look
+   Levi, 1 Dec 2026: "I want it to look like the sample", and only the logo
+   and the name at the top left, which go back home. Fixed sample colours,
+   the same in every theme, like the sample on the home page.
+   ============================================================ */
+.lantern-bar{position:sticky;top:0;z-index:50;background:#1B2D5F;border-bottom:1px solid rgba(245,197,24,.25)}
+.lantern-bar-home{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;color:#fff;text-decoration:none;font:600 1.05rem Fredoka,sans-serif}
+.lantern-bar-home img{width:44px;height:auto;display:block}
+.lantern-bar-home:hover span{color:#F5C518}
+.tl-page{background:var(--lst-sky,#14244F);padding:28px 14px 56px;min-height:70vh}
+.tl-page #lst-tonight{max-width:680px;margin:0 auto}
+.tl{background:#fff;color:#1B2D5F;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.4),0 0 0 8px rgba(255,255,255,.08);overflow:hidden}
+.tl-top{background:#1B2D5F;color:#fff;padding:18px 22px 0}
+.tl-meta{display:flex;justify-content:space-between;align-items:center;font:700 13px Nunito,sans-serif;color:#C9D3EC}
+.tl-ex{background:rgba(91,211,220,.18);color:#5BD3DC;padding:4px 10px;border-radius:999px;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:11px}
+.tl-eyebrow{font-size:12px;color:#C9D3EC;margin-top:10px}
+.tl .tl-title{font:600 24px/1.2 Fredoka,sans-serif;color:#fff;margin:10px 0 4px}
+.tl-ref{font-size:14px;color:#F5C518;font-weight:700}
+.tl-ref a{color:#F5C518}
+.tl-tabs{display:flex;gap:6px;margin-top:16px}
+.tl-tab{flex:1;font:800 14px Nunito,sans-serif;color:#C9D3EC;background:transparent;border:0;padding:12px 6px;border-radius:14px 14px 0 0;cursor:pointer}
+.tl-tab[aria-selected="true"]{background:#F4F6FB;color:#1B2D5F}
+.tl-tab:focus-visible{outline:3px solid #5BD3DC;outline-offset:-3px}
+.tl-tab small{display:block;font-weight:700;font-size:11px;opacity:.75}
+.tl-top:not(:has(.tl-tabs)){padding-bottom:18px}
+.tl-cards{padding:22px;display:grid;gap:14px;background:#F4F6FB}
+.tl-cards > *{margin:0}
+.tl .rd-card{--k:#D9A227;background:#fff;border-radius:16px;padding:18px 20px;border:0;border-left:5px solid var(--k);box-shadow:0 2px 10px rgba(27,45,95,.06);margin:0;color:#33416B}
+.tl .rd-card .rd-label{font:800 11px Nunito,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--k);margin:0 0 6px;border:0;padding:0}
+.tl .rd-card .rd-label::before,.tl .rd-card .rd-label::after{display:none}
+.tl .rd-card p,.tl .rd-card li{font-size:var(--rd-size,16px);color:#33416B;line-height:1.55}
+.tl .rd-card p{margin:6px 0 0}
+.tl .rd-card h4,.tl .rd-card .rd-who{font:600 18px Fredoka,sans-serif;color:#1B2D5F}
+.tl .rd-card blockquote{font-style:italic;color:#1B2D5F;font-size:17px;margin:6px 0 0;border:0;padding:0;background:none}
+.tl .rd-card a{color:#1B2D5F}
+.tl .tl-c1{--k:#1E8E98}.tl .tl-c2{--k:#D9A227}.tl .tl-c3{--k:#9C6FB6}.tl .tl-c4{--k:#3FA34D}.tl .tl-c5{--k:#D4623C}
+.tl .tl-heart{--k:#A07800;background:#FFF8DE;border-left-color:#F5C518}
+.tl .tl-atone{--k:#1E8E98;background:#EAF9FA;border-left-color:#5BD3DC}
+.tl .tl-res{--k:#D9A227;border-left-color:#1B2D5F}
+.tl-resbtn{display:flex;gap:12px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:12px;background:#EEF2FB;color:#1B2D5F;text-decoration:none}
+.tl-resbtn:hover{background:#E2E8F7}
+.tl-ri{font-size:22px;line-height:1}
+.tl-resbtn b{display:block;font:800 15px Nunito,sans-serif}
+.tl-resbtn small{display:block;font:700 13px Nunito,sans-serif;color:#5a6688}
+.tl .rd-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;color:#5a6688}
+.tl .rd-tool{background:#fff;color:#1B2D5F;border:1px solid #D8DEEC;border-radius:999px}
+.tl .rd-tool.on{background:#F5C518;border-color:#F5C518}
+.tl-foot{padding:14px 22px;font-size:13px;color:#6B78A0;background:#fff;border-top:1px solid #E6EAF4}
+.tl .rd-aside{color:#5a6688;font-size:14px}
+@media (max-width:520px){.tl-page{padding:14px 8px 40px}.tl{border-radius:22px}.tl-cards{padding:14px}.tl-tab{font-size:13px;padding:10px 4px}}
+
+/* The Lantern card area always reads on light paper (the sample's colours), so every
+   older reader rule inside it resolves to dark ink, whatever the site theme. */
+.tl-cards {
+  --page:      #E9EEF7;
+  --page-2:    #F4F7FC;
+  --page-3:    #ffffff;
+  --surface:   #ffffff;
+  --navy-deep:    #E9EEF7;
+  --navy-mid:     #F4F7FC;
+  --navy-light:   #ffffff;
+  --navy-surface: #ffffff;
+
+  --ink:       #1B2D5F;
+  --ink-100:   #16244d;
+  --ink-92:    #1B2D5F;
+  --ink-85:    #22335F;
+  --ink-78:    #2c3d69;
+  --ink-70:    #38486f;
+  --ink-62:    #465575;
+  --ink-55:    #51607d;
+
+  --fill-04:   rgba(27,45,95,0.035);
+  --fill-06:   rgba(27,45,95,0.05);
+  --fill-08:   rgba(27,45,95,0.07);
+  --fill-12:   rgba(27,45,95,0.10);
+  --fill-16:   rgba(27,45,95,0.14);
+  --edge-08:   rgba(27,45,95,0.10);
+  --edge-12:   rgba(27,45,95,0.14);
+  --edge-22:   rgba(27,45,95,0.22);
+  --edge-35:   rgba(27,45,95,0.34);
+
+  --gold-ink:  #7a5c00;
+  --teal-ink:  #106d75;
+
+  --white:    #1B2D5F;
+  --white-90: #1B2D5F;
+  --white-70: #38486f;
+  --white-40: #51607d;
+  --white-15: rgba(27,45,95,0.12);
+  --white-08: rgba(27,45,95,0.07);
+
+  --shadow:    rgba(27,45,95,0.18);
+
+  /* Paper. The darker the navy was, the more tint it keeps, so the layering
+     that shaped the page in Traditional still shapes it here. */
+  --rgb-navy-deep:  228,235,246;
+  --rgb-navy-mid:   236,241,249;
+  --rgb-navy-light: 245,248,252;
+  --rgb-navy-abyss: 226,233,245;
+  --rgb-navy-pitch: 223,231,244;
+  --rgb-navy-void:  220,229,243;
+  --rgb-navy-slate: 242,246,251;
+  --rgb-navy-royal: 246,249,253;
+  --rgb-navy-ocean: 238,243,250;
+  --rgb-navy-sea:   233,239,248;
+
+  --cream-ink:    #38486f;
+  --cream-ink-40: #51607d;
+  --cream-ink-35: #5b6a86;
+
+  --gold-ink-85: #7a5c00;
+  --gold-ink-80: #7b5d02;
+  --gold-ink-75: #7d6006;
+  --gold-ink-70: #7f6410;
+  --gold-ink-65: #7f6410;
+  --gold-ink-60: #7f6410;
+  --gold-ink-45: #816713;
+
+  --warn-ink: #b4123a;
+  --good-ink: #0f6b3f;
+  --family-ink: #a3175c;
+  --patriot-ink: #a5122a;
+}
+.tl .rd-body{max-width:none;margin:0}
+.tl .rd-tool-lbl{color:#5a6688}
+.tl-top .tl-ref a{color:#F5C518;border-bottom-color:rgba(245,197,24,.5)}
+.lantern-bar-home span{color:#fff}
