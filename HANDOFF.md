@@ -2194,3 +2194,10 @@ tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
 ## 49. Home hero: the four Travelers, no background (1 Dec 2026)
 - images/travelers-hero.webp (1600×1138, clear background) replaces the round logo in the home hero (`.badge-plate.hero-four`). Made from Levi's starry-sky group picture: background removed (rembg isnet-general-use), the faded star taken out, cropped to the children, upscaled 2× with Lanczos and sharpened, saved at 1600 px wide.
 - Laptop: picture column 1.05fr beside the text, up to 640 px wide. Phone: up to 520 px, above the headline.
+- Bigger (1 Dec 2026): on screens 900 px+ the hero is up to 1380 px wide, words left-aligned on the left (headline clamp 40–62 px), the Travelers in a 1.35fr column (about 740 px wide on a laptop). The moon (a true masked crescent) and its gold star are their own corner drawing `.hero-moon`, pinned top-right so they show at every screen size; they were taken out of the stretched sky drawing, which cut them off.
+
+## 50. One header row: "Inside Your Subscription" is a menu (1 Dec 2026)
+- The second header row (`nav.member-bar`) is gone from all 54 pages. Its nine links (The Morning Lantern, The LST Library, Virtue Library, Family Stories, Journal, Timeline, Scriptures, Study & Tests, Printables) are now the "Inside Your Subscription" dropdown (`li.has-dropdown.nav-inside`, parent link tonight.html), just before My Account; on phones it is a fold-out group in the menu. Script used: /tmp/subnav.py pattern (insert before the My Account li, replace the nine single phone-menu rows).
+- Gold header button now reads "Try 7 Days Free". style.css end: tighter top-row spacing at ≤1600/1440/1300px, phone menu below 1180px, and the last two menus (Inside Your Subscription, My Account) open toward the left so they never run off the screen.
+- main.js marks the current page inside the new menu (aria-current).
+- Known, older: blog.html is slightly wider than a phone screen (482px at 390); it was 553px before this change.

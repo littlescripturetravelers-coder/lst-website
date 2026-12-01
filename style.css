@@ -4093,3 +4093,14 @@ html[data-theme="light"] .member-bar { background: transparent; }
 .tl .rd-tool-lbl{color:#5a6688}
 .tl-top .tl-ref a{color:#F5C518;border-bottom-color:rgba(245,197,24,.5)}
 .lantern-bar-home span{color:#fff}
+
+/* One header row with "Inside Your Subscription" as a menu of its own
+   (Levi, 1 Dec 2026). Tightened so the whole row fits beside the logo and
+   the gold button on a laptop; below 1180px it becomes the phone menu. */
+@media (max-width:1600px){ .main-nav ul{gap:0} .main-nav li.has-dropdown > a{padding:.5rem .5rem;font-size:.87rem} }
+@media (max-width:1440px){ .main-nav li.has-dropdown > a{padding:.45rem .38rem;font-size:.82rem} .nav-cta{font-size:.85rem;padding:.6rem 1.05rem;margin-left:.5rem;white-space:nowrap} }
+@media (max-width:1300px){ .main-nav li.has-dropdown > a{padding:.4rem .3rem;font-size:.78rem} .main-nav .nav-arrow{display:none} }
+@media (max-width:1180px){ .main-nav{display:none} .nav-cta{display:none} .mobile-menu-btn{display:flex} }
+/* the last two menus open toward the left so they never run off the screen */
+.main-nav li.nav-inside .nav-dropdown-panel,
+.main-nav li.has-dropdown:last-child .nav-dropdown-panel { left: auto !important; right: 0 !important; }
