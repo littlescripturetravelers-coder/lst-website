@@ -472,6 +472,38 @@
     @media (max-width: 1000px) { .an-parts { grid-template-columns:1fr 1fr; } .an-wrap { grid-template-columns:1fr; } }
     @media (max-width: 560px) { .an-parts { grid-template-columns:1fr; } }
   </style>
+
+  <style>
+    /* HOW / GAINS / OFFER / ROOTS (brand refresh, Dec 2026) — tokens only. */
+    .hw { background: var(--page); }
+    .hw-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .hw-step { background:var(--fill-06); border:1px solid var(--edge-12); border-radius:22px; padding:1.5rem; }
+    .hw-when { display:block; font-weight:800; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-ink); margin-bottom:.75rem; }
+    .hw-step h3 { font-family:var(--font-display); font-size:1.15rem; color:var(--ink); margin:0 0 .35rem; }
+    .hw-step p { font-size:.95rem; color:var(--ink-78); margin:0; }
+    .gn { background: var(--page); }
+    .gn-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .gn-card { background:var(--surface); border:1px solid var(--edge-12); border-radius:22px; padding:2rem; }
+    .gn-card h2 { font-size:1.6rem; margin:0 0 1.1rem; }
+    .gn-ticks { list-style:none; display:grid; gap:.8rem; padding:0; margin:0; }
+    .gn-ticks li { position:relative; padding-left:2rem; color:var(--ink-78); }
+    .gn-ticks li::before { content:"✓"; position:absolute; left:0; top:.1rem; width:22px; height:22px; border-radius:50%; background:var(--gold); color:var(--on-gold); font-weight:900; font-size:.8rem; display:grid; place-items:center; }
+    .gn-ticks strong { color:var(--ink); }
+    .of { background: var(--page-2); }
+    .of-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+    .of-card { background:var(--fill-06); border:1px solid var(--edge-12); border-top:4px solid var(--gold); border-radius:20px; padding:1.5rem; }
+    .of-card h3 { font-family:var(--font-display); font-size:1.25rem; color:var(--gold-ink); margin:0 0 .75rem; }
+    .of-card ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
+    .of-card li { position:relative; padding-left:1.1rem; font-size:.95rem; color:var(--ink-78); }
+    .of-card li::before { content:""; position:absolute; left:0; top:.6rem; width:6px; height:6px; border-radius:50%; background:var(--amber, #D9A227); }
+    .rt { background: var(--page); }
+    .rt-grid { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; text-align:left; }
+    .rt-grid p { color:var(--ink-78); }
+    .rt-mission { background:var(--surface); border:1px solid var(--gold); border-radius:22px; padding:2rem; }
+    .rt-mission p { margin:.75rem 0 1rem; }
+    @media (max-width: 960px) { .hw-steps, .of-grid { grid-template-columns:1fr 1fr; } .gn-grid, .rt-grid { grid-template-columns:1fr; } }
+    @media (max-width: 560px) { .hw-steps, .of-grid { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
 <script>
@@ -511,7 +543,7 @@
             <a href="#home" class="nav-link-parent">Home <span class="nav-arrow">▾</span></a>
             <div class="nav-dropdown-panel">
               <div class="nav-dropdown-inner">
-                <a href="#inside" class="nav-dropdown-item">
+                <a href="#offer" class="nav-dropdown-item">
                   <span class="nav-dropdown-item-title">What's Inside</span>
                   <span class="nav-dropdown-item-desc">Stories, characters, and how it all works</span>
                 </a>
@@ -519,11 +551,11 @@
                   <span class="nav-dropdown-item-title">How It Works</span>
                   <span class="nav-dropdown-item-desc">Three simple steps to start tonight</span>
                 </a>
-                <a href="#vision" class="nav-dropdown-item">
+                <a href="#a-night" class="nav-dropdown-item">
                   <span class="nav-dropdown-item-title">Our Vision</span>
                   <span class="nav-dropdown-item-desc">Why we built Little Scripture Travelers</span>
                 </a>
-                <a href="#ways" class="nav-dropdown-item">
+                <a href="#plans" class="nav-dropdown-item">
                   <span class="nav-dropdown-item-title">Subscription Plans</span>
                   <span class="nav-dropdown-item-desc">Find the plan that fits your family</span>
                 </a>
@@ -531,15 +563,15 @@
                   <span class="nav-dropdown-item-title">Meet the Travelers</span>
                   <span class="nav-dropdown-item-desc">Beau, Scout, Willow &amp; Wren</span>
                 </a>
-                <a href="#story" class="nav-dropdown-item">
+                <a href="our-story.html" class="nav-dropdown-item">
                   <span class="nav-dropdown-item-title">Our Story</span>
                   <span class="nav-dropdown-item-desc">How a dad in Utah started this journey</span>
                 </a>
-                <a href="#blog" class="nav-dropdown-item">
+                <a href="blog.html" class="nav-dropdown-item">
                   <span class="nav-dropdown-item-title">From the Blog</span>
                   <span class="nav-dropdown-item-desc">Faith &amp; parenting inspiration</span>
                 </a>
-                <a href="#books" class="nav-dropdown-item">
+                <a href="books.html" class="nav-dropdown-item">
                   <span class="nav-dropdown-item-title">Our Books</span>
                   <span class="nav-dropdown-item-desc">48 illustrated scripture stories</span>
                 </a>
@@ -823,6 +855,249 @@
       
     </section>
 
+    <!-- ── HOW IT WORKS (brand refresh, Dec 2026) ── -->
+    <section class="hw section-pad" id="how">
+      <div class="container">
+        <div class="tn-head">
+          <div class="section-label">✦ HOW IT WORKS ✦</div>
+          <h2>Four small steps. One sacred bedtime.</h2>
+          <p>Everything is ready before you are. You bring the love; we bring the lesson.</p>
+        </div>
+        <div class="hw-steps">
+          <div class="hw-step"><span class="hw-when">Morning</span><span class="an-n">1</span><h3>Light your Lantern</h3><p>A short gospel study prepares your heart for tonight's lesson. Quick, medium, or deep: whatever your morning allows.</p></div>
+          <div class="hw-step"><span class="hw-when">Bedtime</span><span class="an-n">2</span><h3>Read tonight's story</h3><p>Your child travels into a true scripture story with the Travelers. It follows Come, Follow Me week by week.</p></div>
+          <div class="hw-step"><span class="hw-when">Bedtime</span><span class="an-n">3</span><h3>Sing the lullaby</h3><p>A new song each night helps the lesson settle gently into your child's heart.</p></div>
+          <div class="hw-step"><span class="hw-when">Bedtime</span><span class="an-n">4</span><h3>Share your heart</h3><p>One short question helps you tell your own story, your testimony, or an ancestor's story.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TRY A WHOLE NIGHT (brand refresh, Dec 2026) ──
+         A real free night: the story (read to you, words lighting up), the
+         song, and that night's real Morning Lantern at all three depths.
+         The Lantern cards are the real labels and opening words of
+         lantern/children-are-a-gift/ (both editions), excerpts only. -->
+    <section class="try-night section-pad on-photo" id="try-a-night" style="background-image:var(--lst-sky);">
+      <div class="container">
+        <div class="tn-head">
+          <div class="section-label">✦ TRY A WHOLE NIGHT, FREE ✦</div>
+          <h2>See exactly what your family gets</h2>
+          <p>This is a real night from the app: the story, the song, and the Morning Lantern that prepares you for it. No sign-up needed.</p>
+        </div>
+        <div class="tn-grid">
+          <a class="tn-tile" href="sample.html">
+            <span class="tn-kicker">Tonight's story</span>
+            <h3>Children Are a Gift</h3>
+            <p>Turn the illustrated pages with Willow, or tap play and hear the story read to you, each line lighting up as it is read.</p>
+            <span class="tn-go">Read the story &rarr;</span>
+          </a>
+          <div class="tn-tile">
+            <span class="tn-kicker">Tonight's song</span>
+            <h3>The lullaby for this night</h3>
+            <p>Every story has its own lullaby, written to carry the lesson gently into sleep.</p>
+            <audio controls preload="none" src="lantern/children-are-a-gift/children-are-a-gift-lullaby.mp3" aria-label="Tonight's lullaby for Children Are a Gift"></audio>
+            <a class="tn-go" href="lantern/children-are-a-gift/children-are-a-gift-lullaby.html">See the words &rarr;</a>
+          </div>
+          <a class="tn-tile" href="#lantern-example">
+            <span class="tn-kicker">For you, in the morning</span>
+            <h3>The Morning Lantern</h3>
+            <p>A gospel study tied to tonight's story, in a quick, medium or deep read. Try it below.</p>
+            <span class="tn-go">Open the example &darr;</span>
+          </a>
+        </div>
+
+        <div class="lx" id="lantern-example">
+          <div class="lx-copy">
+            <div class="section-label">✦ THE MORNING LANTERN ✦</div>
+            <h2>Light your Lantern before the lights go low.</h2>
+            <p>Each morning, the Morning Lantern prepares you for tonight's lesson. Pick the depth your morning allows. This is the real Morning Lantern for tonight's story, the same page the app opens.</p>
+            <ul class="lx-list">
+              <li><strong>Quick read, 6 cards:</strong> tonight's story, the Traveler of the Night, the verse of the day, and A Parent's Heart for Tonight</li>
+              <li><strong>Medium read, 14 cards:</strong> adds history, word studies, a prophet's or teacher's words, and conversation starters</li>
+              <li><strong>Deep read, 25 cards:</strong> adds the full passage, cross-references, commentary, connecting the dots, and study tactics</li>
+            </ul>
+            <a href="/subscribe.html#plans" class="btn btn-gold btn-lg" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
+          </div>
+          <div class="lx-device">
+            <div class="lx-eds" role="group" aria-label="Edition">
+              <button type="button" data-ed="lds" aria-pressed="true">Latter-day Saint edition</button>
+              <button type="button" data-ed="christian" aria-pressed="false">Christian edition</button>
+            </div>
+            <div class="lx-phone">
+              <iframe class="lx-frame" title="The real Morning Lantern for Children Are a Gift" loading="lazy"
+                src="lantern/children-are-a-gift/morning-lantern-lds.html"></iframe>
+            </div>
+            <p class="lx-foot">This is the real Morning Lantern for this night, exactly as it opens in the app. Scroll it, and tap the ⋯ button to switch between Quick, Medium and Deep.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── A NIGHT WITH LST (Dec 2026): the five-part rhythm, an adaptable
+         bedtime routine, and Levi's own note. Five parts confirmed by Levi
+         1 Dec 2026: Story, Live It (Traveler of the Night), Feel It (Five
+         Stones), Remember It, Share It (A Parent's Heart → parent's story and
+         testimony). Keep these names in step with our-story.html. -->
+    <section class="a-night section-pad" id="a-night">
+      <div class="container">
+        <div class="tn-head">
+          <div class="section-label">✦ A NIGHT WITH LITTLE SCRIPTURE TRAVELERS ✦</div>
+          <h2>Every story has five small parts</h2>
+          <p>Ten quiet minutes, the same gentle rhythm every night. Children thrive on routine, and night after night, this one teaches them to love being in the scriptures every day.</p>
+        </div>
+        <ol class="an-parts">
+          <li><span class="an-n">1</span><h3>The Story</h3><p>Tonight's true scripture story, told in the smallest words that still carry the meaning.</p></li>
+          <li><span class="an-n">2</span><h3>Live It</h3><p>The Scripture Traveler of the Night shows your child how to live the story in their own day.</p></li>
+          <li><span class="an-n">3</span><h3>Feel It</h3><p>A feeling moment with the Five Stones helps your child name a feeling and choose well.</p></li>
+          <li><span class="an-n">4</span><h3>Remember It</h3><p>One "Remember This" line helps your child see themselves in Heavenly Father's word.</p></li>
+          <li><span class="an-n">5</span><h3>Share It</h3><p>A Parent's Heart gives you a question to ponder, so you can share your own story and testimony.</p></li>
+        </ol>
+
+        <div class="an-wrap">
+          <div class="an-routine">
+            <h3 class="an-h">Our bedtime routine (make it yours)</h3>
+            <ol class="an-steps">
+              <li><strong>Set a reminder in the app.</strong> It tells you when it's time to start getting ready for bed.</li>
+              <li><strong>Start tonight's song.</strong> When the lullaby begins, the children know bedtime is coming.</li>
+              <li><strong>Get ready together.</strong> Brush teeth, and let each child choose their own pajamas.</li>
+              <li><strong>Open the scriptures beside the story.</strong> Keep your own copy of the scriptures with you, so your children see where tonight's story comes from.</li>
+              <li><strong>Read the five parts.</strong> Story, Live It, Feel It, Remember It, Share It.</li>
+              <li><strong>Let the lullaby close the night.</strong> Lights low, voices soft.</li>
+            </ol>
+            <p class="an-fine">Every family is different. Change the order, skip a step, or add your own.</p>
+          </div>
+          <figure class="an-note">
+            <span class="an-kicker">From Levi, the founder</span>
+            <blockquote>
+              <p>I have done this with my girls for about eight months. Some nights are really special. The Spirit is there, and we're able to point it out to our daughters. Other nights, they don't listen to the story at all.</p>
+              <p>It isn't always perfect, and it's okay to miss a night. But night after night, it helps me know I'm trying. And it's always there, ready, whenever we can do it.</p>
+            </blockquote>
+            <figcaption>Levi Lewis, dad and founder</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="travelers-section section-pad" id="travelers">
+      <div class="container">
+        <div class="section-label">✦ MEET THE TRAVELERS ✦</div>
+        <h2>Four little friends who guide every story</h2>
+        <p class="section-sub">Beau, Scout, Willow, and Wren help your child <em>feel</em> each scripture story, modeling courage, curiosity, compassion, and wonder along the way.</p>
+
+        <!-- Group photo -->
+        <div class="travelers-hero-img">
+          <img src="images/travelers-group.jpg" alt="Beau, Scout, Willow and Wren — the Little Scripture Travelers" loading="lazy" />
+        </div>
+
+        <div class="travelers-grid">
+          <div class="traveler-card">
+            <div class="traveler-portrait">
+              <img src="images/beau.jpg" alt="Beau — Bo the Brave" loading="lazy" />
+            </div>
+            <h3>Beau</h3>
+            <p class="traveler-title">"Bo the Brave"</p>
+            <p class="traveler-phrase"><em>"Big heart, brave start!"</em></p>
+            <p>Courage and faith</p>
+          </div>
+
+          <div class="traveler-card">
+            <div class="traveler-portrait">
+              <img src="images/scout.jpg" alt="Scout — Scout the Seeker" loading="lazy" />
+            </div>
+            <h3>Scout</h3>
+            <p class="traveler-title">"Scout the Seeker"</p>
+            <p class="traveler-phrase"><em>"Look and see — what could it be?"</em></p>
+            <p>Curiosity and discovery</p>
+          </div>
+
+          <div class="traveler-card">
+            <div class="traveler-portrait">
+              <img src="images/willow.jpg" alt="Willow — Willow the Warm" loading="lazy" />
+            </div>
+            <h3>Willow</h3>
+            <p class="traveler-title">"Willow the Warm"</p>
+            <p class="traveler-phrase"><em>"Warm hugs, warm hearts!"</em></p>
+            <p>Compassion and tenderness</p>
+          </div>
+
+          <div class="traveler-card">
+            <div class="traveler-portrait">
+              <img src="images/wren.jpg" alt="Wren — Wren the Wonderer" loading="lazy" />
+            </div>
+            <h3>Wren</h3>
+            <p class="traveler-title">"Wren the Wonderer"</p>
+            <p class="traveler-phrase"><em>"Pause and ponder — what a wonder!"</em></p>
+            <p>Wisdom and reflection</p>
+          </div>
+        </div>
+
+        <p class="travelers-note">In every story, the Travelers appear as gentle observer-guides, helping your child know how to feel as the scripture unfolds.</p>
+
+        <!-- Sky divider -->
+        <div class="sky-divider">
+          <img src="images/sky-blue.jpg" alt="" role="presentation" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHAT YOU GAIN (brand refresh, Dec 2026) ── -->
+    <section class="gn section-pad" id="gains">
+      <div class="container gn-grid">
+        <div class="gn-card">
+          <h2>What your child gains</h2>
+          <ul class="gn-ticks">
+            <li><strong>A love for the scriptures</strong> that grows night by night</li>
+            <li><strong>Words for their feelings</strong>, and the Five Stones to make good choices when emotions run high</li>
+            <li><strong>Resilience</strong> that comes from knowing their family's stories</li>
+            <li><strong>How the Holy Ghost feels</strong>, learned gently at your side</li>
+          </ul>
+        </div>
+        <div class="gn-card">
+          <h2>What you gain</h2>
+          <ul class="gn-ticks">
+            <li><strong>No prep.</strong> Every lesson is ready the moment you are</li>
+            <li><strong>A few quiet minutes</strong> each day to strengthen your own faith</li>
+            <li><strong>Teaching through stories</strong> instead of lectures</li>
+            <li><strong>A closer bond</strong> as you share your own testimony and family stories</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHAT'S INCLUDED (brand refresh, Dec 2026) ── -->
+    <section class="of section-pad" id="offer">
+      <div class="container">
+        <div class="tn-head">
+          <div class="section-label">✦ WHAT'S INCLUDED ✦</div>
+          <h2>Everything to make the gospel part of every day</h2>
+          <p>One subscription. Every tool, for every member of the family.</p>
+        </div>
+        <div class="of-grid">
+          <div class="of-card"><h3>Teach</h3><ul><li>Daily scripture stories that follow Come, Follow Me</li><li>A new song for every story</li><li>Collectible Traveler and scripture hero cards</li><li>Homeschool materials, printables and coloring books</li></ul></div>
+          <div class="of-card"><h3>Study</h3><ul><li>The Morning Lantern daily study for parents</li><li>Scriptures to mark up and take notes in</li><li>The Sacred World Timeline, with Heavenly Father's hand in history</li></ul></div>
+          <div class="of-card"><h3>Remember</h3><ul><li>A private journal with prompts</li><li>A digital family scrapbook in your own handwriting</li><li>Family Stories, kept safe for the years to come</li></ul></div>
+          <div class="of-card"><h3>Guide</h3><ul><li>The Virtue Library, to find the right story for tonight's need</li><li>Technology guidance for parents</li><li>Help for each stage of child and teen development</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ROOTS BEFORE THE STORM + MISSION (brand refresh, Dec 2026) ── -->
+    <section class="rt section-pad" id="why">
+      <div class="container rt-grid">
+        <div>
+          <div class="section-label">✦ WHY IT WORKS ✦</div>
+          <h2>Roots before the storm.</h2>
+          <p>Children remember stories long after they forget lectures. Family-science research shows that children who know their family's stories tend to feel more confident and better able to handle hard things.</p>
+          <p>That's why every night pairs a scripture story with your story: reading together, naming feelings, and hearing the stories of the people who love them.</p>
+        </div>
+        <div class="rt-mission">
+          <span class="an-kicker">Our mission</span>
+          <p>Little Scripture Travelers equips parents to raise children who know the scriptures, recognize the Holy Ghost, and follow Jesus Christ every day. Four young Travelers help children fall in love with scripture stories and show them how to live those stories in their own lives. We share our beliefs with love, honoring the truth people of every faith already hold and offering what we believe can strengthen and build upon it.</p>
+          <a class="tn-go" href="our-story.html">Read our story &rarr;</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── HOME SUBSCRIPTION SECTION ── -->
     <section id="plans" style="background:linear-gradient(180deg,var(--page) 0%,var(--page-2) 60%,var(--page) 100%);padding:3.5rem 1.5rem;">
       <div style="max-width:1100px;margin:0 auto;">
@@ -1103,327 +1378,6 @@
     </section>
     <!-- ── END HOME SUBSCRIPTION SECTION ── -->
 
-    <!-- WHAT'S INSIDE -->
-
-    <!-- ── TRY A WHOLE NIGHT (brand refresh, Dec 2026) ──
-         A real free night: the story (read to you, words lighting up), the
-         song, and that night's real Morning Lantern at all three depths.
-         The Lantern cards are the real labels and opening words of
-         lantern/children-are-a-gift/ (both editions), excerpts only. -->
-    <section class="try-night section-pad on-photo" id="try-a-night" style="background-image:var(--lst-sky);">
-      <div class="container">
-        <div class="tn-head">
-          <div class="section-label">✦ TRY A WHOLE NIGHT, FREE ✦</div>
-          <h2>See exactly what your family gets</h2>
-          <p>This is a real night from the app: the story, the song, and the Morning Lantern that prepares you for it. No sign-up needed.</p>
-        </div>
-        <div class="tn-grid">
-          <a class="tn-tile" href="sample.html">
-            <span class="tn-kicker">Tonight's story</span>
-            <h3>Children Are a Gift</h3>
-            <p>Turn the illustrated pages with Willow, or tap play and hear the story read to you, each line lighting up as it is read.</p>
-            <span class="tn-go">Read the story &rarr;</span>
-          </a>
-          <div class="tn-tile">
-            <span class="tn-kicker">Tonight's song</span>
-            <h3>The lullaby for this night</h3>
-            <p>Every story has its own lullaby, written to carry the lesson gently into sleep.</p>
-            <audio controls preload="none" src="lantern/children-are-a-gift/children-are-a-gift-lullaby.mp3" aria-label="Tonight's lullaby for Children Are a Gift"></audio>
-            <a class="tn-go" href="lantern/children-are-a-gift/children-are-a-gift-lullaby.html">See the words &rarr;</a>
-          </div>
-          <a class="tn-tile" href="#lantern-example">
-            <span class="tn-kicker">For you, in the morning</span>
-            <h3>The Morning Lantern</h3>
-            <p>A gospel study tied to tonight's story, in a quick, medium or deep read. Try it below.</p>
-            <span class="tn-go">Open the example &darr;</span>
-          </a>
-        </div>
-
-        <div class="lx" id="lantern-example">
-          <div class="lx-copy">
-            <div class="section-label">✦ THE MORNING LANTERN ✦</div>
-            <h2>Light your Lantern before the lights go low.</h2>
-            <p>Each morning, the Morning Lantern prepares you for tonight's lesson. Pick the depth your morning allows. This is the real Morning Lantern for tonight's story, the same page the app opens.</p>
-            <ul class="lx-list">
-              <li><strong>Quick read, 6 cards:</strong> tonight's story, the Traveler of the Night, the verse of the day, and A Parent's Heart for Tonight</li>
-              <li><strong>Medium read, 14 cards:</strong> adds history, word studies, a prophet's or teacher's words, and conversation starters</li>
-              <li><strong>Deep read, 25 cards:</strong> adds the full passage, cross-references, commentary, connecting the dots, and study tactics</li>
-            </ul>
-            <a href="/subscribe.html#plans" class="btn btn-gold btn-lg" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
-          </div>
-          <div class="lx-device">
-            <div class="lx-eds" role="group" aria-label="Edition">
-              <button type="button" data-ed="lds" aria-pressed="true">Latter-day Saint edition</button>
-              <button type="button" data-ed="christian" aria-pressed="false">Christian edition</button>
-            </div>
-            <div class="lx-phone">
-              <iframe class="lx-frame" title="The real Morning Lantern for Children Are a Gift" loading="lazy"
-                src="lantern/children-are-a-gift/morning-lantern-lds.html"></iframe>
-            </div>
-            <p class="lx-foot">This is the real Morning Lantern for this night, exactly as it opens in the app. Scroll it, and tap the ⋯ button to switch between Quick, Medium and Deep.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── A NIGHT WITH LST (Dec 2026): the five-part rhythm, an adaptable
-         bedtime routine, and Levi's own note. Five parts confirmed by Levi
-         1 Dec 2026: Story, Live It (Traveler of the Night), Feel It (Five
-         Stones), Remember It, Share It (A Parent's Heart → parent's story and
-         testimony). Keep these names in step with our-story.html. -->
-    <section class="a-night section-pad" id="a-night">
-      <div class="container">
-        <div class="tn-head">
-          <div class="section-label">✦ A NIGHT WITH LITTLE SCRIPTURE TRAVELERS ✦</div>
-          <h2>Every story has five small parts</h2>
-          <p>Ten quiet minutes, the same gentle rhythm every night. Children thrive on routine, and night after night, this one teaches them to love being in the scriptures every day.</p>
-        </div>
-        <ol class="an-parts">
-          <li><span class="an-n">1</span><h3>The Story</h3><p>Tonight's true scripture story, told in the smallest words that still carry the meaning.</p></li>
-          <li><span class="an-n">2</span><h3>Live It</h3><p>The Scripture Traveler of the Night shows your child how to live the story in their own day.</p></li>
-          <li><span class="an-n">3</span><h3>Feel It</h3><p>A feeling moment with the Five Stones helps your child name a feeling and choose well.</p></li>
-          <li><span class="an-n">4</span><h3>Remember It</h3><p>One "Remember This" line helps your child see themselves in Heavenly Father's word.</p></li>
-          <li><span class="an-n">5</span><h3>Share It</h3><p>A Parent's Heart gives you a question to ponder, so you can share your own story and testimony.</p></li>
-        </ol>
-
-        <div class="an-wrap">
-          <div class="an-routine">
-            <h3 class="an-h">Our bedtime routine (make it yours)</h3>
-            <ol class="an-steps">
-              <li><strong>Set a reminder in the app.</strong> It tells you when it's time to start getting ready for bed.</li>
-              <li><strong>Start tonight's song.</strong> When the lullaby begins, the children know bedtime is coming.</li>
-              <li><strong>Get ready together.</strong> Brush teeth, and let each child choose their own pajamas.</li>
-              <li><strong>Open the scriptures beside the story.</strong> Keep your own copy of the scriptures with you, so your children see where tonight's story comes from.</li>
-              <li><strong>Read the five parts.</strong> Story, Live It, Feel It, Remember It, Share It.</li>
-              <li><strong>Let the lullaby close the night.</strong> Lights low, voices soft.</li>
-            </ol>
-            <p class="an-fine">Every family is different. Change the order, skip a step, or add your own.</p>
-          </div>
-          <figure class="an-note">
-            <span class="an-kicker">From Levi, the founder</span>
-            <blockquote>
-              <p>I have done this with my girls for about eight months. Some nights are really special. The Spirit is there, and we're able to point it out to our daughters. Other nights, they don't listen to the story at all.</p>
-              <p>It isn't always perfect, and it's okay to miss a night. But night after night, it helps me know I'm trying. And it's always there, ready, whenever we can do it.</p>
-            </blockquote>
-            <figcaption>Levi Lewis, dad and founder</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="inside-section section-pad" id="inside">
-      <div class="container inside-layout">
-        <div class="inside-text">
-          <div class="section-label">✦ WHAT IS WAITING EACH MORNING ✦</div>
-          <h2>A complete bedtime scripture experience, waiting for you each morning by 5 AM Mountain Time, on the website and in the app.</h2>
-          <ul class="inside-list" role="list">
-            <li><span class="star-bullet">✦</span> <strong>An illustrated scripture story</strong>: short, vivid, guided by the four Travelers</li>
-            <li><span class="star-bullet">✦</span> <strong>A lullaby</strong>: gentle music to close the story and settle little hearts</li>
-            <li><span class="star-bullet">✦</span> <strong>A parent prompt</strong>: one simple question to spark a real conversation</li>
-            <li><span class="star-bullet">✦</span> <strong>On the website or in the app</strong>: the same story either way, ready whenever you are</li>
-          </ul>
-          <p class="inside-quote"><em>Dim the lights. Pajamas on. A soft lullaby plays. Little faces lean in as you read a short scripture story and share a testimony from your own heart. There is no scrolling and no noise, only a peaceful, sacred close to the day.</em></p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="how-section section-pad" id="how">
-      <div class="container">
-        <div class="section-label">✦ HOW THE JOURNEY WORKS ✦</div>
-        <h2>Four small steps. One sacred bedtime.</h2>
-
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-badge">STEP 1</div>
-            <h3>Start The Lantern</h3>
-            <p>The Lantern is our founding subscription: a nightly scripture story and a signature lullaby, waiting on the website and in the app every morning by 5 AM Mountain Time. Available now.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-badge">STEP 2</div>
-            <h3>Try It Free for 7 Days</h3>
-            <p>Your card isn’t charged until after your first full week of stories. Cancel anytime, no pressure.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-badge">STEP 3</div>
-            <h3>Read It Before Bedtime</h3>
-            <p>Your story arrives at 5 AM Mountain Time so you can read it first, reflect on the parent prompt, and come to bedtime already prepared. That quiet preparation is what turns bedtime into a sacred experience.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-badge">STEP 4</div>
-            <h3>Build a Sacred Routine</h3>
-            <p>Dim the lights, snuggle close, and let the scriptures gently close the day together. Night after night, it becomes the moment your children ask for.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ── President Nelson Quotes / Vision Section ────────────────────── -->
-
-    <!-- THREE WAYS TO TRAVEL -->
-    <section class="ways-section section-pad" id="ways">
-      <div class="container">
-        <div class="section-label">✦ THREE WAYS TO TRAVEL WITH US ✦</div>
-        <h2>Choose how your family begins the journey</h2>
-        <p class="section-sub">Whether you want to watch, read, or open a new story every morning, there's a doorway that fits your family tonight.</p>
-
-        <div class="ways-grid">
-          <div class="way-card">
-            <div class="way-icon">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            </div>
-            <div class="way-badge">FREE</div>
-            <h3>Watch on YouTube</h3>
-            <p>Animated bedtime stories the whole family can stream, with no signup and no sign-in. The easiest way to meet the Travelers.</p>
-            <a href="watch.html" class="btn btn-outline">Visit Our Channel →</a>
-          </div>
-
-          <div class="way-card way-card--featured">
-            <div class="way-icon">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-            </div>
-            <div class="way-badge">ON AMAZON</div>
-            <h3>Read the Books</h3>
-            <p>Hardcover keepsakes and Kindle editions of the full scripture story collection, perfect for gifting, family libraries, and bedtime shelves.</p>
-            <a href="books.html" class="btn btn-outline">Shop on Amazon →</a>
-          </div>
-
-          <div class="way-card">
-            <div class="way-icon">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4h-6a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg>
-            </div>
-            <div class="way-badge">7-DAY FREE TRIAL</div>
-            <h3>Subscribe to The Lantern</h3>
-            <p>Your story, lullaby, and parent prompt are waiting each morning by 5 AM Mountain Time, on the website or in the app, giving you the day to read it yourself, reflect on the parent prompt, and come to bedtime ready to share from the heart.</p>
-            <a href="subscribe.html" class="btn btn-outline" onclick="return openTrialSignup()">Start The Lantern →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ════════════════════════════════════════════════════
-         ZONE 2 — WHY TRUST LITTLE SCRIPTURE TRAVELERS
-         ════════════════════════════════════════════════════ -->
-
-    <!-- MEET THE TRAVELERS -->
-    <section class="travelers-section section-pad" id="travelers">
-      <div class="container">
-        <div class="section-label">✦ MEET THE TRAVELERS ✦</div>
-        <h2>Four little friends who guide every story</h2>
-        <p class="section-sub">Beau, Scout, Willow, and Wren help your child <em>feel</em> each scripture story, modeling courage, curiosity, compassion, and wonder along the way.</p>
-
-        <!-- Group photo -->
-        <div class="travelers-hero-img">
-          <img src="images/travelers-group.jpg" alt="Beau, Scout, Willow and Wren — the Little Scripture Travelers" loading="lazy" />
-        </div>
-
-        <div class="travelers-grid">
-          <div class="traveler-card">
-            <div class="traveler-portrait">
-              <img src="images/beau.jpg" alt="Beau — Bo the Brave" loading="lazy" />
-            </div>
-            <h3>Beau</h3>
-            <p class="traveler-title">"Bo the Brave"</p>
-            <p class="traveler-phrase"><em>"Big heart, brave start!"</em></p>
-            <p>Courage and faith</p>
-          </div>
-
-          <div class="traveler-card">
-            <div class="traveler-portrait">
-              <img src="images/scout.jpg" alt="Scout — Scout the Seeker" loading="lazy" />
-            </div>
-            <h3>Scout</h3>
-            <p class="traveler-title">"Scout the Seeker"</p>
-            <p class="traveler-phrase"><em>"Look and see — what could it be?"</em></p>
-            <p>Curiosity and discovery</p>
-          </div>
-
-          <div class="traveler-card">
-            <div class="traveler-portrait">
-              <img src="images/willow.jpg" alt="Willow — Willow the Warm" loading="lazy" />
-            </div>
-            <h3>Willow</h3>
-            <p class="traveler-title">"Willow the Warm"</p>
-            <p class="traveler-phrase"><em>"Warm hugs, warm hearts!"</em></p>
-            <p>Compassion and tenderness</p>
-          </div>
-
-          <div class="traveler-card">
-            <div class="traveler-portrait">
-              <img src="images/wren.jpg" alt="Wren — Wren the Wonderer" loading="lazy" />
-            </div>
-            <h3>Wren</h3>
-            <p class="traveler-title">"Wren the Wonderer"</p>
-            <p class="traveler-phrase"><em>"Pause and ponder — what a wonder!"</em></p>
-            <p>Wisdom and reflection</p>
-          </div>
-        </div>
-
-        <p class="travelers-note">In every story, the Travelers appear as gentle observer-guides, helping your child know how to feel as the scripture unfolds.</p>
-
-        <!-- Sky divider -->
-        <div class="sky-divider">
-          <img src="images/sky-blue.jpg" alt="" role="presentation" loading="lazy" />
-        </div>
-      </div>
-    </section>
-
-    <!-- OUR STORY -->
-    <section class="story-section section-pad" id="story">
-      <div class="container story-layout">
-        <div class="story-text">
-          <div class="section-label">✦ OUR STORY ✦</div>
-          <h2>Born from bedtime, and a prayer</h2>
-          <p>My name is Levi Lewis. In February 2026, I was laid off after 13 years. Resume after resume: local jobs, remote jobs, government jobs, anything that could keep us afloat. Meanwhile, at home, my wife and I had a bedtime routine with our three- and five-year-old daughters. But the gospel portion wasn't landing the way I hoped. The girls would squirm. Their eyes would drift.</p>
-          <p>I wanted something short. Something visual. Something the girls would beg for. Something that would help me share my testimony in a way they could actually feel.</p>
-          <p>That's when two prayers collided: the search for a business, and the search for a way to reach my daughters. <strong>And the answer was the same answer.</strong></p>
-          <p>Little Scripture Travelers was born.</p>
-          <a href="/subscribe.html#plans" class="btn btn-gold" onclick="return openTrialSignup()">Try the First 7 Days Free →</a>
-        </div>
-        <div class="story-quote">
-          <blockquote class="pull-quote">
-            "The joy we feel has little to do with the circumstances of our lives and everything to do with the focus of our lives."
-            <cite>President Russell M. Nelson</cite>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- BLOG / RESEARCH -->
-    <section class="blog-section section-pad" id="blog">
-      <div class="container">
-        <div class="section-label">✦ FROM THE BLOG ✦</div>
-        <h2>The quiet power of bedtime</h2>
-        <p class="section-sub">Research-backed reasons why ten minutes each night can change everything for your child.</p>
-
-        <div class="blog-grid">
-          <article class="blog-card">
-            <div class="blog-icon">📖</div>
-            <h3>The Quietest Revolution in Your Child's Bedtime</h3>
-            <p>Children who are read to regularly show language development running 3–6 months ahead. Picture books are 2–3× more likely to expose children to uncommon vocabulary than parent conversation.</p>
-            <a href="blog-quietest-revolution.html" class="blog-link">Read more →</a>
-          </article>
-          <article class="blog-card">
-            <div class="blog-icon">🎵</div>
-            <h3>Why Lullabies Work (Science Says So)</h3>
-            <p>Children fall asleep 35% faster with 60–80 BPM music. Harvard research shows lullabies trigger oxytocin release and activate multiple brain regions simultaneously.</p>
-            <a href="blog-quietest-revolution.html" class="blog-link">Read more →</a>
-          </article>
-          <article class="blog-card">
-            <div class="blog-icon">🛠️</div>
-            <h3>The Product Toolkit Behind Every Story</h3>
-            <p>Every element in Little Scripture Travelers, from lullabies to coloring pages, is backed by developmental research. Here's what the science says.</p>
-            <a href="blog-product-toolkit.html" class="blog-link">Read more →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIAL -->
     <section class="testimonial-section section-pad" id="testimonials">
       <div class="container testimonial-inner">
         <div class="stars-row" aria-label="5 star review">★ ★ ★ ★ ★</div>
@@ -1441,184 +1395,11 @@
       <div id="app-store-reviews" hidden></div>
     </section>
 
-
-    <!-- ════════════════════════════════════════════════════
-         ZONE 3 — MAKE IT RIDICULOUSLY EASY TO TAKE THE NEXT STEP
-         ════════════════════════════════════════════════════ -->
-
-    <!-- BOOKS -->
-    <section class="books-section section-pad" id="books">
-      <div class="container">
-        <div class="section-label">✦ THE BOOKS ✦</div>
-        <h2>Take the stories home, in your hands</h2>
-        <p class="section-sub">Monthly hardcover books and Kindle editions, each one a full month of nightly scripture stories your family can treasure forever.</p>
-
-        <div class="books-grid">
-          <div class="book-card">
-            <img src="images/book-cover-june.jpg" alt="A Heart That Follows the Lord — June Old Testament Book 6 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament &middot; Book 6 of 12</div>
-              <h3>A Heart That Follows the Lord</h3>
-              <div class="book-actions">
-                <a href="https://www.amazon.com/Follows-Scripture-Travelers-Bedtime-Stories/dp/B0H3ZDCFSR/" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://a.co/d/0gLYJdit" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <img src="images/book-cover-july.jpg" alt="There Is a Prophet in Israel — July Old Testament Book 7 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament · Book 7 of 12</div>
-              <h3>There Is a Prophet in Israel</h3>
-              <div class="book-actions">
-                <a href="https://www.amazon.com/dp/B0H745TTNZ" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://a.co/d/03yPEh1D" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition →</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <img src="images/book-cover-august.jpg" alt="I Will Trust and Sing — August Old Testament Book 8 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament · Book 8 of 12</div>
-              <h3>I Will Trust and Sing</h3>
-              <div class="book-actions">
-                <a href="https://www.amazon.com/dp/B0HC53FHHP/ref=tmm_pap_swatch_0" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://a.co/d/03skwG4k" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <img src="images/book-cover-september.jpg" alt="Wonderful Is His Way — September Old Testament Book 9 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament &middot; Book 9 of 12</div>
-              <h3>Wonderful Is His Way</h3>
-              <div class="book-actions">
-                <a href="https://a.co/d/04uVtSA4" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://a.co/d/0gKduKUx" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <img src="images/book-cover-october.jpg" alt="He Gathers the Lambs — October Old Testament Book 10 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament &middot; Book 10 of 12</div>
-              <h3>He Gathers the Lambs</h3>
-              <div class="book-actions">
-                <a href="https://a.co/d/0hpt7RVI" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://www.amazon.com/Gathers-Scripture-Travelers-Bedtime-Stories-ebook/dp/B0HNM94ZDJ" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <img src="images/book-cover-november.jpg?v=2" alt="Morning by Morning — November Old Testament Book 11 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament &middot; Book 11 of 12</div>
-              <h3>Morning by Morning</h3>
-              <div class="book-actions">
-                <a href="https://www.amazon.com/Morning-Testament-Kids-Bible-Stories/dp/B0HPTRXL7G" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://www.amazon.com/Morning-Testament-Kids-Bible-Stories-ebook/dp/B0HPTKZBJ4" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="book-card">
-            <img src="images/book-cover-december.jpg?v=2" alt="We Have Waited for Him — December Old Testament Book 12 of 12" loading="lazy" />
-            <div class="book-info">
-              <div class="book-meta">The Old Testament &middot; Book 12 of 12</div>
-              <h3>We Have Waited for Him</h3>
-              <div class="book-actions">
-                <a href="https://www.amazon.com/dp/B0HRZHFKQ1" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Paperback &rarr;</a>
-                <a href="https://www.amazon.com/dp/B0HRXNS2XZ" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Kindle Edition &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="books-cta">
-          <a href="https://www.amazon.com/Follows-Scripture-Travelers-Bedtime-Stories/dp/B0H3ZDCFSR/ref=tmm_pap_swatch_0" target="_blank" rel="noopener" class="btn btn-gold">View All Books on Amazon →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- WATCH (YouTube) -->
-    <section class="watch-section section-pad" id="watch">
-      <div class="container">
-        <div class="section-label">✦ WATCH ✦</div>
-        <h2>See the Travelers come to life</h2>
-        <p class="section-sub">Every story begins in a cozy playroom. The Travel Chest glows open. The scriptures come alive. Watch free on YouTube, no account needed.</p>
-
-        <div class="youtube-embed" style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:flex-start;">
-          <!-- Latest Short -->
-          <div style="flex:0 0 auto;width:min(320px,90vw);">
-            <div style="position:relative;width:100%;padding-top:177.78%;border-radius:18px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
-              <iframe
-                src="https://www.youtube.com/embed/xS5HcpNpBGg"
-                title="Little Scripture Travelers | YouTube Short"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-                style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-              ></iframe>
-            </div>
-          </div>
-
-        </div>
-        <div style="margin-top:1.5rem;">
-          <a href="https://www.youtube.com/@LittleScriptureTravelers" target="_blank" rel="noopener" class="btn btn-gold">Visit Our Channel →</a>
-        </div>
-
-        <div class="youtube-tagline">
-          <p><em>"Brave hearts, bright sparks, kind hands, wise eyes — to the world's most treasured true stories we fly!"</em></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ✦ EMAIL SIGNUP ✦ -->
-    <section class="signup-section section-pad" id="join">
-      <div class="container">
-        <div class="signup-inner">
-          <div class="signup-text">
-            <div class="section-label">✦ JOIN THE JOURNEY ✦</div>
-            <h2>Get scripture stories, tips &amp; traveler updates, free</h2>
-            <p class="signup-sub">Join other LDS and Christian families who start every bedtime with a little scripture adventure. No spam, ever. Unsubscribe any time.</p>
-            <ul class="signup-perks">
-              <li>✦ Free scripture story sent straight to your inbox</li>
-            </ul>
-          </div>
-          <div class="signup-form-wrap">
-            <div class="signup-card">
-              <p class="signup-card-label">Start tonight. It's free</p>
-              <form action="https://gmail.us18.list-manage.com/subscribe/post?u=1269518e0e790bb0b9c6dff78&amp;id=a6978c55f7&amp;f_id=0033abe6f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="lst-mc-form validate" target="_blank" novalidate>
-                <div class="lst-mc-field">
-                  <label for="lst-fname">First Name</label>
-                  <input type="text" name="FNAME" id="lst-fname" placeholder="Your first name" autocomplete="given-name" />
-                </div>
-                <div class="lst-mc-field">
-                  <label for="lst-email">Email Address <span class="req">*</span></label>
-                  <input type="email" name="EMAIL" id="lst-email" placeholder="you@email.com" required autocomplete="email" />
-                </div>
-                <!-- Mailchimp bot protection — do not remove -->
-                <div style="position:absolute;left:-5000px;" aria-hidden="true">
-                  <input type="text" name="b_1269518e0e790bb0b9c6dff78_a6978c55f7" tabindex="-1" value="" />
-                </div>
-                <button type="submit" name="subscribe" class="btn btn-gold btn-lg signup-btn">Join the Travelers ✦</button>
-              </form>
-              <p class="signup-privacy">We use Mailchimp. Your email is safe. <a href="https://mailchimp.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
+    <div id="join"></div>
     <section class="final-cta section-pad" id="free-story">
       <div class="container final-cta-inner">
         <h2>Begin tonight.</h2>
-        <p>Send your child to sleep with a scripture story they'll remember tomorrow, and a feeling they'll carry forever. The first story is on us.</p>
+        <p>Ten quiet minutes. One scripture story. A memory your child will carry for a lifetime.</p>
         <div class="final-actions">
           <a href="/subscribe.html#plans" class="btn btn-gold btn-lg" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
           <a href="subscribe.html" class="btn btn-outline btn-lg">See All Plans</a>

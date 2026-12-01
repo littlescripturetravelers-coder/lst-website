@@ -2157,3 +2157,13 @@ the page layout, not the rhythm, so it was left alone.
   now frames the real page itself (`lantern/children-are-a-gift/morning-lantern-lds.html` / `-christian.html`)
   in a phone frame, with an edition switch outside it; depth is switched inside, from the page's own ⋯ menu.
   The extracted-card mock and its embedded JSON are gone.
+
+## 46. Home page rebuilt in the brand-refresh order (1 Dec 2026)
+Levi: "I want it to be like how you created it." index.html `<main>` now runs: hero → How it works (#how,
+4 steps) → Try a whole night (#try-a-night) → Five parts + routine + founder note (#a-night) → Travelers
+(#travelers, real art kept) → What you gain (#gains) → What's included (#offer) → Roots before the storm +
+mission (#why) → the plan (#plans, unchanged Payhip/app-screens block) → real App Store reviews
+(#testimonials) → Begin tonight (#free-story). Removed from the home page: #inside, #ways (Nelson quotes),
+#story, #blog, #books, #watch, the old #join signup band (an empty `<div id="join">` stays because
+js/lst-signup.js links to #join in free mode). Header, footer, SEO:FAQ block, lightboxes and every script
+are untouched. Home dropdown links now point at the new sections or at the full pages.
