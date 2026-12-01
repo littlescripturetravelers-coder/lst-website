@@ -128,6 +128,57 @@
     paintControls(current);
   }
 
+  /* ------------------------------------------------------ the page margin
+     Levi, 1 Dec 2026: "in the account area under settings ... choose how wide or
+     narrow the margin is on the web page". Kept on this device as lst_margin:
+     narrow | standard | wide; applied as data-margin on <html> ('standard' carries
+     no attribute). style.css "PAGE MARGIN" does the rest, on every page. */
+  var MKEY = "lst_margin", MARGINS = ["narrow", "standard", "wide"];
+  var MLABEL = { narrow: "Narrow", standard: "Standard", wide: "Wide" };
+  function mSaved() {
+    try { var v = localStorage.getItem(MKEY); return MARGINS.indexOf(v) >= 0 ? v : "standard"; } catch (e) { return "standard"; }
+  }
+  function mApply(m) {
+    if (m === "standard") document.documentElement.removeAttribute("data-margin");
+    else document.documentElement.setAttribute("data-margin", m);
+  }
+  mApply(mSaved());
+  function mPaint(m) {
+    var all = document.querySelectorAll("[data-margin-set]");
+    for (var i = 0; i < all.length; i++) {
+      var on = all[i].getAttribute("data-margin-set") === m;
+      all[i].classList.toggle("on", on);
+      all[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function mSet(m) {
+    try { localStorage.setItem(MKEY, m); } catch (e) {}
+    mApply(m); mPaint(m);
+  }
+  function mGroup() {
+    var g = document.createElement("div");
+    g.className = "th th-wide mg";
+    g.setAttribute("role", "group");
+    g.setAttribute("aria-label", "Page margins");
+    MARGINS.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "th-b mg-" + m;
+      b.setAttribute("data-margin-set", m);
+      b.innerHTML = '<span class="mg-ico" aria-hidden="true"><i></i></span><span class="th-txt">' + MLABEL[m] + "</span>";
+      b.addEventListener("click", function () { mSet(m); });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function mPlace() {
+    var slots = document.querySelectorAll("[data-margin-picker]");
+    for (var i = 0; i < slots.length; i++) if (!slots[i].firstChild) slots[i].appendChild(mGroup());
+    mPaint(mSaved());
+  }
+  var placeTheme = place;
+  place = function () { placeTheme(); mPlace(); };
+
   if (document.readyState !== "loading") place();
   else document.addEventListener("DOMContentLoaded", place);
 
@@ -137,8 +188,9 @@
     /* Anything that draws itself after the page has loaded — My Account draws
        once the sign-in has come back — calls this so its [data-theme-picker]
        slot gets filled. Safe to call as often as you like. */
-    place: place,
+    place: function () { place(); },
     themes: THEMES,
+    margin: { get: mSaved, set: mSet },
     label: function (t) { return LABEL[t] || t; }
   };
 })();

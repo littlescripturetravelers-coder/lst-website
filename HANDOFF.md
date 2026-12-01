@@ -2201,3 +2201,8 @@ tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
 - Gold header button now reads "Try 7 Days Free". style.css end: tighter top-row spacing at ≤1600/1440/1300px, phone menu below 1180px, and the last two menus (Inside Your Subscription, My Account) open toward the left so they never run off the screen.
 - main.js marks the current page inside the new menu (aria-current).
 - Known, older: blog.html is slightly wider than a phone screen (482px at 390); it was 553px before this change.
+
+## 51. Page margins setting (1 Dec 2026)
+- My Account, Settings: "Page margins" — Narrow / Standard / Wide, under Colour theme (lst-account.js `marginPicker()`, every place the theme row shows). Kept on this device as `lst_margin`; js/lst-theme.js puts `data-margin` on <html> from <head> on every page (Standard = no attribute) and fills any `[data-margin-picker]`.
+- style.css "PAGE MARGIN" (screens 700px+ only; phones unchanged): the column the words sit in is any block straight inside one of the page's full-width bands (`:is(body,main,.sa) > :is(section,article,aside,div,header) > :is(div,article)`, not `.stars` or aria-hidden). Narrow lifts its max-width to min(1520px, 94vw); Wide adds clamp(16px, 8vw, 200px) inside at each side. The Morning Lantern page: 960 / 680 / 560px. Measured on 14 pages at 1440px: narrow ≥ standard ≥ wide, and no page gets wider than the screen.
+- The December book cover (We Have Waited for Him) was already in every December spot on the website and in the app (images/book-cover-december.jpg?v=2, the same picture Levi sent on 1 Dec 2026).
