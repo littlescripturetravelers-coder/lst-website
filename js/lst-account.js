@@ -28,6 +28,7 @@
       (window.LSTTheme
         ? '<div class="mp-card" style="margin-top:1.25rem;">' +
             row("Colour theme", themePicker()) +
+            row("Page margins", marginPicker()) +
             (window.LSTScrLinks ? row("Scripture links", window.LSTScrLinks.pickerHtml()) : "") +
           "</div>"
         : "");
@@ -76,6 +77,14 @@
       "Kept on this device, the same as in the app.</p>";
   }
 
+  /* PAGE MARGINS (Levi, 1 Dec 2026): how much room on each side of the words, every page. */
+  function marginPicker() {
+    if (!window.LSTTheme || !window.LSTTheme.margin) return "Standard.";
+    return '<span data-margin-picker></span>' +
+      '<p style="color:var(--ink-55);font-size:.85rem;line-height:1.6;margin:.45rem 0 0;">' +
+      "Narrow gives the words more of the screen; Wide keeps them in a slimmer column. Kept on this device.</p>";
+  }
+
   /* GIFT CODES (Levi, 1 Nov 2026): type the code you were given and everything opens, here and in
      the app, for this email. */
   function giftBox() {
@@ -109,6 +118,7 @@
         (!open && !isAdmin ? row("Have a gift code?", giftBox()) : "") +
         row("Your Lantern", faithPicker()) +
         row("Colour theme", themePicker()) +
+            row("Page margins", marginPicker()) +
         (window.LSTScrLinks ? row("Scripture links", window.LSTScrLinks.pickerHtml()) : "") +
       "</div>" +
 
@@ -143,6 +153,7 @@
       (window.LSTTheme
         ? '<div class="mp-card" style="margin-top:1.25rem;">' +
             row("Colour theme", themePicker()) +
+            row("Page margins", marginPicker()) +
           "</div>"
         : "");
   }

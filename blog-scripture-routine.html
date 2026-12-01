@@ -23,7 +23,7 @@
       --space-14: 3.5rem;
     }
     .article-hero {
-      background-image: url('images/hero-bg.jpg');
+      background-image: var(--lst-sky); /* brand refresh: drawn sky, no photo */
       background-size: cover;
       background-position: center top;
       position: relative;
@@ -290,16 +290,12 @@
   <!-- /SEO:HEAD -->
 </head>
 <body class="subpage-body">
-<div class="app-move-banner" role="note" style="background:linear-gradient(90deg,var(--page),var(--page-2));border-bottom:1px solid rgba(245,197,24,0.35);color:var(--ink);text-align:center;padding:0.6rem 1.1rem;font-family: var(--font-body);font-size:0.9rem;line-height:1.5;">
-  <span style="font-size:1.05rem;"><i data-lli="phone"></i></span> <strong style="color:var(--gold-ink);">A change for our families.</strong> Your story has always arrived by email at 5&nbsp;AM Mountain. We are moving it all onto the website and into the app: the nightly story and lullabies, the Virtue Library, and your Family Story Library, all in one place.
-</div>
-
-  <!-- Navigation -->
+<!-- Navigation -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="index.html" class="logo-link" aria-label="Little Scripture Travelers Home">
         <div class="logo-mark">
-          <img src="images/logo-badge.jpg" alt="Little Scripture Travelers" width="52" height="52" style="border-radius:50%;" />
+          <img src="images/logo-travelers.webp" alt="Little Scripture Travelers" width="56" height="55" />
         </div>
         <div class="logo-text">
           <span class="logo-name">Little Scripture<br>Travelers</span>
@@ -471,7 +467,50 @@
               </div>
             </div>
           </li>
-          <li>
+          <li class="has-dropdown nav-inside">
+            <a href="tonight.html" class="nav-link-parent">Inside Your Subscription <span class="nav-arrow">&#9662;</span></a>
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-inner">
+                <a href="tonight.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">The Morning Lantern</span>
+                  <span class="nav-dropdown-item-desc">Tonight&rsquo;s study, read at three depths</span>
+                </a>
+                <a href="lst-library.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">The LST Library</span>
+                  <span class="nav-dropdown-item-desc">Every story, lullaby and Lantern, gathered</span>
+                </a>
+                <a href="virtue-library.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Virtue Library</span>
+                  <span class="nav-dropdown-item-desc">Find a story by the virtue it teaches</span>
+                </a>
+                <a href="family-stories.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Family Stories</span>
+                  <span class="nav-dropdown-item-desc">Your family&rsquo;s own stories, kept</span>
+                </a>
+                <a href="journal.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Journal</span>
+                  <span class="nav-dropdown-item-desc">Your journal, the same as in the app</span>
+                </a>
+                <a href="timeline.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Timeline</span>
+                  <span class="nav-dropdown-item-desc">Where and when every story happened</span>
+                </a>
+                <a href="scriptures.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Scriptures</span>
+                  <span class="nav-dropdown-item-desc">Read together, with chapter summaries</span>
+                </a>
+                <a href="study.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Study &amp; Tests</span>
+                  <span class="nav-dropdown-item-desc">Flashcards, matching and tests</span>
+                </a>
+                <a href="printables.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Printables</span>
+                  <span class="nav-dropdown-item-desc">Stories, songs and charts to print</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="has-dropdown">
             <a href="account.html" class="nav-link-parent">My Account <span class="nav-arrow">&#9662;</span></a>
             <div class="nav-dropdown-panel">
               <div class="nav-dropdown-inner">
@@ -493,7 +532,7 @@
         </ul>
       </nav>
 
-      <a href="/subscribe.html#plans" class="btn btn-gold nav-cta" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
+      <a href="/subscribe.html#plans" class="btn btn-gold nav-cta" onclick="return openTrialSignup()">Try 7 Days Free</a>
 
       <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
@@ -501,22 +540,6 @@
     </div>
 
 
-    <!-- The six doors a subscription opens. A row of its own, because they
-         are the product and the row above is how people find us. -->
-    <nav class="member-bar" aria-label="Inside your subscription">
-      <div class="member-bar-inner">
-        <span class="member-bar-label">Inside your subscription</span>
-        <a href="tonight.html">The Morning Lantern</a>
-        <a href="lst-library.html">The LST Library</a>
-        <a href="virtue-library.html">Virtue Library</a>
-        <a href="family-stories.html">Family Stories</a>
-        <a href="journal.html">Journal</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="scriptures.html">Scriptures</a>
-        <a href="study.html">Study &amp; Tests</a>
-        <a href="printables.html">Printables</a>
-      </div>
-    </nav>
 
     <!-- Mobile nav -->
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
@@ -585,15 +608,20 @@
             <li><a href="blog-car-wouldnt-start.html">The Morning the Car Wouldn&rsquo;t Start</a></li>
           </ul>
         </li>
-        <li><a href="tonight.html">The Morning Lantern</a></li>
-        <li><a href="lst-library.html">The LST Library</a></li>
-        <li><a href="virtue-library.html">Virtue Library</a></li>
-        <li><a href="family-stories.html">Family Stories</a></li>
-        <li><a href="journal.html">Journal</a></li>
-        <li><a href="timeline.html">Timeline</a></li>
-        <li><a href="scriptures.html">Scriptures</a></li>
-        <li><a href="study.html">Study &amp; Tests</a></li>
-        <li><a href="printables.html">Printables</a></li>
+        <li class="has-dropdown">
+          <a href="tonight.html" class="nav-link-parent">Inside Your Subscription <span class="nav-arrow">&#9662;</span></a>
+          <ul class="nav-dropdown">
+            <li><a href="tonight.html">The Morning Lantern</a></li>
+            <li><a href="lst-library.html">The LST Library</a></li>
+            <li><a href="virtue-library.html">Virtue Library</a></li>
+            <li><a href="family-stories.html">Family Stories</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="scriptures.html">Scriptures</a></li>
+            <li><a href="study.html">Study &amp; Tests</a></li>
+            <li><a href="printables.html">Printables</a></li>
+          </ul>
+        </li>
         <li><a href="account.html">My Account</a></li>
         <li><a href="/subscribe.html#plans" class="btn btn-gold" onclick="return openTrialSignup()">Try the First 7 Days Free</a></li>
       </ul>

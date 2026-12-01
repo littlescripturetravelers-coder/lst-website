@@ -384,9 +384,11 @@
     /* THE ATONEMENT'S OWN BOX (Levi, 26 Oct 2026, on the website: "separate the atonement into its own box and have
        the nightly questions in its own box"; the app does the same, `_atone`): the teaching that closes A Parent's
        Heart is drawn as a section of its own, "The Atonement of Jesus Christ", right after the questions. */
-    var atone = "";
+    var atone = "", atoneName = "\u2605 The Atonement of Jesus Christ";   /* the Christian edition calls it The Gospel */
     grab(".atonement-q", function (el) {
-      atone += '<p class="rd-atone">' + inlineHtml(el).replace(/^\s*<strong>\s*The Atonement:?\s*<\/strong>\s*/i, "") + "</p>";
+      var ih = inlineHtml(el);
+      if (/^\s*<strong>\s*The Gospel/i.test(ih)) atoneName = "The Gospel";
+      atone += '<p class="rd-atone">' + ih.replace(/^\s*<strong>\s*The (Atonement|Gospel):?\s*<\/strong>\s*/i, "") + "</p>";
     });
     grab(".bt, .bt-white, .conf-body, .card-body, .toolkit-sub", function (el) {
       var t = inlineHtml(el);
@@ -404,7 +406,7 @@
       if (t && t !== label) out += "<p>" + esc(t) + "</p>";
     }
 
-    var atoneBox = atone ? '<section class="rd-card rd-study rd-atone-card"><h3 class="rd-label">\u2605 The Atonement of Jesus Christ</h3>' + atone + "</section>" : "";
+    var atoneBox = atone ? '<section class="rd-card rd-study rd-atone-card"><h3 class="rd-label">' + esc(atoneName) + '</h3>' + atone + "</section>" : "";
     if (!out && !label) return atoneBox;
     return '<section class="rd-card ' + accentOf(cls) + '">' +
       (label ? '<h3 class="rd-label">' + esc(label) + "</h3>" : "") + out + "</section>" + atoneBox;

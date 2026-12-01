@@ -419,8 +419,8 @@
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
     position: relative;
     z-index: 2;
   }
@@ -527,12 +527,13 @@
     position: relative;
   }
 
+  @media (max-width: 1250px) and (min-width: 1001px) { .pages-grid { grid-template-columns: repeat(3, 1fr) !important; } }
   .pages-grid {
     max-width: 1300px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.1rem;
     position: relative;
     z-index: 2;
   }
@@ -603,6 +604,8 @@
   .story-page.page-2 .story-page-tag { background: var(--ot-green); color: #ffffff; }
   .story-page.page-3 .story-page-tag { background: var(--ot-green-deep); color: #ffffff; }
   .story-page.page-4 .story-page-tag { background: var(--navy-mid); }
+  .story-page.page-5 .story-page-tag { background: var(--ot-green); color: #ffffff; }
+  .story-page.page-5 .story-page-illustration { background: linear-gradient(135deg, #c89060, #8b6840); color: #f8f1dd; }
 
   .story-page h4 { color: var(--on-gold); font-size: 1.1rem; margin-bottom: 0.5rem; }
   .story-page p { color: #555; font-size: 0.85rem; line-height: 1.5; }
@@ -1133,16 +1136,12 @@
   <!-- /SEO:HEAD -->
 </head>
 <body>
-<div class="app-move-banner" role="note" style="background:linear-gradient(90deg,var(--page),var(--page-2));border-bottom:1px solid rgba(245,197,24,0.35);color:var(--ink);text-align:center;padding:0.6rem 1.1rem;font-family: var(--font-body);font-size:0.9rem;line-height:1.5;">
-  <span style="font-size:1.05rem;"><i data-lli="phone"></i></span> <strong style="color:var(--gold-ink);">A change for our families.</strong> Your story has always arrived by email at 5&nbsp;AM Mountain. We are moving it all onto the website and into the app: the nightly story and lullabies, the Virtue Library, and your Family Story Library, all in one place.
-</div>
-
 <!-- ===== NAVIGATION ===== -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="index.html" class="logo-link" aria-label="Little Scripture Travelers Home">
         <div class="logo-mark">
-          <img src="images/logo-badge.jpg" alt="Little Scripture Travelers" width="52" height="52" style="border-radius:50%;" />
+          <img src="images/logo-travelers.webp" alt="Little Scripture Travelers" width="56" height="55" />
         </div>
         <div class="logo-text">
           <span class="logo-name">Little Scripture<br>Travelers</span>
@@ -1314,7 +1313,50 @@
               </div>
             </div>
           </li>
-          <li>
+          <li class="has-dropdown nav-inside">
+            <a href="tonight.html" class="nav-link-parent">Inside Your Subscription <span class="nav-arrow">&#9662;</span></a>
+            <div class="nav-dropdown-panel">
+              <div class="nav-dropdown-inner">
+                <a href="tonight.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">The Morning Lantern</span>
+                  <span class="nav-dropdown-item-desc">Tonight&rsquo;s study, read at three depths</span>
+                </a>
+                <a href="lst-library.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">The LST Library</span>
+                  <span class="nav-dropdown-item-desc">Every story, lullaby and Lantern, gathered</span>
+                </a>
+                <a href="virtue-library.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Virtue Library</span>
+                  <span class="nav-dropdown-item-desc">Find a story by the virtue it teaches</span>
+                </a>
+                <a href="family-stories.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Family Stories</span>
+                  <span class="nav-dropdown-item-desc">Your family&rsquo;s own stories, kept</span>
+                </a>
+                <a href="journal.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Journal</span>
+                  <span class="nav-dropdown-item-desc">Your journal, the same as in the app</span>
+                </a>
+                <a href="timeline.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Timeline</span>
+                  <span class="nav-dropdown-item-desc">Where and when every story happened</span>
+                </a>
+                <a href="scriptures.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Scriptures</span>
+                  <span class="nav-dropdown-item-desc">Read together, with chapter summaries</span>
+                </a>
+                <a href="study.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Study &amp; Tests</span>
+                  <span class="nav-dropdown-item-desc">Flashcards, matching and tests</span>
+                </a>
+                <a href="printables.html" class="nav-dropdown-item">
+                  <span class="nav-dropdown-item-title">Printables</span>
+                  <span class="nav-dropdown-item-desc">Stories, songs and charts to print</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="has-dropdown">
             <a href="account.html" class="nav-link-parent">My Account <span class="nav-arrow">&#9662;</span></a>
             <div class="nav-dropdown-panel">
               <div class="nav-dropdown-inner">
@@ -1336,7 +1378,7 @@
         </ul>
       </nav>
 
-      <a href="/subscribe.html#plans" class="btn btn-gold nav-cta" onclick="return openTrialSignup()">Try the First 7 Days Free</a>
+      <a href="/subscribe.html#plans" class="btn btn-gold nav-cta" onclick="return openTrialSignup()">Try 7 Days Free</a>
 
       <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
@@ -1344,22 +1386,6 @@
     </div>
 
 
-    <!-- The six doors a subscription opens. A row of its own, because they
-         are the product and the row above is how people find us. -->
-    <nav class="member-bar" aria-label="Inside your subscription">
-      <div class="member-bar-inner">
-        <span class="member-bar-label">Inside your subscription</span>
-        <a href="tonight.html">The Morning Lantern</a>
-        <a href="lst-library.html">The LST Library</a>
-        <a href="virtue-library.html">Virtue Library</a>
-        <a href="family-stories.html">Family Stories</a>
-        <a href="journal.html">Journal</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="scriptures.html">Scriptures</a>
-        <a href="study.html">Study &amp; Tests</a>
-        <a href="printables.html">Printables</a>
-      </div>
-    </nav>
 
     <!-- Mobile nav -->
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
@@ -1428,15 +1454,20 @@
             <li><a href="blog-car-wouldnt-start.html">The Morning the Car Wouldn&rsquo;t Start</a></li>
           </ul>
         </li>
-        <li><a href="tonight.html">The Morning Lantern</a></li>
-        <li><a href="lst-library.html">The LST Library</a></li>
-        <li><a href="virtue-library.html">Virtue Library</a></li>
-        <li><a href="family-stories.html">Family Stories</a></li>
-        <li><a href="journal.html">Journal</a></li>
-        <li><a href="timeline.html">Timeline</a></li>
-        <li><a href="scriptures.html">Scriptures</a></li>
-        <li><a href="study.html">Study &amp; Tests</a></li>
-        <li><a href="printables.html">Printables</a></li>
+        <li class="has-dropdown">
+          <a href="tonight.html" class="nav-link-parent">Inside Your Subscription <span class="nav-arrow">&#9662;</span></a>
+          <ul class="nav-dropdown">
+            <li><a href="tonight.html">The Morning Lantern</a></li>
+            <li><a href="lst-library.html">The LST Library</a></li>
+            <li><a href="virtue-library.html">Virtue Library</a></li>
+            <li><a href="family-stories.html">Family Stories</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="timeline.html">Timeline</a></li>
+            <li><a href="scriptures.html">Scriptures</a></li>
+            <li><a href="study.html">Study &amp; Tests</a></li>
+            <li><a href="printables.html">Printables</a></li>
+          </ul>
+        </li>
         <li><a href="account.html">My Account</a></li>
         <li><a href="/subscribe.html#plans" class="btn btn-gold" onclick="return openTrialSignup()">Try the First 7 Days Free</a></li>
       </ul>
@@ -1767,65 +1798,74 @@
 <section class="anatomy">
   <div class="section-header">
     <span class="section-eyebrow">✦ Inside Each Story ✦</span>
-    <h2>Every nightly story is a four-page bedtime liturgy</h2>
-    <p>Most children's bibles tell the story and stop there. Ours invite your child to <em>feel</em> the story, <em>remember</em> the lesson, and <em>discuss</em> it with you, across four carefully designed pages that make scripture a complete bedtime moment.</p>
+    <h2>Every nightly story has five small parts</h2>
+    <p>Most children’s Bibles tell the story and stop there. Ours help your child live it, feel it, remember it, and share it with you, so scripture becomes a complete bedtime moment. Tonight’s lullaby closes the night.</p>
   </div>
 
   <div class="pages-grid">
     <div class="story-page page-1">
-      <div class="story-page-banner">Week 2 · Night 1</div>
-      <div class="story-page-content">
-        <div class="story-page-illustration">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm6 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm5 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
-        </div>
-        <span class="story-page-tag">Page 1 · The Anchor</span>
-        <h4>The Travel Chest Opens</h4>
-        <p>Each story begins with the four Travelers gathered around the glowing Travel Chest. Tonight's story title, scripture reference, and week night are introduced, a quiet, magical signal that bedtime scripture time has begun.</p>
-        <div class="story-page-quote">"Story 1: Israel Wants a King" (1 Samuel 8)</div>
-      </div>
-    </div>
-
-    <div class="story-page page-2">
-      <div class="story-page-banner">Week 2 · Night 1 · Tonight's Story</div>
+      <div class="story-page-banner">Week 2 · Night 1 · Tonight’s Story</div>
       <div class="story-page-content">
         <div class="story-page-illustration">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
         </div>
-        <span class="story-page-tag">Page 2 · The Story</span>
-        <h4>Tonight's Scripture, Retold</h4>
-        <p>The scripture story is told in gentle, child-friendly language across alternating illustrations and text. The Travelers appear within the scenes, walking beside Samuel, Esther, Nephi, or whoever the story belongs to that night.</p>
-        <div class="story-page-quote">"The prophet Samuel was getting old. The people came and said, 'We want a king like all the other nations have!'"</div>
+        <span class="story-page-tag">Part 1 · The Story</span>
+        <h4>Tonight’s Scripture, Retold</h4>
+        <p>The four Travelers gather around the glowing Travel Chest, and tonight’s true scripture story begins, told in gentle, child-friendly words with a big picture on every page.</p>
+        <div class="story-page-quote">“The prophet Samuel was getting old. The people came and said, ‘We want a king like all the other nations have!’” (1 Samuel 8)</div>
       </div>
     </div>
-
+    <div class="story-page page-2">
+      <div class="story-page-banner">Week 2 · Night 1 · Traveler of the Night</div>
+      <div class="story-page-content">
+        <div class="story-page-illustration">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm6 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm5 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+        </div>
+        <span class="story-page-tag">Part 2 · Live It</span>
+        <h4>The Scripture Traveler of the Night</h4>
+        <p>One of the four Travelers shows your child how to live tonight’s story in an ordinary day, so the scripture becomes something they can do tomorrow.</p>
+        <div class="story-page-quote">Willow wants light-up shoes like her friend’s, until she remembers all the places her own scuffed shoes have taken her.</div>
+      </div>
+    </div>
     <div class="story-page page-3">
-      <div class="story-page-banner">Week 2 · Night 1 · Feeling · Remember</div>
+      <div class="story-page-banner">Week 2 · Night 1 · Feeling Moment</div>
       <div class="story-page-content">
         <div class="story-page-illustration">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         </div>
-        <span class="story-page-tag">Page 3 · Feel It · Remember It</span>
-        <h4>A Feeling Moment + Remember This</h4>
-        <p>A short "Move · Imagine · Connect" activity lets little hands and hearts experience the story. Then "Remember This, Sweet Boys &amp; Girls" gently lands the lesson, turning scripture into a feeling your child can carry into sleep.</p>
-        <div class="story-page-quote">"Stand up tall like you're a king with a crown. Now bow down low. Close your eyes and think of three blessings you already have."</div>
+        <span class="story-page-tag">Part 3 · Feel It</span>
+        <h4>A Feeling Moment with the Five Stones</h4>
+        <p>A short moment to move, imagine and feel, then the Five Stones (Spot, Name, Find, Fork, Calm) help your child name a feeling and choose well.</p>
+        <div class="story-page-quote">“Samuel could get angry at the people, or he could pray. Samuel chose to pray to the Lord.”</div>
       </div>
     </div>
-
     <div class="story-page page-4">
-      <div class="story-page-banner">Week 2 · Night 2 · Prompt · Experience</div>
+      <div class="story-page-banner">Week 2 · Night 1 · Remember This</div>
+      <div class="story-page-content">
+        <div class="story-page-illustration">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <span class="story-page-tag">Part 4 · Remember It</span>
+        <h4>Remember This, Sweet Boys &amp; Girls</h4>
+        <p>One clear line gently lands the lesson, so your child can see themselves in Heavenly Father’s word and carry it to sleep.</p>
+        <div class="story-page-quote">“Be grateful for what you have, trust Heavenly Father’s plan, and remember that He knows what’s best.”</div>
+      </div>
+    </div>
+    <div class="story-page page-5">
+      <div class="story-page-banner">Week 2 · Night 1 · A Parent’s Heart</div>
       <div class="story-page-content">
         <div class="story-page-illustration">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 0H4v2h16V0zM4 24h16v-2H4v2zM20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 11H6v-.99c0-2 4-3.08 6-3.08s6 1.08 6 3.08V18z"/></svg>
         </div>
-        <span class="story-page-tag">Page 4 · Parent Connection</span>
-        <h4>Parent Prompt + Parent Experience</h4>
-        <p>A simple discussion question for the child, followed by an optional space for the parent to share a real-life testimony. This is where bedtime becomes generational, where your testimony enters your child's heart.</p>
-        <div class="story-page-quote">"Why did Israel want a king? Was this what Heavenly Father wanted?"</div>
+        <span class="story-page-tag">Part 5 · Share It</span>
+        <h4>Parent Prompt + Your Story &amp; Testimony</h4>
+        <p>A simple question for your child, then a prompt for you to share your own story and testimony. This is where bedtime becomes generational.</p>
+        <div class="story-page-quote">“Why did Israel want a king? Was this what Heavenly Father wanted?”</div>
       </div>
     </div>
   </div>
 
-  <p class="anatomy-footer">This four-page rhythm repeats <em>28 to 35 times per month</em>, depending on how many nights are in the month. By the end of one year, your child will have journeyed through an entire volume of scripture, story by story, feeling by feeling, prayer by prayer.</p>
+  <p class="anatomy-footer">This five-part rhythm repeats every night, 28 to 35 times a month. By the end of one year, your child will have journeyed through an entire volume of scripture, story by story, feeling by feeling, prayer by prayer.</p>
 </section>
 
 <!-- ===== CHOOSE YOUR VOLUME ===== -->

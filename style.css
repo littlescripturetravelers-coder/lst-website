@@ -3878,3 +3878,259 @@ html[data-theme="light"] .lav-modalhost .modal { background: #ffffff; }
 
 /* the brand icons before js/line-icons.js fills them (Levi, 23 Nov 2026): the room they take, so nothing moves */
 i[data-lli]{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em}
+
+/* ════════════════════════════════════════════════════════════════
+   BRAND REFRESH — Dec 2026 (Brand Style Sheet v2.0)
+
+   1. Traditional now sits on the brand's own Midnight Navy (#1B2D5F)
+      instead of the near-black navy the site drifted to. Dark and Light
+      keep their own tokens (their selectors are more specific).
+   2. --lst-sky is the ONE night sky for every hero: a clean gradient with
+      crisp drawn stars. It replaces the photographs (hero-bg.jpg,
+      sky-*.jpg), which went soft and blotchy when stretched to full width.
+      Use it as   background-image: var(--lst-sky);
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --page:    #14244F;
+  --page-2:  #1B2D5F;
+  --page-3:  #24396F;
+  --surface: #22376F;
+  --lst-sky:
+    radial-gradient(1.4px 1.4px at 8% 14%,  rgba(255,255,255,.95) 50%, transparent 51%),
+    radial-gradient(1px 1px     at 17% 32%, rgba(255,255,255,.7)  50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 26% 9%,  rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 34% 48%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 43% 18%, rgba(255,255,255,.85) 50%, transparent 51%),
+    radial-gradient(1px 1px     at 52% 6%,  rgba(255,255,255,.7)  50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 28%, rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 69% 12%, rgba(255,255,255,.65) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 77% 40%, rgba(255,255,255,.8)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 85% 8%,  rgba(255,255,255,.75) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 93% 24%, rgba(255,255,255,.9)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 5% 62%,  rgba(255,255,255,.5)  50%, transparent 51%),
+    radial-gradient(1px 1px     at 96% 66%, rgba(255,255,255,.5)  50%, transparent 51%),
+    radial-gradient(2.2px 2.2px at 30% 22%, rgba(245,197,24,.85)  50%, transparent 51%),
+    radial-gradient(2px 2px     at 72% 18%, rgba(245,197,24,.75)  50%, transparent 51%),
+    radial-gradient(900px 420px at 78% -10%, rgba(91,211,220,.16), transparent 62%),
+    radial-gradient(700px 380px at 12% 0%,   rgba(245,197,24,.09), transparent 60%),
+    linear-gradient(180deg, #24397C 0%, #1B2D5F 50%, #14244F 100%);
+}
+/* a hero that used a photograph keeps its pinned (dark) palette in Light,
+   so it must match the refreshed navy too */
+html[data-theme="light"] .on-photo,
+html[data-theme="light"] .on-dark,
+html[data-theme="light"] .bs-art {
+  --page: #14244F; --page-2: #1B2D5F; --page-3: #24396F; --surface: #22376F;
+}
+/* the sky is drawn, not photographed: no stretching, no blur */
+.lst-sky-bg { background-image: var(--lst-sky) !important; background-size: auto !important; background-repeat: no-repeat !important; }
+
+/* ── BRAND REFRESH: header (Dec 2026) ─────────────────────────────
+   Top row: logo, navigation with compact dropdown cards, the one gold
+   button. Bottom row: the member bar (what's inside the subscription).
+   The old promotional banner above the header is gone. */
+.site-header { background: rgba(18,31,69,.9); border-bottom: 1px solid var(--edge-08); }
+html[data-theme="light"] .site-header { background: rgba(255,255,255,.92); }
+.logo-mark img { width:56px; height:auto; border-radius:0 !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+.logo-name { font-weight:700; font-size:.95rem; }
+.main-nav ul { gap: .25rem; }
+.main-nav a { font-family: var(--font-body, Nunito, sans-serif); font-weight:700; font-size:.92rem; color: var(--ink-78); }
+.main-nav li.has-dropdown { position: relative; }
+.main-nav li.has-dropdown > a { padding:.55rem .65rem; border-radius:10px; }
+.main-nav li.has-dropdown > a:hover,
+.main-nav li.has-dropdown.open > a { color: var(--ink); background: var(--fill-06); }
+.nav-dropdown-panel {
+  position: absolute !important; top: calc(100% + 6px) !important; left: 0 !important; right: auto !important;
+  width: 300px; padding: .5rem; background: #fff; border: 0; border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.3); opacity: 0; transform: translateY(6px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+}
+.main-nav li.has-dropdown.open .nav-dropdown-panel { opacity: 1; transform: none; }
+.nav-dropdown-inner { display: block; max-width: none; padding: 0; }
+.nav-dropdown-item { padding: .6rem .8rem; border-radius: 10px; }
+.nav-dropdown-item:hover, .nav-dropdown-item:focus { background: #EEF2FB; }
+.nav-dropdown-item-title { font-family: var(--font-body, Nunito, sans-serif); font-weight: 800; font-size: .95rem; color: #1B2D5F; margin-bottom: .1rem; }
+.nav-dropdown-item-desc { font-size: .78rem; color: #5a6688; }
+.nav-cta { border-radius: 999px; }
+/* bottom row: the Morning Lantern and everything inside the subscription */
+.member-bar { background: rgba(12,22,52,.92); border-top: 1px solid var(--edge-08); }
+html[data-theme="light"] .member-bar { background: #F4F6FB; }
+.member-bar-label { font-family: var(--font-body, Nunito, sans-serif); font-weight: 800; opacity: 1; color: var(--gold-ink); }
+.member-bar a { font-family: var(--font-body, Nunito, sans-serif); color: var(--ink-78); }
+.member-bar a:first-of-type { color: var(--gold-ink); }
+.logo-name { line-height: 1.15; }
+.logo-text { display:flex; flex-direction:column; justify-content:center; }
+/* Levi (1 Dec): the Morning Lantern row matches the top row exactly. */
+.member-bar { background: transparent; }
+html[data-theme="light"] .member-bar { background: transparent; }
+
+/* ============================================================
+   THE MORNING LANTERN PAGE (tonight.html) — the home page sample's look
+   Levi, 1 Dec 2026: "I want it to look like the sample", and only the logo
+   and the name at the top left, which go back home. Fixed sample colours,
+   the same in every theme, like the sample on the home page.
+   ============================================================ */
+.lantern-bar{position:sticky;top:0;z-index:50;background:#1B2D5F;border-bottom:1px solid rgba(245,197,24,.25)}
+.lantern-bar-home{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;color:#fff;text-decoration:none;font:600 1.05rem Fredoka,sans-serif}
+.lantern-bar-home img{width:44px;height:auto;display:block}
+.lantern-bar-home:hover span{color:#F5C518}
+.tl-page{background:var(--lst-sky,#14244F);padding:28px 14px 56px;min-height:70vh}
+.tl-page #lst-tonight{max-width:680px;margin:0 auto}
+.tl{background:#fff;color:#1B2D5F;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.4),0 0 0 8px rgba(255,255,255,.08);overflow:hidden}
+.tl-top{background:#1B2D5F;color:#fff;padding:18px 22px 0}
+.tl-meta{display:flex;justify-content:space-between;align-items:center;font:700 13px Nunito,sans-serif;color:#C9D3EC}
+.tl-ex{background:rgba(91,211,220,.18);color:#5BD3DC;padding:4px 10px;border-radius:999px;font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:11px}
+.tl-eyebrow{font-size:12px;color:#C9D3EC;margin-top:10px}
+.tl .tl-title{font:600 24px/1.2 Fredoka,sans-serif;color:#fff;margin:10px 0 4px}
+.tl-ref{font-size:14px;color:#F5C518;font-weight:700}
+.tl-ref a{color:#F5C518}
+.tl-tabs{display:flex;gap:6px;margin-top:16px}
+.tl-tab{flex:1;font:800 14px Nunito,sans-serif;color:#C9D3EC;background:transparent;border:0;padding:12px 6px;border-radius:14px 14px 0 0;cursor:pointer}
+.tl-tab[aria-selected="true"]{background:#F4F6FB;color:#1B2D5F}
+.tl-tab:focus-visible{outline:3px solid #5BD3DC;outline-offset:-3px}
+.tl-tab small{display:block;font-weight:700;font-size:11px;opacity:.75}
+.tl-top:not(:has(.tl-tabs)){padding-bottom:18px}
+.tl-cards{padding:22px;display:grid;gap:14px;background:#F4F6FB}
+.tl-cards > *{margin:0}
+.tl .rd-card{--k:#D9A227;background:#fff;border-radius:16px;padding:18px 20px;border:0;border-left:5px solid var(--k);box-shadow:0 2px 10px rgba(27,45,95,.06);margin:0;color:#33416B}
+.tl .rd-card .rd-label{font:800 11px Nunito,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--k);margin:0 0 6px;border:0;padding:0}
+.tl .rd-card .rd-label::before,.tl .rd-card .rd-label::after{display:none}
+.tl .rd-card p,.tl .rd-card li{font-size:var(--rd-size,16px);color:#33416B;line-height:1.55}
+.tl .rd-card p{margin:6px 0 0}
+.tl .rd-card h4,.tl .rd-card .rd-who{font:600 18px Fredoka,sans-serif;color:#1B2D5F}
+.tl .rd-card blockquote{font-style:italic;color:#1B2D5F;font-size:17px;margin:6px 0 0;border:0;padding:0;background:none}
+.tl .rd-card a{color:#1B2D5F}
+.tl .tl-c1{--k:#1E8E98}.tl .tl-c2{--k:#D9A227}.tl .tl-c3{--k:#9C6FB6}.tl .tl-c4{--k:#3FA34D}.tl .tl-c5{--k:#D4623C}
+.tl .tl-heart{--k:#A07800;background:#FFF8DE;border-left-color:#F5C518}
+.tl .tl-atone{--k:#1E8E98;background:#EAF9FA;border-left-color:#5BD3DC}
+.tl .tl-res{--k:#D9A227;border-left-color:#1B2D5F}
+.tl-resbtn{display:flex;gap:12px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:12px;background:#EEF2FB;color:#1B2D5F;text-decoration:none}
+.tl-resbtn:hover{background:#E2E8F7}
+.tl-ri{font-size:22px;line-height:1}
+.tl-resbtn b{display:block;font:800 15px Nunito,sans-serif}
+.tl-resbtn small{display:block;font:700 13px Nunito,sans-serif;color:#5a6688}
+.tl .rd-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;color:#5a6688}
+.tl .rd-tool{background:#fff;color:#1B2D5F;border:1px solid #D8DEEC;border-radius:999px}
+.tl .rd-tool.on{background:#F5C518;border-color:#F5C518}
+.tl-foot{padding:14px 22px;font-size:13px;color:#6B78A0;background:#fff;border-top:1px solid #E6EAF4}
+.tl .rd-aside{color:#5a6688;font-size:14px}
+@media (max-width:520px){.tl-page{padding:14px 8px 40px}.tl{border-radius:22px}.tl-cards{padding:14px}.tl-tab{font-size:13px;padding:10px 4px}}
+
+/* The Lantern card area always reads on light paper (the sample's colours), so every
+   older reader rule inside it resolves to dark ink, whatever the site theme. */
+.tl-cards {
+  --page:      #E9EEF7;
+  --page-2:    #F4F7FC;
+  --page-3:    #ffffff;
+  --surface:   #ffffff;
+  --navy-deep:    #E9EEF7;
+  --navy-mid:     #F4F7FC;
+  --navy-light:   #ffffff;
+  --navy-surface: #ffffff;
+
+  --ink:       #1B2D5F;
+  --ink-100:   #16244d;
+  --ink-92:    #1B2D5F;
+  --ink-85:    #22335F;
+  --ink-78:    #2c3d69;
+  --ink-70:    #38486f;
+  --ink-62:    #465575;
+  --ink-55:    #51607d;
+
+  --fill-04:   rgba(27,45,95,0.035);
+  --fill-06:   rgba(27,45,95,0.05);
+  --fill-08:   rgba(27,45,95,0.07);
+  --fill-12:   rgba(27,45,95,0.10);
+  --fill-16:   rgba(27,45,95,0.14);
+  --edge-08:   rgba(27,45,95,0.10);
+  --edge-12:   rgba(27,45,95,0.14);
+  --edge-22:   rgba(27,45,95,0.22);
+  --edge-35:   rgba(27,45,95,0.34);
+
+  --gold-ink:  #7a5c00;
+  --teal-ink:  #106d75;
+
+  --white:    #1B2D5F;
+  --white-90: #1B2D5F;
+  --white-70: #38486f;
+  --white-40: #51607d;
+  --white-15: rgba(27,45,95,0.12);
+  --white-08: rgba(27,45,95,0.07);
+
+  --shadow:    rgba(27,45,95,0.18);
+
+  /* Paper. The darker the navy was, the more tint it keeps, so the layering
+     that shaped the page in Traditional still shapes it here. */
+  --rgb-navy-deep:  228,235,246;
+  --rgb-navy-mid:   236,241,249;
+  --rgb-navy-light: 245,248,252;
+  --rgb-navy-abyss: 226,233,245;
+  --rgb-navy-pitch: 223,231,244;
+  --rgb-navy-void:  220,229,243;
+  --rgb-navy-slate: 242,246,251;
+  --rgb-navy-royal: 246,249,253;
+  --rgb-navy-ocean: 238,243,250;
+  --rgb-navy-sea:   233,239,248;
+
+  --cream-ink:    #38486f;
+  --cream-ink-40: #51607d;
+  --cream-ink-35: #5b6a86;
+
+  --gold-ink-85: #7a5c00;
+  --gold-ink-80: #7b5d02;
+  --gold-ink-75: #7d6006;
+  --gold-ink-70: #7f6410;
+  --gold-ink-65: #7f6410;
+  --gold-ink-60: #7f6410;
+  --gold-ink-45: #816713;
+
+  --warn-ink: #b4123a;
+  --good-ink: #0f6b3f;
+  --family-ink: #a3175c;
+  --patriot-ink: #a5122a;
+}
+.tl .rd-body{max-width:none;margin:0}
+.tl .rd-tool-lbl{color:#5a6688}
+.tl-top .tl-ref a{color:#F5C518;border-bottom-color:rgba(245,197,24,.5)}
+.lantern-bar-home span{color:#fff}
+
+/* One header row with "Inside Your Subscription" as a menu of its own
+   (Levi, 1 Dec 2026). Tightened so the whole row fits beside the logo and
+   the gold button on a laptop; below 1180px it becomes the phone menu. */
+@media (max-width:1600px){ .main-nav ul{gap:0} .main-nav li.has-dropdown > a{padding:.5rem .5rem;font-size:.87rem} }
+@media (max-width:1440px){ .main-nav li.has-dropdown > a{padding:.45rem .38rem;font-size:.82rem} .nav-cta{font-size:.85rem;padding:.6rem 1.05rem;margin-left:.5rem;white-space:nowrap} }
+@media (max-width:1300px){ .main-nav li.has-dropdown > a{padding:.4rem .3rem;font-size:.78rem} .main-nav .nav-arrow{display:none} }
+@media (max-width:1180px){ .main-nav{display:none} .nav-cta{display:none} .mobile-menu-btn{display:flex} }
+/* the last two menus open toward the left so they never run off the screen */
+.main-nav li.nav-inside .nav-dropdown-panel,
+.main-nav li.has-dropdown:last-child .nav-dropdown-panel { left: auto !important; right: 0 !important; }
+
+/* ============================================================
+   PAGE MARGIN — My Account, Settings, "Page margins" (Levi, 1 Dec 2026)
+   html[data-margin] set from <head> by js/lst-theme.js (lst_margin).
+   Narrow = less room at the sides (the words take more of the screen);
+   Wide = more room at the sides. Standard changes nothing. The header,
+   the member pages' bands and the footer still run edge to edge; only the
+   column the words sit in gets wider or slimmer. Phones are left alone.
+   ============================================================ */
+@media (min-width: 700px) {
+  /* The column the words sit in: a block straight inside one of the page's full-width bands. */
+  /* NARROW: that column may grow to nearly the whole screen */
+  html[data-margin="narrow"] :is(body, main, .sa) > :is(section, article, aside, div, header:not(.site-header)) > :is(div, article):not(.stars):not([aria-hidden="true"]),
+  html[data-margin="narrow"] :is(.container:not(.footer-inner), .mp-in, .mp-hero-in, .legal-wrap, .sa .wrap) {
+    max-width: min(1520px, 94vw) !important; }
+  html[data-margin="narrow"] :is(p, li) { max-width: 92ch; }
+  html[data-margin="narrow"] .tl-page #lst-tonight { max-width: min(960px, 94vw); }
+
+  /* WIDE: that column keeps its place but gets more room at each side */
+  html[data-margin="wide"] :is(body, main, .sa) > :is(section, article, aside, div, header:not(.site-header)) > :is(div, article):not(.stars):not([aria-hidden="true"]) {
+    padding-left: clamp(16px, 8vw, 200px) !important; padding-right: clamp(16px, 8vw, 200px) !important; box-sizing: border-box; }
+  html[data-margin="wide"] .tl-page #lst-tonight { max-width: 560px; }
+}
+/* the three choices' little pictures: a page with its margins */
+.mg .mg-ico { width: 26px; height: 20px; border-radius: 4px; background: var(--fill-06); border: 1.5px solid var(--edge-22); display: inline-flex; justify-content: center; align-items: stretch; padding: 3px 0; }
+.mg .mg-ico i { display: block; background: var(--gold, #F5C518); border-radius: 2px; opacity: .85; }
+.mg-narrow .mg-ico i { width: 20px; }
+.mg-standard .mg-ico i { width: 14px; }
+.mg-wide .mg-ico i { width: 8px; }
+@media (min-width: 700px) { html[data-margin="wide"] .legal-wrap { padding-left: clamp(16px, 8vw, 200px) !important; padding-right: clamp(16px, 8vw, 200px) !important; } }

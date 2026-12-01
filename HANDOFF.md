@@ -2111,3 +2111,98 @@ this look on their own. (Song-leader sheets and Primary songs are PDFs Levi adds
 - NOT locked yet: the night folders themselves (`lantern/<slug>/<slug>.html` picture book and the Morning
   Lantern editions) are plain public files in this public repo. Locking those means moving them out of the
   public repo — a bigger change to the nightly pipeline; ask Levi before doing it.
+
+## 43. Brand refresh, part 1 (1 Dec 2026)
+> Levi: make the whole site match the Brand Style Sheet v2.0; clean backgrounds (the photo skies looked
+> soft); theme switch under Account only; show what a night really contains.
+
+- **Traditional is Midnight Navy now.** The brand-refresh block at the foot of `style.css` sets
+  `--page/--page-2/--page-3/--surface` to the brand navy family (#14244F / #1B2D5F / #24396F / #22376F),
+  and the Light theme's `.on-photo` pin to the same. Dark and Light tokens are untouched.
+- **One drawn sky, no photographs.** `--lst-sky` (style.css) is a gradient with crisp drawn stars. Every
+  hero that used `images/hero-bg.jpg`, `sky-blue.jpg`, `sky-star.jpg` or `sky-ground.jpg` as a
+  background now uses `background-image: var(--lst-sky)` (16 pages). The JPGs stay in images/ because
+  `js/lst-library.js` tiles and one index.html `<img>` still use them.
+- **Theme control: My Account only.** `js/lst-theme.js` no longer adds the dots to the header or the
+  phone menu. `[data-theme-picker]` slots (My Account) still get it; the saved theme still applies
+  everywhere from `<head>`.
+- **Home: "Try a whole night, free" (#try-a-night) + real Morning Lantern example (#lantern-example).**
+  Story tile → sample.html (read-aloud), the night's lullaby MP3 inline, and a phone-style Lantern with
+  edition (LDS/Christian) and depth tabs (Quick 6 / Medium 14 / Deep 25 cards). The cards are the real
+  labels + opening words of `lantern/children-are-a-gift/` both editions, embedded in index.html. If the
+  Lantern's card list changes, re-extract them (labels by `card-label`, tiers by `tab-quick/deep/heavenly`).
+- Hero copy rewritten; "Mountain Standard Time (Denver)" → "Mountain Time" on the home page (it is
+  wrong half the year).
+- ⚠️ Not yet done (part 2): one-row header (member bar), footer restyle, Our Story trim, outdated
+  "A change for our families" email banner, index-default/index-july still on the old hero copy.
+
+## 44. Brand refresh, part 2: the header (1 Dec 2026)
+- **Promotional banner removed** ("A change for our families…", `.app-move-banner`) from every page — Levi: it had run long enough.
+- **New logo in the header**: `images/logo-travelers.webp` (the circular four-Travelers badge, transparent, no white plate). The wordmark in it reads "Scripture Travelers", so the header keeps the text "Little Scripture Travelers" beside it.
+- **Top row restyled** (brand-refresh header block at the foot of style.css): Nunito links, compact white dropdown cards under each item instead of the full-width panel, gold pill button. **Bottom row kept**: the member bar ("Inside your subscription" — The Morning Lantern first, in gold, then the rest).
+- **Bug fixed**: "My Account" in the top row had no `has-dropdown` class on 55 pages, so its dropdown (My Account / Lantern Archive / How to Cancel) never opened.
+
+## 45. The five-part night (1 Dec 2026)
+Levi confirmed the parts of every nightly story: Story · Live It (Scripture Traveler of the Night) · Feel It
+(a feeling moment with the Five Stones) · Remember It ("Remember This") · Share It (A Parent's Heart prompt →
+the parent's own story and testimony). The lullaby closes the night. Home page `#a-night` shows the five
+parts, Levi's adaptable routine (app reminder → start tonight's song → teeth + child picks pajamas → own copy
+of the scriptures open beside the story → the five parts → lullaby) and his founder note (8 months with his
+girls; not always perfect). our-story.html's mission line uses the same names. ⚠️ books.html still
+describes the PRINTED book's four pages (Anchor, Story, Feel It · Remember It, Parent Connection); that is
+the page layout, not the rhythm, so it was left alone.
+- (same day) books.html "Inside Each Story" now shows the same five parts (was the printed book's four pages), using the real
+  text of Week 2 · Night 1 "Israel Wants a King" (lantern/jun-08-israel-wants-a-king/) for each example.
+- (later, 1 Dec) Levi: the home-page Lantern example must LOOK like the real Morning Lantern. `#lantern-example`
+  now frames the real page itself (`lantern/children-are-a-gift/morning-lantern-lds.html` / `-christian.html`)
+  in a phone frame, with an edition switch outside it; depth is switched inside, from the page's own ⋯ menu.
+  The extracted-card mock and its embedded JSON are gone.
+
+## 46. Home page rebuilt in the brand-refresh order (1 Dec 2026)
+Levi: "I want it to be like how you created it." index.html `<main>` now runs: hero → How it works (#how,
+4 steps) → Try a whole night (#try-a-night) → Five parts + routine + founder note (#a-night) → Travelers
+(#travelers, real art kept) → What you gain (#gains) → What's included (#offer) → Roots before the storm +
+mission (#why) → the plan (#plans, unchanged Payhip/app-screens block) → real App Store reviews
+(#testimonials) → Begin tonight (#free-story). Removed from the home page: #inside, #ways (Nelson quotes),
+#story, #blog, #books, #watch, the old #join signup band (an empty `<div id="join">` stays because
+js/lst-signup.js links to #join in free mode). Header, footer, SEO:FAQ block, lightboxes and every script
+are untouched. Home dropdown links now point at the new sections or at the full pages.
+
+## 47. Home page = Levi's approved design file (1 Dec 2026)
+Levi sent back the stand-alone design file and asked for the home page to look exactly like it, with the
+real Morning Lantern content. index.html `<main>` is now that design: hero, How it works, Try a whole night
+(story + song), the five parts (#a-night, unchanged), Travelers (cream), What you gain, the Morning Lantern,
+What's included (cream), Roots before the storm, the All-Access plan card, real App Store reviews, Begin
+tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
+- The design's CSS is scoped under `.sa` and its colours are `--sa-*`, so it never collides with
+  style.css tokens. Sections that stay on site tokens (#a-night, #testimonials) sit outside `.sa`.
+- **The Morning Lantern example** (#lantern-example) starts with Tonight's Resources (the same three buttons as the app: Lantern Lullaby, tonight's lullaby, tonight's story) and shows the Atonement (LDS) / The Gospel (Christian) as its own card after A Parent's Heart. It uses the design's phone card look but shows EVERY real
+  card, in the real order, at all three depths (Quick 7 · Medium 15 · Deep 26, counted from the files) for
+  both editions of lantern/children-are-a-gift/. The text is embedded in index.html (full text, links on the
+  Resources card). Re-extract if that night's files change.
+- Removed (Levi): the old #plans block ("The Lantern" plan card, app-screen gallery, flip-through story).
+  The app screens and flip-through still live on subscribe.html.
+
+## 48. The Morning Lantern page looks like the home sample (1 Dec 2026)
+- tonight.html: the header is only the logo + "Little Scripture Travelers" (links home), class `lantern-bar` (not `site-header`/`header-inner`, so lst-signed-in.js adds no button). The intro hero is gone.
+- js/lst-tonight.js draws the night as the home sample's phone card: navy top (date, title, Tonight's Scripture, Quick/Medium/Deep tabs with card counts), then cards on soft paper: Tonight's Resources first in the phone's order (Lantern Lullaby, tonight's lullaby with the song's own name, tonight's story), then every card in order; the parent's questions gold, the Atonement (LDS) / The Gospel (Christian) teal in its own card, the rest coloured in turn.
+- No edition buttons on this page: the family's edition comes from their account (lst-app-data.js fromFullRow).
+- style.css "THE MORNING LANTERN PAGE" block; `.tl-cards` re-declares the light-theme tokens so the older `.rd-*` rules read dark-on-paper in every theme.
+- The home page has no "Read today's Morning Lantern" buttons (Levi, 1 Dec 2026): the Lantern is for members; the sample section ends with the free-trial button.
+- js/lst-read.js names the Christian edition's separate card "The Gospel".
+
+## 49. Home hero: the four Travelers, no background (1 Dec 2026)
+- images/travelers-hero.webp (1600×1138, clear background) replaces the round logo in the home hero (`.badge-plate.hero-four`). Made from Levi's starry-sky group picture: background removed (rembg isnet-general-use), the faded star taken out, cropped to the children, upscaled 2× with Lanczos and sharpened, saved at 1600 px wide.
+- Laptop: picture column 1.05fr beside the text, up to 640 px wide. Phone: up to 520 px, above the headline.
+- Bigger (1 Dec 2026): on screens 900 px+ the hero is up to 1380 px wide, words left-aligned on the left (headline clamp 40–62 px), the Travelers in a 1.35fr column (about 740 px wide on a laptop). The moon (a true masked crescent) and its gold star are their own corner drawing `.hero-moon`, pinned top-right so they show at every screen size; they were taken out of the stretched sky drawing, which cut them off.
+
+## 50. One header row: "Inside Your Subscription" is a menu (1 Dec 2026)
+- The second header row (`nav.member-bar`) is gone from all 54 pages. Its nine links (The Morning Lantern, The LST Library, Virtue Library, Family Stories, Journal, Timeline, Scriptures, Study & Tests, Printables) are now the "Inside Your Subscription" dropdown (`li.has-dropdown.nav-inside`, parent link tonight.html), just before My Account; on phones it is a fold-out group in the menu. Script used: /tmp/subnav.py pattern (insert before the My Account li, replace the nine single phone-menu rows).
+- Gold header button now reads "Try 7 Days Free". style.css end: tighter top-row spacing at ≤1600/1440/1300px, phone menu below 1180px, and the last two menus (Inside Your Subscription, My Account) open toward the left so they never run off the screen.
+- main.js marks the current page inside the new menu (aria-current).
+- Known, older: blog.html is slightly wider than a phone screen (482px at 390); it was 553px before this change.
+
+## 51. Page margins setting (1 Dec 2026)
+- My Account, Settings: "Page margins" — Narrow / Standard / Wide, under Colour theme (lst-account.js `marginPicker()`, every place the theme row shows). Kept on this device as `lst_margin`; js/lst-theme.js puts `data-margin` on <html> from <head> on every page (Standard = no attribute) and fills any `[data-margin-picker]`.
+- style.css "PAGE MARGIN" (screens 700px+ only; phones unchanged): the column the words sit in is any block straight inside one of the page's full-width bands (`:is(body,main,.sa) > :is(section,article,aside,div,header) > :is(div,article)`, not `.stars` or aria-hidden). Narrow lifts its max-width to min(1520px, 94vw); Wide adds clamp(16px, 8vw, 200px) inside at each side. The Morning Lantern page: 960 / 680 / 560px. Measured on 14 pages at 1440px: narrow ≥ standard ≥ wide, and no page gets wider than the screen.
+- The December book cover (We Have Waited for Him) was already in every December spot on the website and in the app (images/book-cover-december.jpg?v=2, the same picture Levi sent on 1 Dec 2026).

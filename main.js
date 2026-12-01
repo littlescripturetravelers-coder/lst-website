@@ -413,7 +413,7 @@
   var SHELVES = ['bedtime-stories.html', 'archive.html', 'story.html', 'lullaby.html'];
   var mark = SHELVES.indexOf(here) !== -1 ? 'lst-library.html' : here;
 
-  document.querySelectorAll('.member-bar a').forEach(function (a) {
+  document.querySelectorAll('.nav-inside .nav-dropdown-item, .member-bar a').forEach(function (a) {
     var to = (a.getAttribute('href') || '').split('#')[0].toLowerCase();
     if (to && to === mark) a.setAttribute('aria-current', 'page');
   });

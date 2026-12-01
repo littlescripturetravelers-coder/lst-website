@@ -15,10 +15,8 @@
    family who chose Light gets a flash of navy on every page, which looks like
    a fault.
 
-   WHERE THE CONTROL IS: the header, at the right, just before the subscribe
-   button — the corner where a reader looks for settings, and where the app
-   keeps its own theme chip. Also written out in full on My Account, because
-   that is where somebody goes looking for it if they miss the header.
+   WHERE THE CONTROL IS: My Account only (Dec 2026, Levi's call), wherever a
+   page carries [data-theme-picker]. Not in the header or phone menu.
 
    ⚠️ Colours are tokens now (see the top of style.css). If you add a rule with
    a literal `color: rgba(255,255,255,…)` or `color: #fff`, it will be right in
@@ -117,32 +115,10 @@
 
   function place() {
     if (locked()) return;
-    /* the header, just before the subscribe button */
-    if (!document.getElementById("lst-theme-head")) {
-      var cta = document.querySelector(".header-inner .nav-cta") ||
-                document.querySelector(".header-inner .btn-gold");
-      if (cta && cta.parentNode) {
-        cta.parentNode.insertBefore(group("lst-theme-head", false), cta);
-      } else {
-        var inner = document.querySelector(".header-inner");
-        if (inner) inner.appendChild(group("lst-theme-head", false));
-      }
-    }
-    /* the phone menu, at the foot of it — the header dots are too small a
-       target once the nav has collapsed to a burger, so on a phone the
-       control lives where the rest of the menu lives */
-    var mob = document.querySelector(".mobile-nav");
-    if (mob && !document.getElementById("lst-theme-mob")) {
-      var wrap = document.createElement("div");
-      wrap.className = "th-mob";
-      var cap = document.createElement("span");
-      cap.className = "th-mob-cap";
-      cap.textContent = "Colour theme";
-      wrap.appendChild(cap);
-      wrap.appendChild(group("lst-theme-mob", true));
-      mob.appendChild(wrap);
-    }
-
+    /* Dec 2026 (Levi): the theme control lives on My Account ONLY.
+       It used to be added to the header and the phone menu as well; those
+       were taken out so the header holds navigation and the one gold button.
+       The saved choice still applies on every page from <head>. */
     /* and spelled out wherever a page asks for it */
     var slots = document.querySelectorAll("[data-theme-picker]");
     for (var i = 0; i < slots.length; i++) {
@@ -151,6 +127,57 @@
     }
     paintControls(current);
   }
+
+  /* ------------------------------------------------------ the page margin
+     Levi, 1 Dec 2026: "in the account area under settings ... choose how wide or
+     narrow the margin is on the web page". Kept on this device as lst_margin:
+     narrow | standard | wide; applied as data-margin on <html> ('standard' carries
+     no attribute). style.css "PAGE MARGIN" does the rest, on every page. */
+  var MKEY = "lst_margin", MARGINS = ["narrow", "standard", "wide"];
+  var MLABEL = { narrow: "Narrow", standard: "Standard", wide: "Wide" };
+  function mSaved() {
+    try { var v = localStorage.getItem(MKEY); return MARGINS.indexOf(v) >= 0 ? v : "standard"; } catch (e) { return "standard"; }
+  }
+  function mApply(m) {
+    if (m === "standard") document.documentElement.removeAttribute("data-margin");
+    else document.documentElement.setAttribute("data-margin", m);
+  }
+  mApply(mSaved());
+  function mPaint(m) {
+    var all = document.querySelectorAll("[data-margin-set]");
+    for (var i = 0; i < all.length; i++) {
+      var on = all[i].getAttribute("data-margin-set") === m;
+      all[i].classList.toggle("on", on);
+      all[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function mSet(m) {
+    try { localStorage.setItem(MKEY, m); } catch (e) {}
+    mApply(m); mPaint(m);
+  }
+  function mGroup() {
+    var g = document.createElement("div");
+    g.className = "th th-wide mg";
+    g.setAttribute("role", "group");
+    g.setAttribute("aria-label", "Page margins");
+    MARGINS.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "th-b mg-" + m;
+      b.setAttribute("data-margin-set", m);
+      b.innerHTML = '<span class="mg-ico" aria-hidden="true"><i></i></span><span class="th-txt">' + MLABEL[m] + "</span>";
+      b.addEventListener("click", function () { mSet(m); });
+      g.appendChild(b);
+    });
+    return g;
+  }
+  function mPlace() {
+    var slots = document.querySelectorAll("[data-margin-picker]");
+    for (var i = 0; i < slots.length; i++) if (!slots[i].firstChild) slots[i].appendChild(mGroup());
+    mPaint(mSaved());
+  }
+  var placeTheme = place;
+  place = function () { placeTheme(); mPlace(); };
 
   if (document.readyState !== "loading") place();
   else document.addEventListener("DOMContentLoaded", place);
@@ -161,8 +188,9 @@
     /* Anything that draws itself after the page has loaded — My Account draws
        once the sign-in has come back — calls this so its [data-theme-picker]
        slot gets filled. Safe to call as often as you like. */
-    place: place,
+    place: function () { place(); },
     themes: THEMES,
+    margin: { get: mSaved, set: mSet },
     label: function (t) { return LABEL[t] || t; }
   };
 })();

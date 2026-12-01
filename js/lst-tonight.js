@@ -248,9 +248,8 @@
 
   function narrationView(n) {
     if (!n.audio) return "";
-    return '<h3 class="rd-label" style="margin-top:0;">&#128266; Tonight&rsquo;s narration</h3>' +
-      '<audio controls preload="none" src="' + esc(n.audio) +
-      '" style="width:100%;margin-bottom:1.8rem;"></audio>';
+    return '<section class="rd-card tl-c1"><h3 class="rd-label">&#128266; Tonight&rsquo;s narration</h3>' +
+      '<audio controls preload="none" src="' + esc(n.audio) + '" style="width:100%;margin-top:.5rem;"></audio></section>';
   }
 
   /* ----------------------------------------------------- tonight's resources
@@ -258,47 +257,43 @@
      files that live inside the app bundle — they cannot work on the website.
      So the same three are built from what the night actually carries, each
      opening a page of its own. */
+  /* the song's own name, as the Lantern's resource button writes it ("You Are a Gift") */
+  function songName(n) {
+    var m = String(n.html || "").match(/href="(?![^"]*travelers-lullaby)[^"]*lullaby[^"]*"[\s\S]{0,400}?toolkit-sub">([^<]+)</);
+    if (!m) return "";
+    var d = document.createElement("textarea"); d.innerHTML = m[1]; return d.value.trim();
+  }
+
   function resourcesView(n) {
     var d = n.date ? "?date=" + encodeURIComponent(n.date) : "";
     var items = [];
-
+    /* The phone's order (Levi, 1 Dec 2026: "mirror the phone's different resources for the night"):
+       the signature lullaby, tonight's lullaby, then tonight's story. No "Listen to Tonight's Story"
+       button (Levi, 23 Nov 2026): the picture book has its own headphones. The signature lullaby
+       belongs to no night: the night's own link if it names one, otherwise the website's copy. */
+    items.push({ ico: "&#127926;",
+      href: /^https?:/i.test(n.lanternLink || "") ? n.lanternLink : "lullaby.html?which=lantern",
+      title: "The Lantern Lullaby &mdash; Lyrics &amp; Music",
+      sub: "Our signature Old Testament lullaby" });
+    if (n.songHtml || n.songAudio) {
+      items.push({ ico: "&#127925;", href: "lullaby.html" + d,
+        title: "Tonight&rsquo;s Lullaby &mdash; Lyrics &amp; Music",
+        sub: esc(songName(n) || n.title || "The song for this night") });
+    }
     if (n.bookHtml) {
-      items.push({ ico: "&#128214;", href: "story.html" + d, primary: true,
-        title: "Tonight&rsquo;s Bedtime Story",
+      items.push({ ico: "&#128214;", href: "story.html" + d,
+        title: "Tonight&rsquo;s Story",
         sub: [n.book ? "Book " + n.book : "", n.week ? "Week " + n.week : "",
               n.night ? "Night " + n.night : "", n.title]
              .filter(Boolean).map(esc).join(" &middot; ") });
     }
-    /* No "Listen to Tonight's Story" here (Levi, 23 Nov 2026: "remove listen to tonight's story button in the
-       morning lantern on the website"): the picture book above has its own headphones. */
-    if (n.songHtml || n.songAudio) {
-      items.push({ ico: "&#127925;", href: "lullaby.html" + d,
-        title: "Tonight&rsquo;s Lullaby &mdash; Lyrics &amp; Music",
-        sub: esc(n.title || "The song for this night") });
-    }
-    /* The signature lullaby belongs to no night. If the night names one, use
-       that link; otherwise the website has its own copy of the words. */
-    items.push({ ico: "&#127926;",
-      href: /^https?:/i.test(n.lanternLink || "") ? n.lanternLink : "lullaby.html?which=lantern",
-      external: /^https?:/i.test(n.lanternLink || ""),
-      title: "The Lantern Lullaby &mdash; Lyrics &amp; Music",
-      sub: "Our signature Old Testament lullaby" });
-
-    if (!items.length) return "";
-
-    return '<h3 class="rd-label" style="margin-top:2.4rem;">&#127769; Tonight&rsquo;s resources</h3>' +
-      '<div class="rd-kit">' + items.map(function (it) {
-        if (it.listen) return '<button type="button" class="rd-kit-btn lst-listen-kit" data-lst-listen-story="' + esc(it.listen) + '" data-lst-title="' + esc(it.plain) + '">' +
-          '<span class="rd-kit-ico">' + it.ico + "</span>" +
-          "<span><span class=\"rd-kit-title\">" + it.title + "</span>" + '<span class="rd-kit-sub">' + it.sub + "</span></span>" +
-          '<span class="rd-kit-arrow">&#9654;</span></button>';
-        return '<a class="rd-kit-btn' + (it.primary ? " rd-kit-primary" : "") + '" href="' +
-          esc(it.href) + '"' + (/^https?:/i.test(it.href) ? ' target="_blank" rel="noopener"' : "") + ">" +
-          '<span class="rd-kit-ico">' + it.ico + "</span>" +
-          "<span><span class=\"rd-kit-title\">" + it.title + "</span>" +
-          (it.sub ? '<span class="rd-kit-sub">' + it.sub + "</span>" : "") + "</span>" +
-          '<span class="rd-kit-arrow">&#8599;</span></a>';
-      }).join("") + "</div>";
+    return '<section class="rd-card tl-res"><h3 class="rd-label">Tonight&rsquo;s Resources</h3>' +
+      items.map(function (it) {
+        return '<a class="tl-resbtn" href="' + esc(it.href) + '"' +
+          (/^https?:/i.test(it.href) ? ' target="_blank" rel="noopener"' : "") + ">" +
+          '<span class="tl-ri">' + it.ico + "</span>" +
+          "<span><b>" + it.title + "</b>" + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span></a>";
+      }).join("") + "</section>";
   }
 
   function keepView() {
@@ -313,16 +308,20 @@
 
   /* The Lantern carries the same night written four ways — quick through to
      the whole study. Offer the choice only when the night really has one. */
+  function cardCount(html) { return (String(html || "").match(/<section class="rd-card/g) || []).length; }
+
   function depthsView(eds) {
     if (!eds || eds.length < 2) return "";
-    return '<div class="rd-depths" role="group" aria-label="How deep to read">' +
+    return '<div class="tl-tabs" role="tablist" aria-label="How deep to read">' +
       eds.map(function (e, i) {
-        return '<button type="button" class="rd-depth' + (i === depth ? " on" : "") +
-          '" data-depth="' + i + '"' + (i === depth ? ' aria-current="true"' : "") + ">" +
-          esc(e.label) + (e.note ? "<small>" + esc(e.note) + "</small>" : "") + "</button>";
+        return '<button type="button" role="tab" class="tl-tab" data-depth="' + i + '" aria-selected="' + (i === depth) + '">' +
+          esc(e.label) + "<small>" + (cardCount(e.html) + 1) + " cards</small></button>";
       }).join("") + "</div>";
   }
 
+  /* The night, drawn the way the home page's sample draws it (Levi, 1 Dec 2026: "I want it to look
+     like the sample"): a navy top with the date, the title, tonight's scripture and the three reads,
+     then every card in order on a soft page, Tonight's Resources first. */
   function nightView(n) {
     var told = window.LSTRead ? window.LSTRead.story(n.html, n.text) : { ok: false, html: "", editions: [] };
     var eds = told.editions || [];
@@ -334,10 +333,36 @@
           paragraphs(n.text) + "</section>"
         : '<p class="mp-note">The text of tonight&rsquo;s story hasn&rsquo;t been added yet.</p>');
 
-    return '<div class="rd">' + headView(n) + '<div id="lst-admin"></div>' + toolsView() +
-      '<div class="rd-body">' + depthsView(eds) +
-        narrationView(n) + resourcesView(n) + body + keepView() +
-      "</div></div>";
+    var stamp = [];
+    if (n.book) stamp.push("Book " + n.book);
+    if (n.week) stamp.push("Week " + n.week);
+    if (n.night) stamp.push("Night " + n.night);
+
+    return '<div class="rd tl">' +
+      '<div class="tl-top">' +
+        '<div class="tl-meta"><span>The Morning Lantern</span><span class="tl-ex">Tonight</span></div>' +
+        '<div class="tl-eyebrow">' + esc(prettyDate(n.date)) + (stamp.length ? " &nbsp;&#9733;&nbsp; " + stamp.map(esc).join(" &middot; ") : "") + "</div>" +
+        '<h1 class="tl-title">' + (n.title ? esc(n.title) : "Tonight&rsquo;s story") + "</h1>" +
+        (n.scripture ? '<div class="tl-ref">Tonight&rsquo;s Scripture &middot; ' + sref(n.scripture) + "</div>" : "") +
+        depthsView(eds) +
+      "</div>" +
+      '<div class="tl-cards rd-body">' +
+        '<div id="lst-admin"></div>' + toolsView() +
+        resourcesView(n) + narrationView(n) + body + keepView() +
+      "</div>" +
+      '<div class="tl-foot">The same Morning Lantern the app sends each morning.</div>' +
+    "</div>";
+  }
+
+  /* the sample's colours: the parent's questions gold, the Atonement teal, the rest in turn */
+  function colourCards() {
+    var i = 0;
+    root.querySelectorAll(".tl-cards .rd-card").forEach(function (c) {
+      if (c.classList.contains("tl-res")) return;
+      if (c.classList.contains("rd-heart")) { c.classList.add("tl-heart"); return; }
+      if (c.classList.contains("rd-atone-card")) { c.classList.add("tl-atone"); return; }
+      c.classList.add("tl-c" + (i++ % 5 + 1));
+    });
   }
 
   /* ---------------------------------------------------------------- render */
@@ -357,6 +382,7 @@
     if (!night) { root.innerHTML = lockedView(); return; }
 
     root.innerHTML = nightView(night);
+    colourCards();
     applySize();
 
 
