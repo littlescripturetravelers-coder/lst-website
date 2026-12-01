@@ -2153,3 +2153,7 @@ describes the PRINTED book's four pages (Anchor, Story, Feel It · Remember It, 
 the page layout, not the rhythm, so it was left alone.
 - (same day) books.html "Inside Each Story" now shows the same five parts (was the printed book's four pages), using the real
   text of Week 2 · Night 1 "Israel Wants a King" (lantern/jun-08-israel-wants-a-king/) for each example.
+- (later, 1 Dec) Levi: the home-page Lantern example must LOOK like the real Morning Lantern. `#lantern-example`
+  now frames the real page itself (`lantern/children-are-a-gift/morning-lantern-lds.html` / `-christian.html`)
+  in a phone frame, with an edition switch outside it; depth is switched inside, from the page's own ⋯ menu.
+  The extracted-card mock and its embedded JSON are gone.
