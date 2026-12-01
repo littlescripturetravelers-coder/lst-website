@@ -698,7 +698,20 @@
 .sa h1,.sa h2{color:#fff}
 .sa .price-card h2{color:var(--sa-navy)}
 
-  </style>
+  
+/* Hero: the four Travelers big, the words beside them, the moon and its star always in the corner (Levi, 1 Dec 2026) */
+.sa .hero{position:relative}
+.sa .hero-moon{position:absolute;top:26px;right:4%;width:150px;height:auto;pointer-events:none;z-index:0}
+.sa .hero .wrap{position:relative;z-index:1}
+@media (min-width:900px){
+  .sa .hero .wrap{max-width:1380px;padding-left:40px;padding-right:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;text-align:left}
+  .sa .hero h1{font-size:clamp(40px,4.3vw,62px)}
+  .sa .hero .sub,.sa .hero .body{margin-left:0;margin-right:0}
+  .sa .hero .btn-row{justify-content:flex-start}
+  .sa .badge-plate.sa-clear.hero-four{max-width:none;width:100%;margin-top:60px}
+}
+@media (max-width:899px){.sa .hero-moon{width:84px;top:12px;right:10px}}
+</style>
 </head>
 <body>
 <script>
@@ -1044,14 +1057,17 @@
         <circle cx="1350" cy="690" r="1.3" class="tw"/><circle cx="560" cy="700" r="1"/><circle cx="820" cy="730" r="1.2" class="tw d2"/>
       </g>
       <g fill="#F5C518">
-        <path class="tw" d="M1180 210l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+        
         <path class="tw d3" d="M40 560l2.4 6.5 6.5 2.4-6.5 2.4-2.4 6.5-2.4-6.5-6.5-2.4 6.5-2.4z"/>
         <path class="tw d2" d="M680 190l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/>
       </g>
-      <circle cx="1290" cy="150" r="46" fill="#FBF3D4" opacity=".9"/>
-      <circle cx="1310" cy="136" r="44" fill="#22377A"/>
     </svg>
   </div>
+  <svg class="hero-moon" viewBox="0 0 160 150" aria-hidden="true">
+    <defs><mask id="heroMoonCut"><rect width="160" height="150" fill="#fff"/><circle cx="120" cy="44" r="44" fill="#000"/></mask></defs>
+    <circle cx="100" cy="58" r="46" fill="#FBF3D4" opacity=".92" mask="url(#heroMoonCut)"/>
+    <path class="tw" d="M22 104l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#F5C518"/>
+  </svg>
   <div class="wrap">
     <div>
       <span class="eyebrow">Bedtime · Faith · Wonder</span>
