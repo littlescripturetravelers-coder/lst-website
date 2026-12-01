@@ -2182,3 +2182,11 @@ tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
   Resources card). Re-extract if that night's files change.
 - Removed (Levi): the old #plans block ("The Lantern" plan card, app-screen gallery, flip-through story).
   The app screens and flip-through still live on subscribe.html.
+
+## 48. The Morning Lantern page looks like the home sample (1 Dec 2026)
+- tonight.html: the header is only the logo + "Little Scripture Travelers" (links home), class `lantern-bar` (not `site-header`/`header-inner`, so lst-signed-in.js adds no button). The intro hero is gone.
+- js/lst-tonight.js draws the night as the home sample's phone card: navy top (date, title, Tonight's Scripture, Quick/Medium/Deep tabs with card counts), then cards on soft paper: Tonight's Resources first in the phone's order (Lantern Lullaby, tonight's lullaby with the song's own name, tonight's story), then every card in order; the parent's questions gold, the Atonement (LDS) / The Gospel (Christian) teal in its own card, the rest coloured in turn.
+- No edition buttons on this page: the family's edition comes from their account (lst-app-data.js fromFullRow).
+- style.css "THE MORNING LANTERN PAGE" block; `.tl-cards` re-declares the light-theme tokens so the older `.rd-*` rules read dark-on-paper in every theme.
+- The home page has no "Read today's Morning Lantern" buttons (Levi, 1 Dec 2026): the Lantern is for members; the sample section ends with the free-trial button.
+- js/lst-read.js names the Christian edition's separate card "The Gospel".
