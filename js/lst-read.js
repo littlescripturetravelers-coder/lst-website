@@ -384,7 +384,7 @@
     /* THE ATONEMENT'S OWN BOX (Levi, 26 Oct 2026, on the website: "separate the atonement into its own box and have
        the nightly questions in its own box"; the app does the same, `_atone`): the teaching that closes A Parent's
        Heart is drawn as a section of its own, "The Atonement of Jesus Christ", right after the questions. */
-    var atone = "", atoneName = "\u2605 The Atonement of Jesus Christ";   /* the Christian edition calls it The Gospel */
+    var atone = "", atoneName = "The Atonement";   /* the Christian edition calls it The Gospel */
     grab(".atonement-q", function (el) {
       var ih = inlineHtml(el);
       if (/^\s*<strong>\s*The Gospel/i.test(ih)) atoneName = "The Gospel";

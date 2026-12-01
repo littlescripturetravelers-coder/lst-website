@@ -357,6 +357,11 @@
   /* the sample's colours: the parent's questions gold, the Atonement teal, the rest in turn */
   function colourCards() {
     var i = 0;
+    /* labels read plainly, as in the sample: no leading star or moon */
+    root.querySelectorAll(".tl-cards .rd-card > .rd-label").forEach(function (l) {
+      if (l.children.length) return;
+      l.textContent = l.textContent.replace(/^[^A-Za-z0-9\u2019']+/, "");
+    });
     root.querySelectorAll(".tl-cards .rd-card").forEach(function (c) {
       if (c.classList.contains("tl-res")) return;
       if (c.classList.contains("rd-heart")) { c.classList.add("tl-heart"); return; }

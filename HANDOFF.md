@@ -2189,4 +2189,4 @@ tonight. Header, footer, SEO:FAQ, lightboxes and every script are untouched.
 - No edition buttons on this page: the family's edition comes from their account (lst-app-data.js fromFullRow).
 - style.css "THE MORNING LANTERN PAGE" block; `.tl-cards` re-declares the light-theme tokens so the older `.rd-*` rules read dark-on-paper in every theme.
 - The home page has no "Read today's Morning Lantern" buttons (Levi, 1 Dec 2026): the Lantern is for members; the sample section ends with the free-trial button.
-- js/lst-read.js names the Christian edition's separate card "The Gospel".
+- js/lst-read.js names the separate card "The Atonement" (LDS) or "The Gospel" (Christian); the tonight page shows card labels without leading stars or moons. Tonight's Story Connection is its own card (as in the Lantern file), on the page and in the home sample: 8 / 17 / 28 cards.
