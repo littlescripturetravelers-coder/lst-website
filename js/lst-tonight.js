@@ -47,15 +47,19 @@
     if (!y) return;
     /* the page grows as its pictures, fonts and the account's answer arrive: keep the spot while it settles
        (up to four seconds, and whenever the page changes size), and let go the moment the reader touches or scrolls */
-    var until = Date.now() + 4000, mine = false;
+    /* the four seconds start when the page first gets the chance to move (a long night can keep the browser busy
+       drawing for longer than that, and the spot used to be given up before it was ever put back) */
+    var until = 0, mine = false;
     function letGo() { mine = true; }
     ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, letGo, { once: true, passive: true }); });
     function put() {
+      if (!until) until = Date.now() + 4000;
       if (mine || Date.now() > until) return;
-      if (Math.abs(window.scrollY - y) > 4 && document.documentElement.scrollHeight > y) window.scrollTo(0, y);
+      if (Math.abs(window.scrollY - y) > 4 && document.documentElement.scrollHeight > y) window.scrollTo({ top: y, left: 0, behavior: "instant" });   /* the site scrolls smoothly; the way back jumps */
     }
     [0, 120, 400, 900, 1600, 2400, 3200, 4000].forEach(function (ms) { setTimeout(put, ms); });
-    try { if (window.ResizeObserver) { var ro = new ResizeObserver(put); ro.observe(document.body); setTimeout(function () { ro.disconnect(); }, 4200); } } catch (e) {}
+    try { if (window.ResizeObserver) { var ro = new ResizeObserver(put); ro.observe(document.body); setTimeout(function () { ro.disconnect(); }, 8000); } } catch (e) {}
+    if (document.readyState !== "complete") window.addEventListener("load", put, { once: true });
   }
 
   /* Text size, remembered on this device. The app has the same idea in its
