@@ -1,7 +1,190 @@
 {
- "updated": "2026-12-01T16:03:17.302Z",
+ "updated": "2026-12-03T23:45:19.000Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-little-bethlehem",
+   "type": "story",
+   "title": "Little Bethlehem",
+   "nightLabel": "Week 1 · Night 2",
+   "download": "OldTestament_Story_LittleBethlehem_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 1,
+   "night": 2,
+   "date": "2026-12-04",
+   "story": "little-bethlehem",
+   "ref": "Micah 5:2",
+   "storyId": "ot-b12-w1n2",
+   "files": {
+    "lds": {
+     "url": "/lantern/little-bethlehem/printables/story.pdf?v=9156554821",
+     "pages": 5,
+     "bytes": 1059021
+    },
+    "christian": {
+     "url": "/lantern/little-bethlehem/printables/story-christian.pdf?v=9156554821",
+     "pages": 5,
+     "bytes": 1059000
+    }
+   },
+   "thumb": "/lantern/little-bethlehem/printables/story.jpg?v=9156554821",
+   "src": "9156554821e2035ebf770e82f7a90d603b3da8458ddab33e9c358d597481e782",
+   "updated": "2026-12-03",
+   "created": "2026-12-03",
+   "stored": "9156554821e2035ebf770e82f7a90d603b3da8458ddab33e9c358d597481e782"
+  },
+  {
+   "id": "song-little-bethlehem",
+   "type": "song",
+   "title": "One Little Finger",
+   "storyTitle": "Little Bethlehem",
+   "download": "OldTestament_Song_OneLittleFinger_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 1,
+   "night": 2,
+   "date": "2026-12-04",
+   "story": "little-bethlehem",
+   "ref": "Micah 5:2",
+   "storyId": "ot-b12-w1n2",
+   "files": {
+    "lds": {
+     "url": "/lantern/little-bethlehem/printables/song.pdf?v=bfd074fa14",
+     "pages": 1,
+     "bytes": 35319
+    }
+   },
+   "thumb": "/lantern/little-bethlehem/printables/song.jpg?v=bfd074fa14",
+   "src": "bfd074fa14183d9dbdd3c85fe12eacae4ff22da2fd4f400d21f871967b5ed0b1",
+   "updated": "2026-12-03",
+   "created": "2026-12-03",
+   "stored": "bfd074fa14183d9dbdd3c85fe12eacae4ff22da2fd4f400d21f871967b5ed0b1"
+  },
+  {
+   "id": "story-under-the-fig-tree",
+   "type": "story",
+   "title": "Under the Fig Tree",
+   "nightLabel": "Week 1 · Night 1",
+   "download": "OldTestament_Story_UnderTheFigTree_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 1,
+   "night": 1,
+   "date": "2026-12-03",
+   "story": "under-the-fig-tree",
+   "ref": "Micah 4:4–5",
+   "storyId": "ot-b12-w1n1",
+   "files": {
+    "lds": {
+     "url": "/lantern/under-the-fig-tree/printables/story.pdf?v=ae60a90eca",
+     "pages": 5,
+     "bytes": 1102584
+    },
+    "christian": {
+     "url": "/lantern/under-the-fig-tree/printables/story-christian.pdf?v=ae60a90eca",
+     "pages": 5,
+     "bytes": 1102492
+    }
+   },
+   "thumb": "/lantern/under-the-fig-tree/printables/story.jpg?v=ae60a90eca",
+   "src": "ae60a90eca0afe7083dc940ea1cd631fd568f2ae170e03f363da2577d439a045",
+   "updated": "2026-12-03",
+   "created": "2026-12-03",
+   "stored": "ae60a90eca0afe7083dc940ea1cd631fd568f2ae170e03f363da2577d439a045"
+  },
+  {
+   "id": "song-under-the-fig-tree",
+   "type": "song",
+   "title": "Safe in the Shade",
+   "storyTitle": "Under the Fig Tree",
+   "download": "OldTestament_Song_SafeInTheShade_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 1,
+   "night": 1,
+   "date": "2026-12-03",
+   "story": "under-the-fig-tree",
+   "ref": "Micah 4:4–5",
+   "storyId": "ot-b12-w1n1",
+   "files": {
+    "lds": {
+     "url": "/lantern/under-the-fig-tree/printables/song.pdf?v=b9b979596b",
+     "pages": 1,
+     "bytes": 34950
+    }
+   },
+   "thumb": "/lantern/under-the-fig-tree/printables/song.jpg?v=b9b979596b",
+   "src": "b9b979596bc22e08dbf7c41d9fe98bf40b6a80ef90ec33a9c98cc22ff5c1b4e8",
+   "updated": "2026-12-03",
+   "created": "2026-12-03",
+   "stored": "b9b979596bc22e08dbf7c41d9fe98bf40b6a80ef90ec33a9c98cc22ff5c1b4e8"
+  },
+  {
+   "id": "story-the-vine-and-the-little-ones",
+   "type": "story",
+   "title": "The Vine and the Little Ones",
+   "nightLabel": "Week 5 · Night 7",
+   "download": "OldTestament_Story_TheVineAndTheLittleOnes_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 11,
+   "week": 5,
+   "night": 35,
+   "date": "2026-12-02",
+   "story": "the-vine-and-the-little-ones",
+   "ref": "Jonah 4:5–11",
+   "storyId": "ot-b11-w5n7",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-vine-and-the-little-ones/printables/story.pdf?v=3321e45601",
+     "pages": 5,
+     "bytes": 1055698
+    },
+    "christian": {
+     "url": "/lantern/the-vine-and-the-little-ones/printables/story-christian.pdf?v=3321e45601",
+     "pages": 5,
+     "bytes": 1055609
+    }
+   },
+   "thumb": "/lantern/the-vine-and-the-little-ones/printables/story.jpg?v=3321e45601",
+   "src": "3321e45601353f86014372aa439f044957bd80fbc7ca7ad3627e2ee8f7450bcd",
+   "updated": "2026-12-03",
+   "created": "2026-12-03",
+   "stored": "3321e45601353f86014372aa439f044957bd80fbc7ca7ad3627e2ee8f7450bcd"
+  },
+  {
+   "id": "song-the-vine-and-the-little-ones",
+   "type": "song",
+   "title": "Bigger Than Being Right",
+   "storyTitle": "The Vine and the Little Ones",
+   "download": "OldTestament_Song_BiggerThanBeingRight_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 11,
+   "week": 5,
+   "night": 35,
+   "date": "2026-12-02",
+   "story": "the-vine-and-the-little-ones",
+   "ref": "Jonah 4:5–11",
+   "storyId": "ot-b11-w5n7",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-vine-and-the-little-ones/printables/song.pdf?v=58c2712b7a",
+     "pages": 1,
+     "bytes": 34967
+    }
+   },
+   "thumb": "/lantern/the-vine-and-the-little-ones/printables/song.jpg?v=58c2712b7a",
+   "src": "58c2712b7aa90c16358272c84ad87d22a7db81a6cd728583d6134b02b0060dce",
+   "updated": "2026-12-03",
+   "created": "2026-12-03",
+   "stored": "58c2712b7aa90c16358272c84ad87d22a7db81a6cd728583d6134b02b0060dce"
+  },
   {
    "id": "story-the-whole-city-listened",
    "type": "story",
