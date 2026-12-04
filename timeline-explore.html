@@ -2363,6 +2363,14 @@ function enrichNights(){
       n.libId=st.id; if(!n.de) n.de=st.teaser||""; if(!n.note) n.note=st.teachingNote||""; if(!n.ref&&st.scripture) n.ref=st.scripture; }); });
   }catch(e){}
 }
+/* A PICTURE BOOK'S MAP BUTTON (Levi, 4 Dec 2026: "an icon where you can click on it and it will open right up into the map and
+   show you where it took place"): the app opens the timeline with ?night=<id>&show=map, and once the timeline has flown to that
+   night, the map opens on the night's own place (slWhere). Only once a load. */
+function tonightMapIfAsked(){
+  if(tonightMapIfAsked.done) return; tonightMapIfAsked.done=1;
+  try{ if(new URLSearchParams(location.search).get("show")!=="map"||!TONIGHT_ID) return;
+    LST_BOOKS.forEach(function(bk){ bk.nights.forEach(function(n){ if(nightId(bk,n)===TONIGHT_ID){ var w=slWhere({night:n,book:bk}); if(w) openMapFor(w); } }); }); }catch(e){ console.log("tonight map",e); }
+}
 function goTonight(){
   if(!TONIGHT||!TONIGHT.cluster) return;
   var st=document.getElementById("stage"); var cl=TONIGHT.cluster;
@@ -5098,7 +5106,7 @@ function buildTL(){
       world.appendChild(cLbl);
       if(cl.tonight){
         /* the first time tonight's story is drawn, the view flies to it */
-        if(!window._flewTonight){ window._flewTonight=true; setTimeout(goTonight,450); }
+        if(!window._flewTonight){ window._flewTonight=true; setTimeout(goTonight,450); setTimeout(tonightMapIfAsked,900); }
         /* drawn again when newer data arrives and lanes above grow: while the view is still where the fly-in left it, fly again (app watch, 22 Nov 2026) */
         else if(window._tonightAt && tx===window._tonightAt[0] && ty===window._tonightAt[1] && sc===window._tonightAt[2]) setTimeout(goTonight,0);
         /* the open box: tonight's story, named, sitting right over its marker */
