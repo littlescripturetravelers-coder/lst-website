@@ -48,7 +48,7 @@ jobs:
                   print(f"lantern {d} {ed}: " + ("recorded" if ok else f"NOT recorded ({st}) {why}"))
           for d in dates(os.environ["STORY"]):
               for v in ("eli", "hannah"):
-                  st, j = call({"story": d, "voice": v, "timed": True})
+                  st, j = call({"story": d, "voice": v, "timed": True, "force": True})   # recorded again (the storyteller, 4 Dec 2026)
                   ok = st == 200 and j.get("ok")
                   bad += not ok
                   why = j.get("error")
