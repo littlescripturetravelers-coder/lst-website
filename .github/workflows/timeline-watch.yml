@@ -15,7 +15,7 @@ on:
   schedule:
     - cron: '17 9 * * *'     # every day at 09:17 UTC (about 3:17 AM Mountain)
     - cron: '23 10 1 * *'    # the first of every month at 10:23 UTC
-    - cron: '47 14 * * *'   # once a day (was four; GitHub free minutes, 18 Oct 2026): the in-depth studies, until every event has one
+    - cron: '47 14 * * 1'   # Mondays (was daily; all 491 events had their study on 4 Dec 2026, GitHub free minutes): the in-depth studies of any new event
     - cron: '31 6 * * 0,3'   # Sundays and Wednesdays at 06:31 UTC: the Native peoples, until every one has its study
     - cron: '43 12 * * *'   # every day at 12:43 UTC: two technology cards' parent guide, by stage, with studies and experts (deep)
     - cron: '29 11 3 * *'   # the 3rd of every month at 11:29 UTC: the Signs of the Times (signs)
@@ -53,7 +53,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "23 10 1 * *" ]; then echo "job=discoveries" >> "$GITHUB_OUTPUT";
-          elif [ "${{ github.event.schedule }}" = "47 14 * * *" ]; then echo "job=studies" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "47 14 * * 1" ]; then echo "job=studies" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "31 6 * * 0,3" ]; then echo "job=tribes" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "43 12 * * *" ]; then echo "job=deep" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "29 11 3 * *" ]; then echo "job=signs" >> "$GITHUB_OUTPUT";
