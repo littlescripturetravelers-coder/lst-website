@@ -9,11 +9,15 @@
    chart (each only when the night has it). Everything opens OVER this page in a full-screen sheet whose big Back button comes
    back to the night's buttons, so a child never leaves kids.html. Lock for my child: a 4-number code (kept in this browser as a
    hash) hides the site's menu and footer and keeps the child here; the browser asks before the page is left. A web page cannot
-   stop a browser being closed, and the page says so. */
+   stop a browser being closed, and the page says so.
+   PRINTING (Levi, 4 Dec 2026: "the pdf for the entire month to print those cards ... print the story of the night from there as
+   well as the song and luallaby's"): For grown-ups: print has the story, the song and both Lantern Lullabies (the Printables
+   page opens that printable, printables.html?open=<id>), the coloring pages, the words, the story chart and the whole month's
+   character cards (every card of that month from data/cards.json in one PDF, the app's LSTWords.printCards). */
 (function () {
   var APP = "https://app.littlescripturetravelers.com/";
   var KEY = "lst:kidlock";
-  var root, DATE = "", NIGHTS = [], HAS = {}, COLOR_OPEN = false;
+  var root, DATE = "", NIGHTS = [], HAS = {}, COLOR_OPEN = false, ALLCARDS = [];
   /* TONIGHT'S WORDS (Levi, 4 Dec 2026): the app's own tools (www/js/words-practice.js), loaded from the web app when opened */
   window.LST_WORDS_BASE = APP;
   var WL = null;
@@ -47,7 +51,7 @@
         .then(function (r) { var ps = r && r.data && r.data.pages; p.coloring = ps && ps.length ? ps : null;
           var n = NIGHTS.filter(function (x) { return x.date === d; })[0] || {}; p.words = wordsOf(r && r.data && r.data.words, (r && r.data && r.data.title) || n.title); }, function () {}) : null,
       fetch("data/cards.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { p.cards = ((j && j.nights) || []).filter(function (x) { return x.date === d && (x.cards || []).length; })[0] || null; }, function () {}),
+        .then(function (j) { ALLCARDS = (j && j.nights) || []; p.cards = ((j && j.nights) || []).filter(function (x) { return x.date === d && (x.cards || []).length; })[0] || null; }, function () {}),
       fetch("data/charts.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) { p.chart = ((j && j.charts) || []).filter(function (x) { return (x.dates || []).indexOf(d) >= 0; })[0] || null; }, function () {})
     ].filter(Boolean);
@@ -86,10 +90,14 @@
       (NIGHTS.length > 1 ? '<div class="kd-days">' + days + "</div>" : "") + pages +
       '<div class="kd-grid">' + tiles + "</div>" +
       (L ? "" : '<h2 class="kd-h2">For grown-ups: print</h2><div class="kd-print">' +
+        '<button type="button" class="kd-pbtn" data-print="story">Print the story</button>' +
+        '<button type="button" class="kd-pbtn" data-print="song">Print the song</button>' +
+        '<button type="button" class="kd-pbtn" data-print="lullaby-ot">Print the Lantern Lullaby (Old Testament)</button>' +
+        '<button type="button" class="kd-pbtn" data-print="lullaby-nt">Print the Lantern Lullaby (New Testament)</button>' +
         (h.coloring ? '<button type="button" class="kd-pbtn" data-print="coloring">Print the coloring pages</button>' : "") +
         (h.words && h.words.length ? '<button type="button" class="kd-pbtn" data-print="words">Print the words</button>' : "") +
         (h.chart ? '<button type="button" class="kd-pbtn" data-act="chart">Print the story chart</button>' : "") +
-        (h.cards ? '<button type="button" class="kd-pbtn" data-act="cards">Print the character cards</button>' : "") + "</div>") +
+        (h.cards ? '<button type="button" class="kd-pbtn" data-print="cards">Print the whole month&rsquo;s character cards</button>' : "") + "</div>") +
       (L ? '<p class="kd-note">Locked: only a grown-up can unlock it, with the code. A web browser itself can still be closed; in the app the lock also uses your face or fingerprint.</p>'
          : '<p class="kd-note">Tap <b>Lock for my child</b> to keep your child on this page. Only a grown-up can unlock it, with your code.</p>') + "</div>";
   }
@@ -167,6 +175,22 @@
     m.querySelector("#kd-sum-go").onclick = function () { if (+m.querySelector("#kd-sum").value === a * b) { try { localStorage.removeItem(KEY); } catch (e) {} closeModal(); draw(); } };
   }
 
+  function printOne(what, d) {
+    var id = what.indexOf("lullaby") === 0 ? what : null;
+    var done = function (x) { location.href = "printables.html?open=" + encodeURIComponent(x); };
+    if (id) return done(id);
+    fetch("data/printables.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var x = ((j && j.items) || []).filter(function (i) { return i.type === what && i.date === d; })[0];
+      if (x) done(x.id); else alert("That printable is not ready yet.");
+    }, function () { alert("Could not reach the printables. Check the connection."); });
+  }
+  function printCards(c) {
+    if (!c) return;
+    var month = ALLCARDS.filter(function (x) { return x.month === c.month && String(x.year) === String(c.year); }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    var cards = []; month.forEach(function (x) { (x.cards || []).forEach(function (k) { cards.push({ front: k.front, back: k.back }); }); });
+    wordsLoad().then(function () { return window.LSTWords.printCards(cards, (c.month || "") + " " + (c.year || "")); })
+      .catch(function (e) { alert("It could not be printed: " + ((e && e.message) || "check the connection")); });
+  }
   function mount(id) {
     root = document.getElementById(id); if (!root) return;
     try { var q = new URLSearchParams(location.search); var d = q.get("date"); if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) DATE = d; if (q.get("open") === "coloring") COLOR_OPEN = true; } catch (e) {}
@@ -175,7 +199,9 @@
       if (b.getAttribute("data-act")) return act(b.getAttribute("data-act"));
       if (b.getAttribute("data-day")) { var x = b.getAttribute("data-day"); DATE = x === tonight() ? "" : x; COLOR_OPEN = false; draw(); return; }
       if (b.getAttribute("data-page") != null) return color(+b.getAttribute("data-page"));
-      if (b.getAttribute("data-print")) { var d0 = DATE || tonight(), h0 = have(d0), n0 = NIGHTS.filter(function (x) { return x.date === d0; })[0] || {};
+      if (b.getAttribute("data-print")) { var d0 = DATE || tonight(), h0 = have(d0), n0 = NIGHTS.filter(function (x) { return x.date === d0; })[0] || {}, what = b.getAttribute("data-print");
+        if (what === "story" || what === "song" || what === "lullaby-ot" || what === "lullaby-nt") return printOne(what, d0);
+        if (what === "cards") return printCards(h0.cards);
         return wordsLoad().then(function () { return b.getAttribute("data-print") === "coloring" ? window.LSTWords.printPages(h0.coloring, n0.title || "") : window.LSTWords.print(h0.words, n0.title || ""); }); }
       if (b.id === "kd-lock") return lockStart();
       if (b.id === "kd-unlock") return unlockAsk();
