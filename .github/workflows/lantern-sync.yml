@@ -575,6 +575,18 @@ jobs:
           npx playwright install --with-deps chromium >/dev/null 2>&1 || true
           python3 lantern/builder/cards/night_cards.py
 
+      # THIS WEEK'S STORY CHART (Levi, 4 Dec 2026: "story charts created for each week like Week 4 · Hosea & Joel ... These
+      # should automatically be made every week"): one page per week of each month's book, drawn from the book itself
+      # (pictures, scriptures, Travelers, Remember This) into lantern/charts/<book>/, listed in data/charts.json. Spends
+      # nothing; a week already drawn is left alone. Never holds a night back.
+      - name: Make the weeks' story charts
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          [ -d node_modules/playwright ] || npm install --no-save --silent playwright@1.56.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1 || true
+          node lantern/builder/charts/week_charts.js
+
       - name: Marketing media and posting
         if: github.ref == 'refs/heads/main'
         env:

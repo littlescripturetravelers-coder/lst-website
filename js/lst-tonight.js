@@ -313,7 +313,11 @@
       .eq("publish_date", date).eq("status", "ready").maybeSingle().then(function (r) { return r && r.data && r.data.audio_url ? r.data : null; }, function () { return null; }) : Promise.resolve(null);
     var cards = fetch("data/cards.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return ((j && j.nights) || []).filter(function (x) { return x.date === date; })[0] || null; }, function () { return null; });
-    return (EXTRAS[date] = Promise.all([tale, cards]));
+    /* this week's story chart (Levi, 4 Dec 2026: "the story chart for the week should also be included in the tonight's
+       resources for every night"), made each week by the nightly job into data/charts.json */
+    var chart = fetch("data/charts.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return ((j && j.charts) || []).filter(function (c) { return (c.dates || []).indexOf(date) >= 0; })[0] || null; }, function () { return null; });
+    return (EXTRAS[date] = Promise.all([tale, cards, chart]));
   }
   function extraBtn(ico, title, sub, href) {
     return '<a class="tl-resbtn" href="' + esc(href || "#") + '"' + (href ? "" : ' role="button"') + '><span class="tl-ri">' + ico + "</span><span><b>" + title + "</b>" +
@@ -331,7 +335,12 @@
       if (cn && cn.cards && cn.cards.length) html += extraBtn("&#127183;", "Tonight&rsquo;s Character Cards",
         cn.cards.length + " card" + (cn.cards.length === 1 ? "" : "s") + " from tonight’s story · tap to flip, print", "cards.html?date=" + encodeURIComponent(date));
       /* the owner's picture prompt is not here (Levi, 4 Dec 2026: "I don't want that there"): My Account, Owner (js/lst-tale-art.js) */
+      var ch = a[2];
+      if (ch) { var chr = (window.LST_EDITION || document.documentElement.getAttribute("data-edition")) === "christian";
+        html += extraBtn("&#128197;", "This Week&rsquo;s Story Chart", "Week " + ch.week + (ch.books ? " · " + ch.books : "") + " · color a star each night",
+          (chr ? (ch.pdf_c || ch.pdf) : ch.pdf)); }
       box.innerHTML = html;
+      var cl = box.querySelector('a.tl-resbtn[href$=".pdf"]'); if (cl) { cl.target = "_blank"; cl.rel = "noopener"; }
       var tb = box.querySelector(".tl-tale a"); if (tb) tb.addEventListener("click", function (e) { e.preventDefault(); if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(tale); });
     });
   }

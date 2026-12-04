@@ -375,10 +375,13 @@ function feelingPictureToRemember(html){
       window.cardsBase = function () { return APP; };
       return Promise.all([
         fetch(APP + "cards/index.json" + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-        fetch("data/cards.json" + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        fetch("data/cards.json" + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        /* every week's story chart, made by the nightly job (Levi, 4 Dec 2026) */
+        fetch("data/charts.json" + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       ]).then(function (a) {
         var ix = (a[0] && a[0].decks) ? a[0] : { decks: [], charts: [] };
-        ix.nightly = (a[1] && a[1].nights) || []; ix.site = ""; window.CARDS_IDX = ix;
+        ix.nightly = (a[1] && a[1].nights) || []; ix.weekly = (a[2] && a[2].charts) || []; ix.site = ""; window.CARDS_IDX = ix;
+        try { var tq = new URLSearchParams(location.search).get("tab"); if (tq === "charts" && window.S) window.S.cardsV = Object.assign({}, window.S.cardsV || {}, { tab: "charts" }); } catch (e) {}
         /* cards.html?date=<night> (Tonight's Character Cards on the Morning Lantern) opens on that night, as the app's openCards({date}) */
         try { var dq = new URLSearchParams(location.search).get("date"); if (dq && /^\d{4}-\d{2}-\d{2}$/.test(dq) && window.S) { window.S.cardsV = Object.assign({}, window.S.cardsV || {}, { pick: { date: dq }, fromNight: true, back: null }); } } catch (e) {}
         return script(APP + "js/cards.js" + V);
