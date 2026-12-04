@@ -22,6 +22,6 @@ jobs:
           D="${DATE:-$(TZ=America/Denver date +%F)}"
           echo "night $D"
           R=$(curl -sS -X POST "$SUPABASE_URL/functions/v1/night-coloring" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
-            -d "{\"date\":\"$D\",\"stage\":\"prompt\",\"force\":$FORCE}")
-          echo "$R" | head -c 3000; echo
+            -d "{\"date\":\"$D\",\"stage\":\"prompt\",\"force\":$FORCE,\"tell\":false}")
+          echo "$R" | head -c 6000; echo
           case "$R" in *'"ok":true'*) exit 0;; *) exit 1;; esac
