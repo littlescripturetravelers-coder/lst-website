@@ -13,7 +13,7 @@ For every published night (lantern/<slug>/night.json) from --since on that has n
 and then writes data/cards.json, the list of every night's cards the app and the website read (sorted by Old/New Testament
 year, month, week and night). A night whose words cannot be had waits for the next run; nothing already made is redrawn.
 Spends a little Anthropic credit (about a cent a night) through the function; the picture is the book's own."""
-import argparse, base64, glob, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+import argparse, base64, glob, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -42,7 +42,10 @@ def ask_words(night, st, pics):
             "book": night.get("book"), "week": night.get("week"), "night": night.get("night")}
     req = urllib.request.Request(url + "/functions/v1/night-cards", data=json.dumps(body).encode(), method="POST",
                                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=170) as r: j = json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=170) as r: j = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"night-cards {e.code}: {e.read().decode(errors='replace')[:300]}")
     if not j.get("cards"): raise RuntimeError("no cards: " + str(j)[:200])
     return j["cards"]
 

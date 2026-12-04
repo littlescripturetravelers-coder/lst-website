@@ -347,6 +347,8 @@
       try { window.open(new URL(href, window.location.href).href, "_blank", "noopener"); } catch (err) {}
     }, true);
     try { f.title = n.title || f.title; } catch (e) {}
+    /* the timeline and map buttons in the book's own row (js/lst-book-place.js, as the app's) */
+    try { if (window.LSTBookPlace) window.LSTBookPlace.add(d, window.LSTBookPlace.idFor(n.storyId || "", n.bookTitle || n.title || String(d.title || "").split(/\s+[\u00b7|]\s+/)[0]), { go: go }); } catch (e) {}
     try { f.contentWindow.focus(); } catch (e) {}
   }
   window.addEventListener("message", function (e) {

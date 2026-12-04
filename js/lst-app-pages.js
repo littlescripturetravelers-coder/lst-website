@@ -28,7 +28,7 @@
   "use strict";
   var LIVE = "https://app.littlescripturetravelers.com/";
   var PAGE = (document.body && document.body.getAttribute("data-lav")) || "";
-  var PAGES = { scriptures: "scriptures.html", study: "study.html", printables: "printables.html", people: "people.html" };
+  var PAGES = { scriptures: "scriptures.html", study: "study.html", printables: "printables.html", people: "people.html", cards: "cards.html", resources: "lst-library.html" };
 
   /* ---- where the app is. Always the live app, except a test may point it at a copy served on
      this machine (?app=http://localhost:PORT/). Nothing else is accepted, so a link can never
@@ -80,7 +80,7 @@
   window.faithId = function () { return isLds() ? "lds" : "nondenom"; };
 
   /* ---------------------------------------------------------- drawing */
-  var VIEW = { scriptures: "viewScriptures", study: "viewStudy", printables: "viewPrintables", people: "viewPeople" }[PAGE];
+  var VIEW = { scriptures: "viewScriptures", study: "viewStudy", printables: "viewPrintables", people: "viewPeople", cards: "viewCards" }[PAGE];
   var ready = false;
   function host() { return document.getElementById("scroll"); }
   /* words written for the phone that read wrongly in a browser */
@@ -369,6 +369,19 @@ function feelingPictureToRemember(html){
     if (PAGE === "study") return stLoad();
     /* SCRIPTURE PEOPLE (Levi, 4 Dec 2026): the app's own page and its people; a reference opens the Scriptures page at it,
        with the gold way back here */
+    /* CHARACTER CARDS (Levi, 4 Dec 2026): the app's own page; the printed decks and their pictures from the web app, every
+       night's cards made by the nightly job from this site's data/cards.json */
+    if (PAGE === "cards") {
+      window.cardsBase = function () { return APP; };
+      return Promise.all([
+        fetch(APP + "cards/index.json" + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch("data/cards.json" + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (a) {
+        var ix = (a[0] && a[0].decks) ? a[0] : { decks: [], charts: [] };
+        ix.nightly = (a[1] && a[1].nights) || []; ix.site = ""; window.CARDS_IDX = ix;
+        return script(APP + "js/cards.js" + V);
+      });
+    }
     if (PAGE === "people") {
       window.lstPeopleRef = function (r) { location.href = "scriptures.html?ref=" + encodeURIComponent(r) + "&from=people.html"; };
       return script(APP + "data/people.js" + V).then(function () { return script(APP + "js/people.js" + V); });

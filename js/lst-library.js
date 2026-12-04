@@ -135,6 +135,12 @@
       tile(null, "coloring-books.html", "https://app.littlescripturetravelers.com/coloring/jun-01-1.png",
         "Coloring Books",
         "Every night&rsquo;s picture to color &middot; or print") +
+      tile(null, "cards.html", "https://app.littlescripturetravelers.com/cards/november/01-front.jpg",
+        "Character Cards",
+        "Every night&rsquo;s characters &middot; flip, sort and print") +
+      tile(null, "people.html", "images/sky-star.jpg",
+        "Scripture People",
+        "Who they were and what we learn") +
     "</div>" +
     '<p class="rd-aside">These shelves fill themselves. Publish a night in the app and its story ' +
       'and its lullaby are here straight away. Looking for a story by what your child needs ' +
