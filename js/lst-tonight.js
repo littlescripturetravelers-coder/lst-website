@@ -330,57 +330,11 @@
         (tale.title || "") + " · read by " + (tale.voice_name || "Levi") + (tale.seconds ? " · about " + Math.max(1, Math.round(tale.seconds / 60)) + " min" : "")) + "</span>";
       if (cn && cn.cards && cn.cards.length) html += extraBtn("&#127183;", "Tonight&rsquo;s Character Cards",
         cn.cards.length + " card" + (cn.cards.length === 1 ? "" : "s") + " from tonight’s story · tap to flip, print", "cards.html?date=" + encodeURIComponent(date));
-      if (tale && auth().isAdmin && auth().isAdmin()) html += '<span class="tl-tale-art">' + extraBtn("&#128444;", "Tonight&rsquo;s Picture (owner)",
-        tale.image_url ? "Picture added · tap to change it or copy the prompt" : "Copy the ChatGPT prompt, then add the picture") + '</span><div class="tl-artbox" hidden></div>';
+      /* the owner's picture prompt is not here (Levi, 4 Dec 2026: "I don't want that there"): My Account, Owner (js/lst-tale-art.js) */
       box.innerHTML = html;
       var tb = box.querySelector(".tl-tale a"); if (tb) tb.addEventListener("click", function (e) { e.preventDefault(); if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(tale); });
-      var ab = box.querySelector(".tl-tale-art a"); if (ab) ab.addEventListener("click", function (e) { e.preventDefault(); artPanel(box.querySelector(".tl-artbox"), tale); });
     });
   }
-  function artPanel(p, t) {
-    if (!p) return;
-    if (!p.hidden) { p.hidden = true; return; }
-    var sb = auth().client();
-    p.hidden = false;
-    p.innerHTML = '<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;padding:10px 4px">' +
-      '<div class="tl-artpic" style="width:120px;aspect-ratio:1;border-radius:14px;background:#1B2D5F center/cover no-repeat;flex:none' + (t.image_url ? ";background-image:url('" + esc(t.image_url) + "')" : "") + '"></div>' +
-      '<div style="flex:1;min-width:220px"><ol style="margin:0 0 8px 1.1rem;padding:0;line-height:1.5"><li>Tap <b>Copy the prompt</b>.</li><li>Paste it into ChatGPT and send.</li>' +
-      '<li>Save the picture it makes.</li><li>Tap <b>Add the picture</b> and choose it.</li></ol>' +
-      '<textarea class="tl-artprompt" readonly rows="6" style="width:100%;box-sizing:border-box;border-radius:10px;padding:8px;font:13px/1.45 Nunito,sans-serif">Getting the prompt…</textarea>' +
-      '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn btn-gold tl-artcopy">Copy the prompt</button>' +
-      '<button type="button" class="btn tl-artadd">' + (t.image_url ? "Change the picture" : "Add the picture") + '</button><input type="file" accept="image/*" hidden class="tl-artfile"></div></div></div>';
-    var ta = p.querySelector(".tl-artprompt");
-    sb.from("night_tales").select("image_prompt").eq("publish_date", t.publish_date).maybeSingle().then(function (r) {
-      if (r && r.data && r.data.image_prompt) return r.data.image_prompt;
-      return sb.functions.invoke("night-tale", { body: { date: t.publish_date, stage: "prompt" } }).then(function (x) { return (x && x.data && x.data.prompt) || ""; });
-    }).then(function (pr) { ta.value = pr || "The prompt could not be made just now. Try again in a moment."; }, function () { ta.value = "The prompt could not be made just now."; });
-    p.querySelector(".tl-artcopy").addEventListener("click", function () {
-      var v = ta.value; if (!v || /^Getting/.test(v)) return;
-      (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).catch(function () { ta.select(); document.execCommand("copy"); })
-        .then(function () { this_say(p, "Prompt copied. Paste it into ChatGPT."); });
-    });
-    var f = p.querySelector(".tl-artfile"), add = p.querySelector(".tl-artadd");
-    add.addEventListener("click", function () { f.click(); });
-    f.addEventListener("change", function () {
-      var file = f.files && f.files[0]; if (!file) return;
-      add.disabled = true; add.textContent = "Adding the picture…";
-      shrink(file).then(function (url) { return sb.functions.invoke("night-tale", { body: { date: t.publish_date, image: url } }); }).then(function (r) {
-        var d = r && r.data; if (!d || !d.image_url) throw new Error((d && d.error) || "not kept");
-        t.image_url = d.image_url; p.querySelector(".tl-artpic").style.backgroundImage = "url('" + d.image_url + "')";
-        add.textContent = "Change the picture"; this_say(p, "Picture added. It shows in the player.");
-      }).catch(function (e) { add.textContent = "Add the picture"; this_say(p, "The picture was not added: " + (e.message || e)); })
-        .then(function () { add.disabled = false; f.value = ""; });
-    });
-  }
-  function this_say(p, m) { var s = p.querySelector(".tl-artsay"); if (!s) { s = document.createElement("p"); s.className = "tl-artsay"; s.style.cssText = "margin:6px 4px;font-weight:700"; p.appendChild(s); } s.textContent = m; }
-  /* square, from the middle, 1024 px, a JPEG (as the app's taleArtShrink) */
-  function shrink(file) {
-    return new Promise(function (res, rej) { var img = new Image(), u = URL.createObjectURL(file);
-      img.onload = function () { var side = Math.min(img.width, img.height), n = Math.min(1024, side), c = document.createElement("canvas"); c.width = c.height = n;
-        c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, n, n); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", 0.86)); };
-      img.onerror = function () { URL.revokeObjectURL(u); rej(new Error("that file is not a picture")); }; img.src = u; });
-  }
-
   function keepView() {
     /* js/lst-keep.js fills this: the Family Circle and the Study Journal,
        the same two the app puts at the foot of a night. */

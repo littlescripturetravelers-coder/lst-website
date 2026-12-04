@@ -120,6 +120,7 @@
         row("Colour theme", themePicker()) +
             row("Page margins", marginPicker()) +
         (window.LSTScrLinks ? row("Scripture links", window.LSTScrLinks.pickerHtml()) : "") +
+        (isAdmin ? row("Owner &middot; Tonight&rsquo;s Picture Prompt", '<div id="ac-tale-art"></div>') : "") +
       "</div>" +
 
       '<div class="mp-bar" style="margin-top:1.25rem;">' +
@@ -190,6 +191,9 @@
     if (window.LSTTheme && window.LSTTheme.place) window.LSTTheme.place();
     var out = document.getElementById("ac-out");
     if (out) out.addEventListener("click", function () { auth().signOut(); });
+    /* the owner's picture prompt (Levi, 4 Dec 2026): its file is fetched only for the owner */
+    var ta = document.getElementById("ac-tale-art");
+    if (ta) { if (window.LSTTaleArt) window.LSTTaleArt.mount(ta); else { var s = document.createElement("script"); s.src = "js/lst-tale-art.js"; s.onload = function () { var h = document.getElementById("ac-tale-art"); if (h && window.LSTTaleArt) window.LSTTaleArt.mount(h); }; document.head.appendChild(s); } }
 
     var gg = document.getElementById("ac-gift-go");
     if (gg && auth().redeemGift) {
