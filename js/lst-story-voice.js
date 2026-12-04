@@ -276,7 +276,7 @@
     if (sleepAt) SLEEPS.forEach(function (n) { if (!best && n >= left) best = n; });
     g.querySelectorAll("[data-z]").forEach(function (x) { var n = Number(x.getAttribute("data-z")); x.classList.toggle("on", sleepAt ? n === best : n === 0); });
     var v = VOICES.filter(function (x) { return x[0] === voice; })[0];
-    g.querySelector(".kd").textContent = "Read by " + (v ? v[1] : "Eli") + (sleepAt ? " · stops in " + left + " min" : "");
+    g.querySelector(".kd").textContent = (key && key.tale ? (key.kind || "Read by Levi") : "Read by " + (v ? v[1] : "Eli")) + (sleepAt ? " · stops in " + left + " min" : "");
   }
   function say(t) { var b = bar(); b.querySelector(".msg").textContent = t || ""; var g = el("lstVoiceBig"); if (g) g.querySelector(".msg").textContent = t || ""; }
   function paint() {
@@ -294,6 +294,10 @@
     if (g) {
       g.querySelector(".pl").innerHTML = pp; g.querySelector(".pl").setAttribute("aria-label", lbl);
       g.querySelector(".ti").textContent = title;
+      var art = g.querySelector(".art"), kd = g.querySelector(".kd"), vr = g.querySelector(".vc");
+      if (key.art) { if (art.getAttribute("data-art") !== key.art) { art.setAttribute("data-art", key.art); art.style.background = "#1B2D5F url('" + key.art.replace(/'/g, "%27") + "') center/cover no-repeat"; art.innerHTML = ""; } }
+      else if (art.getAttribute("data-art")) { art.removeAttribute("data-art"); art.style.background = ""; art.innerHTML = ICON; }
+      if (vr && vr.parentNode) vr.parentNode.style.display = key.tale ? "none" : "";
       g.querySelector(".rail").value = known ? Math.round(1000 * audio.currentTime / audio.duration) : 0;
       g.querySelector(".c").textContent = fmt(audio ? audio.currentTime : 0);
       g.querySelector(".r").textContent = known ? "-" + fmt(audio.duration - audio.currentTime) : "–:––";
@@ -385,6 +389,14 @@
   function play(at, plain) {
     if (!key) return;
     bar().classList.add("on");
+    /* TONIGHT'S ANIMAL STORY (Levi, 23 Nov 2026; on the website 4 Dec 2026: "the website should mirror the app"): its own
+       recording in Levi's voice, its word times beside it, no book to turn */
+    if (key.tale) {
+      if (!key.url) { say("This story has no recording yet."); return; }
+      busy = true; say("Opening the story…"); paint();
+      if (key.times) W.load(key.times);
+      return use(key.url, at);
+    }
     var name = fileName(voice, plain); if (!name) { say("This story has no recording yet."); return; }
     var full = BASE + name;
     busy = true; say("Opening the story…"); paint();
@@ -500,7 +512,7 @@
       try { E.doc().querySelectorAll(".lst-w.lst-now").forEach(function (x) { x.classList.remove("lst-now"); }); } catch (e) {}
     }
     function tick() {
-      if (!audio || !times) return;
+      if (!audio || !times || (key && key.tale)) return;
       var E = engine(); if (!E) return;
       var M = build(E); if (!M) return;
       var cur = audio.currentTime || 0, T = M.t, lo = 0, hi = T.length - 1, g = -1;
@@ -550,9 +562,9 @@
   function setKey(k) {
     k = k || {};
     if (k.id && !k.book) k.book = slugFor(k.id);
-    if (!k.story && !k.book) return false;
+    if (!k.story && !k.book && !k.tale) return false;
     ensureCss();
-    if (key && (key.story !== k.story || key.book !== k.book)) stop();
+    if (key && (key.story !== k.story || key.book !== k.book || key.tale !== k.tale)) stop();
     key = k; return true;
   }
   /* FULL SCREEN (Levi, 3 Nov 2026: "make the website have full screen for the scripture stories"): a corner button
@@ -612,6 +624,14 @@
       }
     },
     listen: listen,
+    /* tonight's animal story: { date, url, times, title, art, voice_name } (night_tales) */
+    tale: function (t) {
+      if (!t || !t.audio_url) return;
+      if (key && key.tale === t.publish_date && audio) { bar().classList.add("on"); toggle(); return; }
+      if (!setKey({ tale: t.publish_date, url: t.audio_url, times: t.times_url || "", title: t.title || "Tonight’s Animal Story",
+        art: t.image_url || "", kind: "Tonight’s Animal Story · read by " + (t.voice_name || "Levi") })) return;
+      play(0);
+    },
     /* a "Listen" button for a page's own markup */
     button: function (o) {
       return '<button type="button" class="lst-listen ' + (o.cls || "") + '"' + (o.story ? ' data-lst-listen-story="' + o.story + '"' : "") +

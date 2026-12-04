@@ -379,6 +379,8 @@ function feelingPictureToRemember(html){
       ]).then(function (a) {
         var ix = (a[0] && a[0].decks) ? a[0] : { decks: [], charts: [] };
         ix.nightly = (a[1] && a[1].nights) || []; ix.site = ""; window.CARDS_IDX = ix;
+        /* cards.html?date=<night> (Tonight's Character Cards on the Morning Lantern) opens on that night, as the app's openCards({date}) */
+        try { var dq = new URLSearchParams(location.search).get("date"); if (dq && /^\d{4}-\d{2}-\d{2}$/.test(dq) && window.S) { window.S.cardsV = Object.assign({}, window.S.cardsV || {}, { pick: { date: dq }, fromNight: true, back: null }); } } catch (e) {}
         return script(APP + "js/cards.js" + V);
       });
     }
