@@ -317,11 +317,22 @@
        resources for every night"), made each week by the nightly job into data/charts.json */
     var chart = fetch("data/charts.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return ((j && j.charts) || []).filter(function (c) { return (c.dates || []).indexOf(date) >= 0; })[0] || null; }, function () { return null; });
-    return (EXTRAS[date] = Promise.all([tale, cards, chart]));
+    /* tonight's coloring pages and words (Levi, 4 Dec 2026), night_coloring */
+    var col = (sb && date) ? sb.from("night_coloring").select("pages,words,title").eq("publish_date", date).maybeSingle()
+      .then(function (r) { return (r && r.data) || null; }, function () { return null; }) : Promise.resolve(null);
+    return (EXTRAS[date] = Promise.all([tale, cards, chart, col]));
   }
   function extraBtn(ico, title, sub, href) {
     return '<a class="tl-resbtn" href="' + esc(href || "#") + '"' + (href ? "" : ' role="button"') + '><span class="tl-ri">' + ico + "</span><span><b>" + title + "</b>" +
       (sub ? "<small>" + esc(sub) + "</small>" : "") + "</span></a>";
+  }
+  var APPW = "https://app.littlescripturetravelers.com/", WLOAD = null;
+  function wordsOf(list, title) { var w = (list || []).filter(function (x) { return x && x.word; }); if (w.length) return w; var seen = {};
+    return String(title || "").replace(/[^A-Za-z'’ -]/g, " ").split(/\s+/).filter(function (x) { var l = x.toLowerCase(); if (x.length < 3 || /^(the|a|an|and|of|to|in|on|for|with|is|are|was|be|his|her|my|me|we|he|she|it|at|by|from|that|this|will|all|our|your)$/i.test(x) || seen[l]) return false; seen[l] = 1; return true; }).slice(0, 5).map(function (x) { return { word: x, kind: "story", say: "" }; }); }
+  function wordsOpen(ws, title) {
+    window.LST_WORDS_BASE = APPW;
+    if (!WLOAD) WLOAD = window.LSTWords ? Promise.resolve() : new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = APPW + "js/words-practice.js"; sc.onload = res; sc.onerror = function () { WLOAD = null; rej(); }; document.head.appendChild(sc); });
+    WLOAD.then(function () { window.LSTWords.open({ words: ws, title: title }); });
   }
   function fillExtras() {
     var box = root && root.querySelector(".tl-extras"); if (!box) return;
@@ -335,12 +346,23 @@
       if (cn && cn.cards && cn.cards.length) html += extraBtn("&#127183;", "Tonight&rsquo;s Character Cards",
         cn.cards.length + " card" + (cn.cards.length === 1 ? "" : "s") + " from tonight’s story · tap to flip, print", "cards.html?date=" + encodeURIComponent(date));
       /* the owner's picture prompt is not here (Levi, 4 Dec 2026: "I don't want that there"): My Account, Owner (js/lst-tale-art.js) */
+      var col = a[3] || {}, cps = col.pages || [];
+      /* TONIGHT'S COLORING PAGES and TONIGHT'S WORDS (Levi, 4 Dec 2026), as the app's: the pages open on the Kids page (to color and
+         to print); the words in the app's own tools, loaded from the web app */
+      if (cps.length) html += extraBtn("&#127912;", "Tonight&rsquo;s Coloring Pages", cps.length + " page" + (cps.length === 1 ? "" : "s") + " from tonight’s story · color them or print them", "kids.html?date=" + encodeURIComponent(date) + "&open=coloring");
+      var ws = wordsOf(col.words, col.title || (root && root.querySelector(".tl-title") || {}).textContent);
+      if (ws.length) html += '<span class="tl-words">' + extraBtn("&#128292;", "Tonight&rsquo;s Words", ws.map(function (w) { return w.word; }).slice(0, 4).join(" · ") + " · hear, spell and write them") + "</span>";
       var ch = a[2];
       if (ch) { var chr = (window.LST_EDITION || document.documentElement.getAttribute("data-edition")) === "christian";
         html += extraBtn("&#128197;", "This Week&rsquo;s Story Chart", "Week " + ch.week + (ch.books ? " · " + ch.books : "") + " · color a star each night",
           (chr ? (ch.pdf_c || ch.pdf) : ch.pdf)); }
+      /* the buttons arrive after the page is laid out (and after a family coming back is returned to their spot): when they are
+         above what is being read, the page is moved by the same amount, so the words stay still */
+      var oldH = box.offsetHeight, above = box.getBoundingClientRect().bottom < 80;
       box.innerHTML = html;
+      if (above) { var d0 = box.offsetHeight - oldH; if (d0) window.scrollBy(0, d0); }
       var cl = box.querySelector('a.tl-resbtn[href$=".pdf"]'); if (cl) { cl.target = "_blank"; cl.rel = "noopener"; }
+      var wb = box.querySelector(".tl-words a"); if (wb) wb.addEventListener("click", function (e) { e.preventDefault(); wordsOpen(ws, col.title || ""); });
       var tb = box.querySelector(".tl-tale a"); if (tb) tb.addEventListener("click", function (e) { e.preventDefault(); if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(tale); });
     });
   }

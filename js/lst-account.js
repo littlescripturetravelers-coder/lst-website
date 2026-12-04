@@ -121,6 +121,7 @@
             row("Page margins", marginPicker()) +
         (window.LSTScrLinks ? row("Scripture links", window.LSTScrLinks.pickerHtml()) : "") +
         (isAdmin ? row("Owner &middot; Tonight&rsquo;s Picture Prompt", '<div id="ac-tale-art"></div>') : "") +
+        (isAdmin ? row("Owner &middot; Coloring Page Prompts", '<div id="ac-coloring"></div>') : "") +
       "</div>" +
 
       '<div class="mp-bar" style="margin-top:1.25rem;">' +
@@ -194,6 +195,9 @@
     /* the owner's picture prompt (Levi, 4 Dec 2026): its file is fetched only for the owner */
     var ta = document.getElementById("ac-tale-art");
     if (ta) { if (window.LSTTaleArt) window.LSTTaleArt.mount(ta); else { var s = document.createElement("script"); s.src = "js/lst-tale-art.js"; s.onload = function () { var h = document.getElementById("ac-tale-art"); if (h && window.LSTTaleArt) window.LSTTaleArt.mount(h); }; document.head.appendChild(s); } }
+    /* the owner's coloring page prompts (Levi, 4 Dec 2026), the same way */
+    var co = document.getElementById("ac-coloring");
+    if (co) { if (window.LSTColoringOwner) window.LSTColoringOwner.mount(co); else { var s2 = document.createElement("script"); s2.src = "js/lst-coloring-owner.js"; s2.onload = function () { var h = document.getElementById("ac-coloring"); if (h && window.LSTColoringOwner) window.LSTColoringOwner.mount(h); }; document.head.appendChild(s2); } }
 
     var gg = document.getElementById("ac-gift-go");
     if (gg && auth().redeemGift) {
