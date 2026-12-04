@@ -28,7 +28,7 @@
   "use strict";
   var LIVE = "https://app.littlescripturetravelers.com/";
   var PAGE = (document.body && document.body.getAttribute("data-lav")) || "";
-  var PAGES = { scriptures: "scriptures.html", study: "study.html", printables: "printables.html" };
+  var PAGES = { scriptures: "scriptures.html", study: "study.html", printables: "printables.html", people: "people.html" };
 
   /* ---- where the app is. Always the live app, except a test may point it at a copy served on
      this machine (?app=http://localhost:PORT/). Nothing else is accepted, so a link can never
@@ -80,7 +80,7 @@
   window.faithId = function () { return isLds() ? "lds" : "nondenom"; };
 
   /* ---------------------------------------------------------- drawing */
-  var VIEW = { scriptures: "viewScriptures", study: "viewStudy", printables: "viewPrintables" }[PAGE];
+  var VIEW = { scriptures: "viewScriptures", study: "viewStudy", printables: "viewPrintables", people: "viewPeople" }[PAGE];
   var ready = false;
   function host() { return document.getElementById("scroll"); }
   /* words written for the phone that read wrongly in a browser */
@@ -367,6 +367,12 @@ function feelingPictureToRemember(html){
   function loadModule() {
     if (PAGE === "scriptures") return script(APP + "js/scriptures.js" + V);
     if (PAGE === "study") return stLoad();
+    /* SCRIPTURE PEOPLE (Levi, 4 Dec 2026): the app's own page and its people; a reference opens the Scriptures page at it,
+       with the gold way back here */
+    if (PAGE === "people") {
+      window.lstPeopleRef = function (r) { location.href = "scriptures.html?ref=" + encodeURIComponent(r) + "&from=people.html"; };
+      return script(APP + "data/people.js" + V).then(function () { return script(APP + "js/people.js" + V); });
+    }
     if (PAGE === "printables") {
       /* the coloring books are offered with their month; Study & Tests gives the history tests */
       script(APP + "coloring/index.js" + V).then(function () { render(); }, function () {});
@@ -398,7 +404,13 @@ function feelingPictureToRemember(html){
     var from = q.get("from") || ""; if (!/^[a-z-]+\.html/.test(from)) from = "";
     return { slug: m[1], ch: +m[2], vs: parseInt(q.get("v"), 10) || 0, from: from }; } catch (e) { return null; } })();
   window.scrBackFrom = function () { var f = S.scrFrom; S.scrFrom = null; saveS(); location.href = (f && f.href) || "tonight.html"; };
+  /* a reference by its words (Scripture People: scriptures.html?ref=Genesis%2022:1-18&from=people.html) */
+  var REF = (function () { try { var q = new URLSearchParams(location.search), r = q.get("ref"); if (!r) return null;
+    var from = q.get("from") || ""; if (!/^[a-z-]+\.html/.test(from)) from = ""; return { ref: r.slice(0, 80), from: from }; } catch (e) { return null; } })();
   function openAsked() {
+    if (REF && PAGE === "scriptures" && ready && window.scrOpenRef) { var rf = REF; REF = null;
+      S.scrFrom = rf.from ? { page: "back", href: rf.from, label: rf.from === "people.html" ? "Back to Scripture People" : "Back to where you were" } : null; saveS();
+      scrOpenRef(rf.ref); try { history.replaceState(null, "", "scriptures.html"); } catch (e) {} return; }
     if (!OPEN || PAGE !== "scriptures" || !ready) return;
     var o = OPEN; OPEN = null;
     fetch(APP + "scriptures/slugs.json" + V).then(function (r) { return r.json(); }).then(function (sl) {
