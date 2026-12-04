@@ -19,7 +19,10 @@
     for (var j = 0; j < st.length; j++) if (norm(st[j].title) === t) return st[j].id;
     return "";
   }
-  function url(id, map) { return "timeline-explore.html?night=" + encodeURIComponent(id) + (map ? "&show=map" : ""); }
+  /* the page the family is on (story.html?date=..., read.html?id=...), so the timeline's "Back to the story" button can return to it
+     (Levi, 4 Dec 2026); the map opens at once, over the timeline (&show=map, lst-map-first in timeline-explore.html) */
+  function here() { try { var f = location.pathname.split("/").pop(); return /^[a-z0-9_-]+\.html$/i.test(f) ? f + location.search.replace(/#.*$/, "") : ""; } catch (e) { return ""; } }
+  function url(id, map) { var b = here(); return "timeline-explore.html?night=" + encodeURIComponent(id) + (map ? "&show=map" : "") + (b ? "&back=" + encodeURIComponent(b) : ""); }
   function add(doc, id, opts) {
     try {
       if (!doc || !id) return false;

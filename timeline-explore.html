@@ -1528,6 +1528,20 @@ html.tl-hdr-min .tl-fold-title{white-space:nowrap;overflow:hidden;text-overflow:
 </head>
 <body>
 <script>try{ if(/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("tl-lite"); }catch(e){}</script>
+<!-- STRAIGHT TO THE MAP, AND BACK TO THE STORY (Levi, 4 Dec 2026: "When I click on the maps, it does like a quick flash of the timeline and then
+     the maps I want to just go straight to the Maps ... a back button ... take you back to the scripture story of the night"): a visit with
+     &show=map wears lst-map-first from the first paint, so the map's sheet is what shows while the timeline draws beneath it (the map opens
+     on the night's place the moment the night is drawn, tonightMapIfAsked); a visit from a story (&from=story in the app, &back=<page> on the
+     website) wears lst-from-story, which shows the "Back to the story" buttons (tlBackToStory). -->
+<script>try{ var _q=new URLSearchParams(location.search); if(_q.get("show")==="map"&&_q.get("night")) document.documentElement.classList.add("lst-map-first");
+  if(_q.get("from")==="story"||_q.get("back")) document.documentElement.classList.add("lst-from-story"); }catch(e){}</script>
+<style>html.lst-map-first #mapov{display:flex}
+#map-back-story,#tl-back-story{display:none;align-items:center;gap:6px;background:linear-gradient(135deg,#F5C518,#D9A227);color:#1B2D5F;border:none;border-radius:999px;
+  padding:8px 14px;font-family:Fredoka,sans-serif;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;}
+#map-back-story{margin-right:10px;flex-shrink:0}
+#tl-back-story{position:fixed;top:calc(var(--safet) + 64px);left:12px;z-index:560;}
+html.lst-from-story #map-back-story,html.lst-from-story #tl-back-story{display:inline-flex}
+html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
 <script src="data/tech-guide.js"></script>
 <div id="sky-bg"></div>
 <canvas id="sky-canvas"></canvas>
@@ -1966,7 +1980,8 @@ html.tl-hdr-min .tl-fold-title{white-space:nowrap;overflow:hidden;text-overflow:
 <!-- MAP MODAL -->
 <div id="mapov">
  <div id="map-hdr">
-  <div><div id="map-t"></div><div id="map-l"></div></div>
+  <button id="map-back-story" type="button" onclick="tlBackToStory()" aria-label="Back to the story">&#8249; Back to the story</button>
+  <div style="flex:1;min-width:0"><div id="map-t"></div><div id="map-l"></div></div>
   <button onclick="closeMap()" style="background:rgba(255,255,255,.08);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;">&#10005;</button>
  </div>
  <div id="map-iw">
@@ -2371,7 +2386,7 @@ function tonightMapIfAsked(){
   try{ if(new URLSearchParams(location.search).get("show")!=="map"||!TONIGHT_ID) return;
     LST_BOOKS.forEach(function(bk){ bk.nights.forEach(function(n){ if(nightId(bk,n)===TONIGHT_ID){ var w=slWhere({night:n,book:bk}); if(w) openMapFor(w); } }); }); }catch(e){ console.log("tonight map",e); }
 }
-function goTonight(){
+function goTonight(instant){
   if(!TONIGHT||!TONIGHT.cluster) return;
   var st=document.getElementById("stage"); var cl=TONIGHT.cluster;
   sc=Math.max(sc,1.6);
@@ -2379,7 +2394,7 @@ function goTonight(){
   if(curView==="v"){ tx=st.clientWidth/2+cy*sc; ty=st.clientHeight/2-cl.x*sc; }   /* the world is turned on its side */
   else { tx=-(cl.x*sc-st.clientWidth/2); ty=-(cy*sc-st.clientHeight*.5); }
   window._tonightAt=[tx,ty,sc];
-  applyT(true);
+  applyT(!instant);   /* the first time, straight there: no fly to watch (Levi, 4 Dec 2026) */
 }
 
 /* Greedy row packing: walk left to right and drop each item in the first row
@@ -5106,7 +5121,7 @@ function buildTL(){
       world.appendChild(cLbl);
       if(cl.tonight){
         /* the first time tonight's story is drawn, the view flies to it */
-        if(!window._flewTonight){ window._flewTonight=true; setTimeout(goTonight,450); setTimeout(tonightMapIfAsked,900); }
+        if(!window._flewTonight){ window._flewTonight=true; setTimeout(function(){ goTonight(true); },0); tonightMapIfAsked(); }
         /* drawn again when newer data arrives and lanes above grow: while the view is still where the fly-in left it, fly again (app watch, 22 Nov 2026) */
         else if(window._tonightAt && tx===window._tonightAt[0] && ty===window._tonightAt[1] && sc===window._tonightAt[2]) setTimeout(goTonight,0);
         /* the open box: tonight's story, named, sitting right over its marker */
@@ -6843,7 +6858,21 @@ function initMapT(){
   c.ontouchend=function(e){if(e.touches.length<2)mapPinch=false;if(e.touches.length===0)mapDrag=false;};
   c.ondblclick=function(){mapZoom=Math.min(18,mapZoom+1);drawMapC(mapEv);};
 }
-function closeMap(){document.getElementById("mapov").classList.remove("open");}
+function closeMap(){document.getElementById("mapov").classList.remove("open"); try{ document.documentElement.classList.remove("lst-map-first"); }catch(e){}}
+/* BACK TO THE STORY (Levi, 4 Dec 2026): from the map, or from the timeline, one tap returns to the scripture story of the night the family
+   came from. In the app the shell is told (lst-back-story, index.html) and shows the book again where it was; on the website the story
+   page that sent us is named in &back=. */
+function tlBackToStory(){
+  if(slInApp()){ try{ window.parent.postMessage({type:"lst-back-story",id:TONIGHT_ID||""},"*"); }catch(e){} return; }
+  var back=""; try{ back=new URLSearchParams(location.search).get("back")||""; }catch(e){}
+  /* a page of this site, named plainly (story.html?date=..., read.html?id=...): never an address somewhere else */
+  if(/^[a-z0-9_-]+\.html(\?[^#\/]*)?$/i.test(back)){ location.href=back; return; }
+  if(history.length>1){ history.back(); return; }
+  location.href=TONIGHT_ID?"read.html?id="+encodeURIComponent(TONIGHT_ID):"tonight.html";
+}
+(function(){ function addBtn(){ if(document.getElementById("tl-back-story")) return; var b=document.createElement("button"); b.id="tl-back-story"; b.type="button";
+    b.innerHTML="&#8249; Back to the story"; b.onclick=tlBackToStory; document.body.appendChild(b); }
+  if(document.body) addBtn(); else document.addEventListener("DOMContentLoaded",addBtn); })();
 /* BACK TO THE STUDY (Levi, 6 Oct 2026: "Also it should work that way with the show me it on the
    timeline"). "Find it on the timeline" used to close the study, so the way back began again at
    the Studies menu. Now the study only steps aside: it stays open, unseen, holding its section,
