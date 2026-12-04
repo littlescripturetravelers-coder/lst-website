@@ -344,6 +344,13 @@ TALE = os.environ.get("LANTERN_TALE", "1") != "0"
 def tale(date):
     hdr = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
     status, resp = http("POST", URL + "/functions/v1/night-tale", {"date": date}, hdr, timeout=60)
+    # TONIGHT'S COLORING PAGES (Levi, 4 Dec 2026: "give me a prompt the day before that you have created the scene prompts for
+    # those coloring pages"): night-coloring picks the night's simple scenes and writes the ChatGPT prompts (made once)
+    try:
+        cs, cr = http("POST", URL + "/functions/v1/night-coloring", {"date": date, "stage": "prompt"}, hdr, timeout=120)
+        print(f"    coloring prompt: {cs} {str(cr)[:120]}")
+    except Exception as e:
+        print(f"    coloring prompt: not asked ({e})")
     return status, resp[:300]
 
 # THE MARKETING RULE. The moment a night is in the account, its marketing is

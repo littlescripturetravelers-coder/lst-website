@@ -1,0 +1,27 @@
+# TONIGHT'S COLORING PAGES (Levi, 4 Dec 2026): asks supabase/functions/night-coloring (in lst-app) to pick a night's three simple
+# coloring scenes and write their ChatGPT prompts. The nightly publisher does this by itself the day before; this is for one
+# night by hand (a past night, or "make it again" with force). Spends about a cent of Anthropic credit.
+name: Coloring prompt
+on:
+  workflow_dispatch:
+    inputs:
+      date: { description: "Night (YYYY-MM-DD); empty = today in Denver", required: false, default: "" }
+      force: { description: "Make the scenes again even if they are there", type: boolean, default: false }
+jobs:
+  prompt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask for the night's coloring scenes
+        env:
+          SUPABASE_URL: https://rdbvktqgrwhjucocobua.supabase.co
+          KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DATE: ${{ inputs.date }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          D="${DATE:-$(TZ=America/Denver date +%F)}"
+          echo "night $D"
+          R=$(curl -sS -X POST "$SUPABASE_URL/functions/v1/night-coloring" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+            -d "{\"date\":\"$D\",\"stage\":\"prompt\",\"force\":$FORCE}")
+          echo "$R" | head -c 3000; echo
+          case "$R" in *'"ok":true'*) exit 0;; *) exit 1;; esac
