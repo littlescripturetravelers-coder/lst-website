@@ -5,11 +5,19 @@ window.LST_APP_STORE = {
  "url": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173",
  "reviewsUrl": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173?see-all=reviews",
  "rating": 5.0,
- "count": 5,
+ "count": 6,
  "byCountry": {
-  "us": 5
+  "us": 6
  },
  "reviews": [
+  {
+   "stars": 5,
+   "title": "Love it!",
+   "text": "This is the best app and makes family study even better!!",
+   "author": "Mind K",
+   "date": "2026-11-30",
+   "version": "1.0.7"
+  },
   {
    "stars": 5,
    "title": "Happy",
@@ -27,5 +35,5 @@ window.LST_APP_STORE = {
    "version": "1.0.2"
   }
  ],
- "updated": "2026-11-18"
+ "updated": "2026-12-03"
 };
