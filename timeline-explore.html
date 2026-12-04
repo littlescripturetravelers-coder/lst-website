@@ -1509,6 +1509,10 @@ html.tl-hdr-min .tl-fold-hdr > div:first-child{min-width:0;flex:1 1 auto;}
 html.tl-hdr-min .tl-fold-hdr > div:first-child > :not(.tl-fold-title){display:none !important;}
 html.tl-hdr-min .tl-fold-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .tl-fold-title{cursor:pointer;}
+  .fp-see{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3);border-radius:8px;padding:9px 12px;margin:0 0 9px;font-family:Nunito,sans-serif}
+  .fp-see-h{font-size:7.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#34D399;margin-bottom:6px}
+  .fp-see-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.88);margin:4px 0}
+  .fp-see-row .fp-see-btn{flex:none;width:auto;margin:0;padding:6px 12px;font-size:12px}
 </style>
 
   <!-- SEO:HEAD -->
@@ -6228,6 +6232,7 @@ function openStoryMod(n,bk){
     ds.querySelector(".story-de").textContent=decodeT(n.de);
     body.appendChild(ds);
   }
+  try{ var fpH=fpHtml(n.ref); if(fpH){ var fpd=document.createElement("div"); fpd.innerHTML=fpH; body.appendChild(fpd.firstChild); } }catch(e){}
   if(slInApp()){ /* in the app, the whole picture book is one tap away */
     var ob=document.createElement("button"); ob.className="sl-open"; ob.style.cssText="display:block;width:100%;margin:2px 0 10px;padding:10px 14px;font-size:13px;";
     ob.innerHTML="&#128214; Open the picture book"; ob.onclick=function(){ slOpenBook(nightId(bk,n)); };
@@ -7720,12 +7725,58 @@ openXianMod=function(xe){
 // ============================================================
 // PROPHECY TRACKER PANEL
 // ============================================================
+/* SEE IT FULFILLED (Levi, 4 Dec 2026, chosen from the morning list: "December's prophecies"): a story whose verses are a
+   prophecy of Jesus the timeline's Prophecies Given — Prophecies Fulfilled holds (Micah 5:2, Isaiah 7:14, Isaiah 9:6 ...), or
+   its fulfilment (Luke 2:1-7), names it on its card with a "See it fulfilled" button, which opens that prophecy in the
+   tracker, open and in view. Matched by book, chapter and verses from the references alone; nothing is written for it. */
+function fpRefs(str){
+  var out=[], book="";
+  String(decodeT(str||"")).replace(/–|—/g,"-").split(/;/).forEach(function(part){
+    part=part.trim(); if(!part) return;
+    var m=part.match(/^((?:[1-4]\s)?[A-Za-z][A-Za-z .']*?)\s+(\d+)(?::([\d,\s-]+))?$/);
+    var c, vs;
+    if(m){ book=m[1].trim(); c=+m[2]; vs=m[3]; }
+    else { var m2=part.match(/^(\d+)(?::([\d,\s-]+))?$/); if(!m2||!book) return; c=+m2[1]; vs=m2[2]; }
+    var rng=[]; String(vs||"").split(",").forEach(function(x){ var r=x.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/); if(r) rng.push([+r[1], r[2]?+r[2]:+r[1]]); });
+    out.push({b:book.toLowerCase().replace(/^psalm$/,"psalms"), c:c, r:rng});
+  });
+  return out;
+}
+function fpHit(a,b){
+  if(a.b!==b.b||a.c!==b.c) return false;
+  if(!a.r.length||!b.r.length) return true;
+  return a.r.some(function(x){ return b.r.some(function(y){ return x[0]<=y[1]&&y[0]<=x[1]; }); });
+}
+function fpFor(ref){
+  if(typeof FULFILLED_PROPHECIES==="undefined"||!ref) return [];
+  var mine=fpRefs(ref); if(!mine.length) return [];
+  return FULFILLED_PROPHECIES.filter(function(pf){
+    var head=function(t){ return String(t||"").split(/\s[—-]\s/)[0]; };
+    var said=fpRefs(head(pf.prophecy)), done=fpRefs(head(pf.fulfillment));
+    /* a story named only by its chapter (Isaiah 11) is matched to a fulfilment it tells, never to one prophecy verse in it */
+    return mine.some(function(a){ return (a.r.length?said:[]).concat(done).some(function(b){ return fpHit(a,b); }); });
+  });
+}
+function fpOpen(id){
+  openProphTracker();
+  /* above the card it came from (the night's card, or the Study Library, which sits higher); closing it goes back there */
+  document.getElementById("proph-tracker").style.zIndex="620";
+  var bd=document.getElementById("ptbody-"+id), ar=document.getElementById("ptarrow-"+id);
+  if(bd){ bd.classList.add("open"); if(ar) ar.classList.add("open");
+    var it=bd.parentNode; if(it&&it.style.display==="none") it.style.display="";
+    setTimeout(function(){ try{ it.scrollIntoView({block:"start"}); }catch(e){} },60); }
+}
+function fpHtml(ref){
+  var hits=fpFor(ref); if(!hits.length) return "";
+  return "<div class='fp-see'><div class='fp-see-h'>&#10003; A Prophecy of Jesus, Fulfilled</div>"+hits.map(function(pf){
+    return "<div class='fp-see-row'><span>"+slEsc(decodeT(pf.title))+"</span><button type='button' class='sl-open fp-see-btn' onclick=\"fpOpen('"+pf.id+"')\">See it fulfilled</button></div>"; }).join("")+"</div>";
+}
 function openProphTracker(){
   buildProphTracker();
   document.getElementById("proph-tracker").classList.add("open");
 }
 function closeProphTracker(){
-  document.getElementById("proph-tracker").classList.remove("open");
+  document.getElementById("proph-tracker").classList.remove("open"); document.getElementById("proph-tracker").style.zIndex="";
 }
 
 var ptBuilt=false;
@@ -11130,6 +11181,7 @@ function slStudyHtml(it,st){
     if(lib.stages&&lib.stages.length) tags.push("<span class='sl-tag teal'>Ages: "+slEsc(lib.stages.join(", "))+"</span>");
     h+="<div class='sl-st'><div class='sl-st-h'>What It Teaches</div>"+(lib.teachingNote?"<p class='sl-st-note'>"+slEsc(lib.teachingNote)+"</p>":"")+(tags.length?"<div class='sl-tags'>"+tags.join("")+"</div>":"")+"</div>"; }
   try{ h+=mwHtml(n.y,"lstbook",n.t); }catch(e){}
+  try{ h+=fpHtml(n.ref); }catch(e){}
   h+="<div class='sl-blk sl-blk-gospel'><b>Read It Together:</b> "+slEsc(n.ref)+" &#183; then Week "+n.wk+", Night "+n.nt+" in "+slEsc(bk.t)+" (the "+slEsc(bk.month)+" book).</div>";
   for(var b=0;b<it.blocks.length;b++){ var bl=it.blocks[b]; h+="<div class='sl-blk sl-blk-"+bl.k+"'><b>"+bl.l+":</b> "+slLink(bl.t)+"</div>"; }
   if(slInApp()) h+="<button class='sl-open' onclick=\"slOpenBook('"+nightId(bk,n)+"')\"><i data-lli=book></i> Open the picture book</button>";
