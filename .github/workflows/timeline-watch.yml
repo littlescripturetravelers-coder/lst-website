@@ -31,7 +31,7 @@ on:
         type: string
         default: ''
       only:
-        description: 'deep only: card ids to write again now, comma separated (e.g. ai)'
+        description: 'deep or signs: ids to do now, comma separated (e.g. ai, or a sign id)'
         type: string
         default: ''
 

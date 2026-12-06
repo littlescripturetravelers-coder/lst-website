@@ -640,6 +640,8 @@ def run_signs(body):
     """For each sign the scriptures name that can be seen in the world (watch), what has happened lately, calmly and
     with a trusted source (Levi, 23 Nov 2026). Never a date, never a guess, never every bad thing in the news."""
     signs = [s for s in body.get("signs", []) if isinstance(s, dict) and s.get("watch") is not False]
+    only = [x.strip() for x in (os.environ.get("DEEP_ONLY") or "").split(",") if x.strip()]
+    if only: signs = [s for s in signs if s.get("id") in only]
     instructions = ("You keep a family page called Signs of the Times for Christian and Latter-day Saint families with children. " + TEXT_RULES +
         " Rules for this page: never predict a date or say the end is near; Jesus said no one knows the day or the hour. Never alarm. "
         "Not every war, storm or crime is a sign; give only significant, well-documented developments or measured trends (from bodies such as "
@@ -653,7 +655,10 @@ def run_signs(body):
         listing = "\n".join("- %s: %s (%s). Last note: %s" % (sg["id"], sg.get("t"), "; ".join(sg.get("refs") or []),
                    max([n.get("on", "") for n in sg.get("now", [])] or ["none yet"])) for sg in batch)
         prompt = ("Today is %s. For each sign below, using web search, find what has happened or been measured in roughly the last 60 days "
-            "that bears on it (or, if nothing is noted yet, the best current measure of it). At most 2 notes per sign, each 1-2 plain sentences, "
+            "that bears on it. A sign marked 'none yet' is a broad one (deceivers, love growing cold, hard times, knowledge increasing): for it give its "
+            "best well-documented current measure from roughly the last two years instead (a published report, survey or official statistic, "
+            "for example on online fraud, loneliness, kindness and giving, literacy, internet use or travel), stated as a measure, never as blame. "
+            "At most 2 notes per sign, each 1-2 plain sentences, "
             "each with a real source and URL. If nothing credible and significant, give none for that sign.\n%s\n\n"
             "Answer with JSON only: {\"notes\":[{\"sign\":\"id\",\"on\":\"YYYY-MM-DD\",\"note\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}]}") % (TODAY, listing)
         try:
