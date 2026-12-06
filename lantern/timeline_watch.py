@@ -650,8 +650,9 @@ def run_signs(body):
         "FamilySearch). Keep politics out: report facts plainly, never take a side between nations. Prefer hopeful facts where they are true "
         "(the scriptures translated into more languages, more temples, more people serving).")
     added = 0
-    for i in range(0, len(signs), 5):
-        batch = signs[i:i + 5]
+    step = 1 if only else 5   # chosen signs are searched one at a time, so each gets the whole search
+    for i in range(0, len(signs), step):
+        batch = signs[i:i + step]
         listing = "\n".join("- %s: %s (%s). Last note: %s" % (sg["id"], sg.get("t"), "; ".join(sg.get("refs") or []),
                    max([n.get("on", "") for n in sg.get("now", [])] or ["none yet"])) for sg in batch)
         prompt = ("Today is %s. For each sign below, using web search, find what has happened or been measured in roughly the last 60 days "
