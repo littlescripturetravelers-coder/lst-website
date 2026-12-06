@@ -284,6 +284,8 @@
     mount: function (elm) {
       root = typeof elm === "string" ? document.getElementById(elm) : elm;
       if (!root || !auth()) return;
+      /* a verse sent from the Scriptures' Journal button (Levi, 6 Dec 2026): a new entry that starts with it */
+      try { var q = new URLSearchParams(location.search).get("quote"); if (q) editing = { body: q.slice(0, 2000) + "\n\n" }; } catch (e) {}
       auth().ready(function () {
         if (auth().signedIn()) load().then(render); else render();
       });

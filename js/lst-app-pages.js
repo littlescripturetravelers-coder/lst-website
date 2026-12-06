@@ -266,6 +266,15 @@
         return { changed: changed, push: push };
       }
     },
+    /* VERSES I LOVE (Levi, 6 Dec 2026, as the app's): whichever side changed the hearts last wins */
+    scr_hearts: {
+      get: function () { return { h: S.scrHearts || {}, mt: S.scrHeartsMt || 0 }; },
+      merge: function (r) {
+        var rmt = (r && r.mt) || 0, lmt = S.scrHeartsMt || 0;
+        if (rmt > lmt) { S.scrHearts = (r && r.h && typeof r.h === "object") ? r.h : {}; S.scrHeartsMt = rmt; return { changed: true, push: false }; }
+        return { changed: false, push: lmt > rmt };
+      }
+    },
     study: {
       get: function () { return S.study || { u: {} }; },
       merge: function (r) {
@@ -367,6 +376,8 @@ function feelingPictureToRemember(html){
   /* A PARENT'S HEART IN THE SCRIPTURES (Levi, 6 Dec 2026, as the app's): the night's own questions, read from its Morning
      Lantern (this family's edition), and the answers kept under that night's date in the family's stories, the same row the
      Lantern's answers join, so an answer given here or on tonight.html shows in both */
+  /* THE VERSE'S JOURNAL BUTTON (Levi, 6 Dec 2026): a new journal entry on journal.html that starts with the verse */
+  if (PAGE === "scriptures") window.SCR_JOURNAL = function (q) { location.href = "journal.html?quote=" + encodeURIComponent(q); };
   if (PAGE === "scriptures") window.SCR_HEART = {
     load: function (date) {
       var D = window.LSTData;
@@ -427,7 +438,7 @@ function feelingPictureToRemember(html){
   }
   function afterSignIn() {
     loadNights().then(function () { render(); });
-    if (PAGE === "scriptures") personalPull("scr_marks");
+    if (PAGE === "scriptures") { personalPull("scr_marks"); personalPull("scr_hearts"); }
     if (PAGE === "study" || PAGE === "printables") personalPull("study");
   }
 
