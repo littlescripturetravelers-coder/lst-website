@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-06T11:44:26.571Z",
+ "updated": "2026-12-06T20:22:26.352Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-a-strong-hold",
+   "type": "story",
+   "title": "A Strong Hold",
+   "nightLabel": "Week 1 · Night 5",
+   "download": "OldTestament_Story_AStrongHold_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 1,
+   "night": 5,
+   "date": "2026-12-07",
+   "story": "a-strong-hold",
+   "ref": "Nahum 1:7",
+   "storyId": "ot-b12-w1n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/a-strong-hold/printables/story.pdf?v=bc3cfd3580",
+     "pages": 5,
+     "bytes": 1087815
+    },
+    "christian": {
+     "url": "/lantern/a-strong-hold/printables/story-christian.pdf?v=bc3cfd3580",
+     "pages": 5,
+     "bytes": 1087826
+    }
+   },
+   "thumb": "/lantern/a-strong-hold/printables/story.jpg?v=bc3cfd3580",
+   "src": "bc3cfd3580a3b97cb7979fac3ec21967c2d9ac7067a01ae2176f20a2ebc07df6",
+   "updated": "2026-12-06",
+   "created": "2026-12-06",
+   "stored": "bc3cfd3580a3b97cb7979fac3ec21967c2d9ac7067a01ae2176f20a2ebc07df6"
+  },
+  {
+   "id": "song-a-strong-hold",
+   "type": "song",
+   "title": "Run to the Tower",
+   "storyTitle": "A Strong Hold",
+   "download": "OldTestament_Song_RunToTheTower_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 1,
+   "night": 5,
+   "date": "2026-12-07",
+   "story": "a-strong-hold",
+   "ref": "Nahum 1:7",
+   "storyId": "ot-b12-w1n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/a-strong-hold/printables/song.pdf?v=435e1c846e",
+     "pages": 1,
+     "bytes": 34734
+    }
+   },
+   "thumb": "/lantern/a-strong-hold/printables/song.jpg?v=435e1c846e",
+   "src": "435e1c846ec0ef64df37862c2f693b5948ecb0e26ab467fa5c0f8cb6256f3731",
+   "updated": "2026-12-06",
+   "created": "2026-12-06",
+   "stored": "435e1c846ec0ef64df37862c2f693b5948ecb0e26ab467fa5c0f8cb6256f3731"
+  },
   {
    "id": "story-into-the-deep-sea",
    "type": "story",
