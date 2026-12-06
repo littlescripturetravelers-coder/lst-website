@@ -386,7 +386,7 @@ function feelingPictureToRemember(html){
         var html = (a[0] && a[0].html) || "", out = { questions: [], title: "", story: (a[0] && a[0].title) || "", answers: [] };
         try { var doc = new DOMParser().parseFromString(html, "text/html"), card = doc.querySelector(".card-gold.pinned-card");
           if (card) { var tt = card.querySelector(".card-title"); out.title = tt ? tt.textContent.trim() : "";
-            card.querySelectorAll(".heart-q, .atonement-q").forEach(function (q) { out.questions.push({ q: q.textContent.replace(/\s+/g, " ").trim(), atone: q.classList.contains("atonement-q") }); }); } } catch (e) {}
+            card.querySelectorAll(".heart-q, .atonement-q").forEach(function (q) { out.questions.push({ q: q.textContent.replace(/\s+/g, " ").trim(), atone: q.classList.contains("atonement-q"), spark: q.getAttribute("data-spark") || "" }); }); } } catch (e) {}
         (a[1] || []).forEach(function (r) { (r.answers || []).forEach(function (x) { if (x && x.a) out.answers.push({ q: x.q || "", a: String(x.a), at: x.at || "", who: x.who || "" }); }); });
         return out; });
     },
