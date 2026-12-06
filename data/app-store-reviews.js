@@ -5,11 +5,19 @@ window.LST_APP_STORE = {
  "url": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173",
  "reviewsUrl": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173?see-all=reviews",
  "rating": 5.0,
- "count": 6,
+ "count": 7,
  "byCountry": {
-  "us": 6
+  "us": 7
  },
  "reviews": [
+  {
+   "stars": 5,
+   "title": "Great scripture tool for parents and children",
+   "text": "Excellent teaching tool for kids. And great study tools for parents.",
+   "author": "Fantine202",
+   "date": "2026-12-04",
+   "version": "1.0.7"
+  },
   {
    "stars": 5,
    "title": "Love it!",
@@ -35,5 +43,5 @@ window.LST_APP_STORE = {
    "version": "1.0.2"
   }
  ],
- "updated": "2026-12-03"
+ "updated": "2026-12-06"
 };
