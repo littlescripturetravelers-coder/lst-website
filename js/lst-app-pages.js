@@ -364,6 +364,25 @@ function feelingPictureToRemember(html){
       .catch(function (e) { stAsk = null; throw e; });
     return stAsk;
   };
+  /* A PARENT'S HEART IN THE SCRIPTURES (Levi, 6 Dec 2026, as the app's): the night's own questions, read from its Morning
+     Lantern (this family's edition), and the answers kept under that night's date in the family's stories, the same row the
+     Lantern's answers join, so an answer given here or on tonight.html shows in both */
+  if (PAGE === "scriptures") window.SCR_HEART = {
+    load: function (date) {
+      var D = window.LSTData;
+      if (!D || !D.archive || !D.familyStories) return Promise.reject(new Error("sign in"));
+      return Promise.all([D.archive.full(date), D.familyStories.answersFor({ date: date })]).then(function (a) {
+        var html = (a[0] && a[0].html) || "", out = { questions: [], title: "", story: (a[0] && a[0].title) || "", answers: [] };
+        try { var doc = new DOMParser().parseFromString(html, "text/html"), card = doc.querySelector(".card-gold.pinned-card");
+          if (card) { var tt = card.querySelector(".card-title"); out.title = tt ? tt.textContent.trim() : "";
+            card.querySelectorAll(".heart-q, .atonement-q").forEach(function (q) { out.questions.push({ q: q.textContent.replace(/\s+/g, " ").trim(), atone: q.classList.contains("atonement-q") }); }); } } catch (e) {}
+        (a[1] || []).forEach(function (r) { (r.answers || []).forEach(function (x) { if (x && x.a) out.answers.push({ q: x.q || "", a: String(x.a), at: x.at || "", who: x.who || "" }); }); });
+        return out; });
+    },
+    save: function (date, q, a, h) {
+      return window.LSTData.familyStories.saveAnswer({ date: date, id: "night:" + date, title: (h && h.story) || "" }, q, a, {});
+    }
+  };
   function loadModule() {
     if (PAGE === "scriptures") return script(APP + "js/scriptures.js" + V);
     if (PAGE === "study") return stLoad();

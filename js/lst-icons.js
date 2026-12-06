@@ -19,6 +19,7 @@
   var MAP = {
     "\u{1F4D6}": "book", "\u{1F4D5}": "book", "\u{1F4D7}": "book", "\u{1F4D8}": "book", "\u{1F4D9}": "book", "\u{1F56E}": "book",
     "\u{1F4DA}": "books",
+    "\u{1F9D2}": "child",
     "\u{1F3B5}": "music", "\u{1F3B6}": "music", "\u{1F3BC}": "music", "♫": "music", "♪": "music",
     "\u{1F319}": "moon", "\u{1F31B}": "moon", "\u{1F31C}": "moon",
     "\u{1F46A}": "family", "\u{1F468}‍\u{1F469}‍\u{1F467}‍\u{1F466}": "family", "\u{1F468}‍\u{1F469}‍\u{1F467}": "family",

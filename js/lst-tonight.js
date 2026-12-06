@@ -250,10 +250,11 @@
       (virtueChips(n.virtues) ? '<div style="margin:.5rem 0 1.4rem;">' + virtueChips(n.virtues) + "</div>" : "");
   }
 
+  /* the read-aloud sits in the navy top, not as a card, so the parent's questions are the first card (Levi, 6 Dec 2026) */
   function narrationView(n) {
     if (!n.audio) return "";
-    return '<section class="rd-card tl-c1"><h3 class="rd-label">&#128266; Tonight&rsquo;s narration</h3>' +
-      '<audio controls preload="none" src="' + esc(n.audio) + '" style="width:100%;margin-top:.5rem;"></audio></section>';
+    return '<div class="tl-narr"><span>&#128266; Listen to tonight&rsquo;s Lantern</span>' +
+      '<audio controls preload="none" src="' + esc(n.audio) + '" style="width:100%;margin-top:.4rem;"></audio></div>';
   }
 
   /* ----------------------------------------------------- tonight's resources
@@ -391,7 +392,7 @@
 
   /* The night, drawn the way the home page's sample draws it (Levi, 1 Dec 2026: "I want it to look
      like the sample"): a navy top with the date, the title, tonight's scripture and the three reads,
-     then every card in order on a soft page, Tonight's Resources first. */
+     then every card in order on a soft page, A Parent's Heart first (Tonight's Resources moved to the Kids page, 6 Dec 2026). */
   function nightView(n) {
     var told = window.LSTRead ? window.LSTRead.story(n.html, n.text) : { ok: false, html: "", editions: [] };
     var eds = told.editions || [];
@@ -414,11 +415,13 @@
         '<div class="tl-eyebrow">' + esc(prettyDate(n.date)) + (stamp.length ? " &nbsp;&#9733;&nbsp; " + stamp.map(esc).join(" &middot; ") : "") + "</div>" +
         '<h1 class="tl-title">' + (n.title ? esc(n.title) : "Tonight&rsquo;s story") + "</h1>" +
         (n.scripture ? '<div class="tl-ref">Tonight&rsquo;s Scripture &middot; ' + sref(n.scripture) + "</div>" : "") +
-        depthsView(eds) +
+        depthsView(eds) + narrationView(n) +
       "</div>" +
       '<div class="tl-cards rd-body">' +
+        /* THE PARENT'S QUESTIONS FIRST (Levi, 6 Dec 2026: "just move them all to the kids page ... remove them from the parent's
+           so the parent's questions are the first thing you see"): no Tonight's Resources here; they are on kids.html */
         '<div id="lst-admin"></div>' + toolsView() +
-        resourcesView(n) + narrationView(n) + body + keepView() +
+        body + keepView() +
       "</div>" +
       '<div class="tl-foot">The same Morning Lantern the app sends each morning.</div>' +
     "</div>";
@@ -486,6 +489,7 @@
     root.querySelectorAll('a[href^="story.html"],a[href^="lullaby.html"]').forEach(function (a) {
       a.addEventListener("click", keepSpot);
     });
+    if (!window.__lstSpotHide) { window.__lstSpotHide = 1; window.addEventListener("pagehide", keepSpot); }
     backToSpot();
 
     root.querySelectorAll("[data-depth]").forEach(function (b) {
