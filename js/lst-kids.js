@@ -27,6 +27,11 @@
   function wordsOf(list, title) { var w = (list || []).filter(function (x) { return x && x.word; }); if (w.length) return w; var seen = {};
     return String(title || "").replace(/[^A-Za-z'’ -]/g, " ").split(/\s+/).filter(function (x) { var l = x.toLowerCase(); if (x.length < 3 || STOPW.test(x) || seen[l]) return false; seen[l] = 1; return true; }).slice(0, 5).map(function (x) { return { word: x, kind: "story", say: "" }; }); }
   window.LSTKidsWords = { load: wordsLoad, of: wordsOf };
+  var PL = null;
+  function placeLoad() { if (window.LSTBookPlace && window.LST_LIBRARY) return Promise.resolve(); if (PL) return PL;
+    var one = function (src) { return new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); };
+    PL = (window.LST_LIBRARY ? Promise.resolve() : one("data/virtue-library.js")).then(function () { return window.LSTBookPlace ? null : one("js/lst-book-place.js"); })
+      .catch(function (e) { PL = null; throw e; }); return PL; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function auth() { return window.LSTAuth; }
   function sb() { var a = auth(); return a && a.client && a.client(); }
@@ -79,6 +84,7 @@
       (h.coloring ? tile("t-pink", "pencil", "Coloring", h.coloring.length + " page" + (h.coloring.length === 1 ? "" : "s"), "coloring") : "") +
       (h.cards ? tile("t-green", "cards", "Character Cards", h.cards.cards.length + " card" + (h.cards.cards.length === 1 ? "" : "s"), "cards") : "") +
       (h.chart ? tile("t-sky", "storychart", "Story Chart", "Color a star", "chart") : "") +
+      (n.title ? tile("t-green", "map", "Where did it happen?", "See it on the map", "map") : "") +
       (h.done ? "" : '<div class="kd-tile t-amber kd-wait"><span class="em">' + li("clock") + "</span>Getting more&hellip;</div>");
     var pages = COLOR_OPEN && h.coloring ? '<h2 class="kd-h2">Pick a page to color</h2><div class="kd-pages">' + h.coloring.map(function (p, i) {
       return '<button type="button" data-page="' + i + '" aria-label="' + esc(p.title || "Coloring page") + '"><img src="' + esc(p.url) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "";
@@ -126,6 +132,12 @@
     if (kind === "cards" && h.cards) return sheet("cards.html" + q, "Character Cards");
     if (kind === "words" && h.words) { var n = NIGHTS.filter(function (x) { return x.date === d; })[0] || {}; wordsLoad().then(function () { window.LSTWords.open({ words: h.words, title: n.title || "" }); }); return; }
     if (kind === "chart" && h.chart) return sheet(christian() ? (h.chart.pdf_c || h.chart.pdf) : h.chart.pdf, "Story Chart");
+    /* WHERE DID IT HAPPEN? (Levi, 6 Dec 2026, as the app's): the night's place on the timeline's map, in the sheet (its Back comes
+       here); the story list is loaded only when asked */
+    if (kind === "map") { var nt = NIGHTS.filter(function (x) { return x.date === d; })[0] || {};
+      return placeLoad().then(function () { var id = window.LSTBookPlace.idFor("", nt.title);
+        if (!id) { alert("This night’s place is not on the map yet."); return; }
+        sheet("timeline-explore.html?night=" + encodeURIComponent(id) + "&show=map", "Where did it happen?"); }, function () { alert("The map could not be opened. Check the connection."); }); }
   }
   function color(i) { var h = have(DATE || tonight()), p = h.coloring && h.coloring[i]; if (!p) return;
     var th = document.documentElement.getAttribute("data-theme"); th = th === "dark" || th === "light" ? th : "navy";

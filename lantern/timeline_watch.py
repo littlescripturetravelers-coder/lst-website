@@ -485,6 +485,9 @@ def run_regions(body):
     if not isinstance(items, dict): items = body["items"] = {}
     todo = [r for r in R["regions"] if not items.get(r["id"]) or int(items[r["id"]].get("v") or 0) < REGIONS_V]
     print("regions: %d of %d lands want a history" % (len(todo), len(R["regions"])))
+    # a few lands a run (Levi, 6 Dec 2026, chosen from the morning list: "Turn on world regions", a few cents at a time):
+    # three a Saturday until every land has its history, then only a new or older one
+    todo = todo[:max(1, int(os.environ.get("REGIONS_PER_RUN") or 3))]
     written = 0
     for r in todo:
         instructions = ("You write the history of a land for a family study library that sits beside a world timeline. " + TEXT_RULES +

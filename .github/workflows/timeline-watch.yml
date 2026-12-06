@@ -19,6 +19,7 @@ on:
     - cron: '31 6 * * 0,3'   # Sundays and Wednesdays at 06:31 UTC: the Native peoples, until every one has its study
     - cron: '43 12 * * *'   # every day at 12:43 UTC: two technology cards' parent guide, by stage, with studies and experts (deep)
     - cron: '29 11 3 * *'   # the 3rd of every month at 11:29 UTC: the Signs of the Times (signs)
+    - cron: '13 8 * * 6'    # Saturdays at 08:13 UTC: The World, Place by Place, three lands a run until all have their history (regions; Levi, 6 Dec 2026)
   workflow_dispatch:
     inputs:
       job:
@@ -57,6 +58,7 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "31 6 * * 0,3" ]; then echo "job=tribes" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "43 12 * * *" ]; then echo "job=deep" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "29 11 3 * *" ]; then echo "job=signs" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "13 8 * * 6" ]; then echo "job=regions" >> "$GITHUB_OUTPUT";
           else echo "job=tech" >> "$GITHUB_OUTPUT"; fi
 
       - name: Search, check, and write it to the account
