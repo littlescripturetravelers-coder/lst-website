@@ -4134,3 +4134,13 @@ html[data-theme="light"] .member-bar { background: transparent; }
 .mg-standard .mg-ico i { width: 14px; }
 .mg-wide .mg-ico i { width: 8px; }
 @media (min-width: 700px) { html[data-margin="wide"] .legal-wrap { padding-left: clamp(16px, 8vw, 200px) !important; padding-right: clamp(16px, 8vw, 200px) !important; } }
+
+/* THE MENU IN THE MIDDLE (Levi, 5 Dec 2026: "I want the menu on the top to be centered"): on a screen wide enough for the
+   whole row, the logo keeps the left, the button (when shown) the right, and the menu sits centred between them. */
+@media (min-width: 1181px) {
+  .site-header .header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); max-width: min(100%, 1680px); }
+  .site-header .logo-link { justify-self: start; }
+  .site-header .main-nav { margin-left: 0; justify-self: center; grid-column: 2; }
+  .site-header .nav-cta { margin-left: 0; justify-self: end; grid-column: 3; }
+  .site-header .mobile-menu-btn { display: none; }
+}
