@@ -84,7 +84,7 @@
       (h.coloring ? tile("t-pink", "pencil", "Coloring", h.coloring.length + " page" + (h.coloring.length === 1 ? "" : "s"), "coloring") : "") +
       (h.cards ? tile("t-green", "cards", "Character Cards", h.cards.cards.length + " card" + (h.cards.cards.length === 1 ? "" : "s"), "cards") : "") +
       (h.chart ? tile("t-sky", "storychart", "Story Chart", "Color a star", "chart") : "") +
-      (n.title ? tile("t-green", "map", "Where did it happen?", "See it on the map", "map") : "") +
+      (n.title ? tile("t-green", "map", "Where did it happen?", "See it on the map", "map") + tile("t-sky", "clock", "When did it happen?", "See it on the timeline", "when") : "") +
       (h.done ? "" : '<div class="kd-tile t-amber kd-wait"><span class="em">' + li("clock") + "</span>Getting more&hellip;</div>");
     var pages = COLOR_OPEN && h.coloring ? '<h2 class="kd-h2">Pick a page to color</h2><div class="kd-pages">' + h.coloring.map(function (p, i) {
       return '<button type="button" data-page="' + i + '" aria-label="' + esc(p.title || "Coloring page") + '"><img src="' + esc(p.url) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "";
@@ -134,10 +134,11 @@
     if (kind === "chart" && h.chart) return sheet(christian() ? (h.chart.pdf_c || h.chart.pdf) : h.chart.pdf, "Story Chart");
     /* WHERE DID IT HAPPEN? (Levi, 6 Dec 2026, as the app's): the night's place on the timeline's map, in the sheet (its Back comes
        here); the story list is loaded only when asked */
-    if (kind === "map") { var nt = NIGHTS.filter(function (x) { return x.date === d; })[0] || {};
+    /* WHEN DID IT HAPPEN? (Levi, 7 Dec 2026): the same night on the timeline itself, without the map */
+    if (kind === "map" || kind === "when") { var nt = NIGHTS.filter(function (x) { return x.date === d; })[0] || {}, when = kind === "when";
       return placeLoad().then(function () { var id = window.LSTBookPlace.idFor("", nt.title);
-        if (!id) { alert("This night’s place is not on the map yet."); return; }
-        sheet("timeline-explore.html?night=" + encodeURIComponent(id) + "&show=map", "Where did it happen?"); }, function () { alert("The map could not be opened. Check the connection."); }); }
+        if (!id) { alert(when ? "This night is not on the timeline yet." : "This night’s place is not on the map yet."); return; }
+        sheet("timeline-explore.html?night=" + encodeURIComponent(id) + (when ? "" : "&show=map"), when ? "When did it happen?" : "Where did it happen?"); }, function () { alert("The timeline could not be opened. Check the connection."); }); }
   }
   function color(i) { var h = have(DATE || tonight()), p = h.coloring && h.coloring[i]; if (!p) return;
     var th = document.documentElement.getAttribute("data-theme"); th = th === "dark" || th === "light" ? th : "navy";

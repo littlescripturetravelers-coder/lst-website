@@ -42,7 +42,7 @@ the account and into lantern/timeline-feed/ in this repo (its history).
 Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. The model is Claude, asked through the app's `research`
 function (lst-app supabase/functions/research), which holds the Claude key.
 """
-import json, os, re, sys, time, datetime, html, subprocess, urllib.request, urllib.error
+import json, os, re, sys, time, datetime, html, subprocess, urllib.request, urllib.error, urllib.parse
 
 JOB        = os.environ.get("JOB", "tech").strip()
 MODEL      = os.environ.get("TIMELINE_WATCH_MODEL", "gpt-4.1").strip()
@@ -162,9 +162,22 @@ class NoCredits(Exception):
 
 TEXT_RULES = ("Write in plain, warm words a child of eight could follow, and a parent would trust. No hype, no fear-mongering, "
               "no politics. Every note must rest on a real, credible, recent source (a study, a government or medical body, a "
-              "reputable news report) with a working URL. Never invent a source. If nothing credible and new was found, return empty lists. "
+              "reputable news report) with a working URL. Never a law firm's, lawyer's or advertiser's page, a shop or a press release selling something. Never invent a source. If nothing credible and new was found, return empty lists. "
               "Faith framing: this is for families who believe technology is given by Heavenly Father so His work can go forward, "
               "and that the same tool can bless or harm. Keep that frame gentle and never preachy.")
+
+# ── a trustworthy source (Levi, 7 Dec 2026, chosen from the morning list: "Clean up sources") ─────────────────
+# A law firm's page that collects clients for a lawsuit, an ad or a shop is not a source a parent should be sent to,
+# even when its facts are right: the note is left out and the model is asked for real reporting instead.
+POOR_HOST = re.compile(r"(law(firm|yer|yers|group|office|offices)?\b|attorney|injury|legal|lawsuit|claims?\b|settlement|"
+                       r"accident|sponsored|coupon|deals?\b|shop\b|store\b)", re.I)
+def poor_source(url, source=""):
+    try: host = urllib.parse.urlparse(url).hostname or ""
+    except Exception: return True
+    host = re.sub(r"^www\.", "", host.lower())
+    if not host: return True
+    if host.endswith((".gov", ".edu", ".int")) or (host.endswith(".org") and not POOR_HOST.search(host)): return False
+    return bool(POOR_HOST.search(host.replace(".", " ").replace("-", " ")) or re.search(r"\blaw (firm|group|office)\b|attorneys?\b|injury lawyers?", str(source or ""), re.I))
 
 def slug(s):
     s = re.sub(r"[^a-z0-9]+", "-", str(s or "").lower()).strip("-")
@@ -230,6 +243,7 @@ def run_tech(body):
         tid = str(n.get("tech", "")); it = next((x for x in items if x["id"] == tid), None)
         note = clean_str(n.get("note"), 500); url = clean_str(n.get("url"), 300); src = clean_str(n.get("source"), 120)
         if not it or not note or not re.match(r"^https?://", url): continue
+        if poor_source(url, src): print("  note refused, not a trustworthy source:", url[:90]); continue
         if any(x.get("url") == url or x.get("note") == note for x in it.get("learned", [])): continue
         it.setdefault("learned", []).append({"on": TODAY, "note": note, "source": src or "source", "url": url}); added_notes += 1
     for ni in [x for x in (ans.get("new_items") or []) if isinstance(x, dict)][:1]:
@@ -257,6 +271,7 @@ def run_tech(body):
         it = next((x for x in items if x["id"] == str(m.get("tech", ""))), None)
         url = clean_str(m.get("url"), 300); t = clean_str(m.get("t"), 90); on = clean_str(m.get("on"), 10)
         if not it or not t or not re.match(r"^https?://", url) or not re.match(r"^\d{4}-\d{2}-\d{2}$", on): continue
+        if poor_source(url, m.get("source")): print("  milestone refused, not a trustworthy source:", url[:90]); continue
         # the same news told by another paper, or filed under another technology, is the same milestone (30 Nov 2026:
         # New York's chatbot-toy ban came in four times)
         if any(x.get("url") == url or x.get("t") == t or same_event(x, {"t": t, "on": on}) for x in every_ms): continue
@@ -638,6 +653,55 @@ def run_tribes(body):
     print("tribes: %d written this run" % written)
     return written
 
+# ── a question for the family (Levi, 7 Dec 2026, chosen from the morning list: "family talk questions") ──────
+# Every Signs of the Times note carries one short question a parent can ask at dinner, from a gospel point of view.
+# One question serves both editions, so it says "God" or "Jesus" and nothing only Latter-day Saints teach, except on a
+# sign only the Latter-day Saint edition shows (temples, the Restoration, the gathering, Elijah), where it may.
+ASK_EDITION = ("On a sign marked LDS ONLY the question may use Latter-day Saint words (temples, Heavenly Father, the Restoration); on every "
+               "other sign it must suit Christian and Latter-day Saint families alike: say God or Jesus, nothing only one church teaches. ")
+def clean_ask(v):
+    q = clean_str(v, 160)
+    if not q or len(q) < 12: return ""
+    if not q.endswith("?"): q = q.rstrip(".!") + "?"
+    return q[0].upper() + q[1:]
+def same_report(a, b):
+    """The same report under two names: the same publisher's title words, or the same first numbers in the note."""
+    sa = re.sub(r"[^a-z ]", " ", str(a.get("source") or "").lower()); sb = re.sub(r"[^a-z ]", " ", str(b.get("source") or "").lower())
+    wa = {w for w in sa.split() if len(w) > 3}; wb = {w for w in sb.split() if len(w) > 3}
+    if wa and wb and len(wa & wb) >= max(3, int(0.6 * min(len(wa), len(wb)))):
+        na = re.findall(r"\d[\d,.]*", str(a.get("note") or "")); nb = re.findall(r"\d[\d,.]*", str(b.get("note") or ""))
+        return bool(na) and na[:2] == nb[:2]
+    return False
+
+def run_asks(body):
+    """Writes the family question for every Signs of the Times note that has none yet (run once by hand, job asks; the monthly
+    signs job writes it with each new note). No web search is needed: the note and its sign are given."""
+    todo = [(sg, n) for sg in body.get("signs", []) if isinstance(sg, dict) for n in (sg.get("now") or []) if isinstance(n, dict) and not n.get("ask")]
+    if not todo: print("asks: every note has its question"); return 0
+    instructions = ("You write for Little Scripture Travelers, a family scripture app for Christian and Latter-day Saint families with "
+                    "young children. " + TEXT_RULES)
+    added = 0
+    for i in range(0, len(todo), 20):
+        part = todo[i:i + 20]
+        listing = "\n".join("%d. Sign: %s (%s)%s. Note: %s" % (k, sg.get("t"), "; ".join(sg.get("refs") or []), " LDS ONLY" if sg.get("lds") else "", n.get("note"))
+                            for k, (sg, n) in enumerate(part))
+        prompt = ("For each numbered note below write ONE short question (under 20 words) a parent could ask the children at dinner about it, "
+                  "from a gospel point of view, hopeful and never frightening (how we can help, how Jesus would have us act, what it teaches us to do). "
+                  + ASK_EDITION + "Do not search the web.\n" + listing +
+                  "\n\nAnswer with JSON only: {\"asks\":[{\"n\":0,\"ask\":\"...\"}]}")
+        try:
+            ans = ask(instructions, prompt, searches=1)
+        except NoCredits: raise
+        except Exception as e:
+            print("asks: part skipped:", e); continue
+        for a in [x for x in (ans.get("asks") or []) if isinstance(x, dict)]:
+            try: k = int(a.get("n"))
+            except Exception: continue
+            q = clean_ask(a.get("ask"))
+            if 0 <= k < len(part) and q and not part[k][1].get("ask"): part[k][1]["ask"] = q; added += 1
+    print("asks: %d questions" % added)
+    return added
+
 # ── signs: the Signs of the Times, once a month ────────────────────────────
 def run_signs(body):
     """For each sign the scriptures name that can be seen in the world (watch), what has happened lately, calmly and
@@ -656,7 +720,7 @@ def run_signs(body):
     step = 1 if only else 5   # chosen signs are searched one at a time, so each gets the whole search
     for i in range(0, len(signs), step):
         batch = signs[i:i + step]
-        listing = "\n".join("- %s: %s (%s). Last note: %s" % (sg["id"], sg.get("t"), "; ".join(sg.get("refs") or []),
+        listing = "\n".join("- %s%s: %s (%s). Last note: %s" % (sg["id"], " (LDS ONLY)" if sg.get("lds") else "", sg.get("t"), "; ".join(sg.get("refs") or []),
                    max([n.get("on", "") for n in sg.get("now", [])] or ["none yet"])) for sg in batch)
         prompt = ("Today is %s. For each sign below, using web search, find what has happened or been measured in roughly the last 60 days "
             "that bears on it. A sign marked 'none yet' is a broad one (deceivers, love growing cold, hard times, knowledge increasing): for it give its "
@@ -664,7 +728,10 @@ def run_signs(body):
             "for example on online fraud, loneliness, kindness and giving, literacy, internet use or travel), stated as a measure, never as blame. "
             "At most 2 notes per sign, each 1-2 plain sentences, "
             "each with a real source and URL. If nothing credible and significant, give none for that sign.\n%s\n\n"
-            "Answer with JSON only: {\"notes\":[{\"sign\":\"id\",\"on\":\"YYYY-MM-DD\",\"note\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}]}") % (TODAY, listing)
+            "For each note also write ask: ONE short question (under 20 words) a parent could ask the children at dinner about it, from a "
+            "gospel point of view, hopeful and never frightening (how we can help, how Jesus would have us act, what it teaches us to do). "
+            + ASK_EDITION +
+            "Answer with JSON only: {\"notes\":[{\"sign\":\"id\",\"on\":\"YYYY-MM-DD\",\"note\":\"...\",\"source\":\"...\",\"url\":\"https://...\",\"ask\":\"...\"}]}") % (TODAY, listing)
         try:
             ans = ask(instructions, prompt, searches=8)
         except NoCredits:
@@ -675,10 +742,16 @@ def run_signs(body):
             sg = next((x for x in batch if x["id"] == str(n.get("sign", ""))), None)
             note = clean_str(n.get("note"), 500); url = scrub_url(clean_str(n.get("url"), 300))
             if not sg or not note or not re.match(r"^https?://", url): continue
+            if poor_source(url, n.get("source")): print("  sign note refused, not a trustworthy source:", url[:90]); continue
             have = sg.setdefault("now", [])
-            if any(x.get("url") == url or x.get("note") == note for x in have): continue
+            # one report is one note: not twice under one sign, and not again under another (7 Dec 2026: a WHO report sat on two)
+            every = [x for s2 in body.get("signs", []) if isinstance(s2, dict) for x in (s2.get("now") or [])]
+            if any(x.get("url") == url or x.get("note") == note or same_report(x, n) for x in every): continue
             on = clean_str(n.get("on"), 10)
-            have.append({"on": on if re.match(r"^\d{4}-\d{2}-\d{2}$", on) else TODAY, "note": note, "source": clean_str(n.get("source"), 120) or "source", "url": url, "added": TODAY})
+            item = {"on": on if re.match(r"^\d{4}-\d{2}-\d{2}$", on) else TODAY, "note": note, "source": clean_str(n.get("source"), 120) or "source", "url": url, "added": TODAY}
+            q = clean_ask(n.get("ask"))
+            if q: item["ask"] = q
+            have.append(item)
             have.sort(key=lambda x: x.get("on", ""), reverse=True); del have[6:]
             added += 1
     print("signs: %d notes" % added)
@@ -688,7 +761,7 @@ def run_signs(body):
 body = read_row()
 seeded = body.pop("_seed_merged", None) is not None
 try:
-    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else run_discoveries(body)
+    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else run_discoveries(body)
 except NoCredits as e:
     print("timeline-watch: STOPPED. " + str(e), file=sys.stderr)
     print("timeline-watch: STOPPED. " + str(e))

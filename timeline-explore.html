@@ -12581,7 +12581,7 @@ setTimeout(chFetch,1200);
 .tg-chips{display:flex;flex-wrap:wrap;gap:6px;}
 .tg-chip{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;border:1px solid rgba(34,211,238,.35);color:#22D3EE;background:rgba(34,211,238,.08);cursor:pointer;}
 .tg-chip.dim{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6);}
-.tg-note{border-top:1px solid rgba(255,255,255,.06);padding:7px 0;}
+.tg-note{border-top:1px solid rgba(255,255,255,.06);padding:7px 0;}.tg-ask{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,197,24,.12);border-left:3px solid #F5C518;font-size:13.5px;line-height:1.45}.tg-ask b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#F5C518;margin-bottom:2px}
 .tg-note b{display:block;font-size:9.5px;color:#22D3EE;letter-spacing:.6px;margin-bottom:2px;}
 .tg-note span{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.85);}
 .tg-note small{display:block;font-size:9.5px;color:rgba(255,255,255,.42);margin-top:2px;}
@@ -12703,7 +12703,7 @@ function signsHtml(){
       +"<div class='tg-sec tg-why'><div class='tg-lab' style='color:#F5C518'>What the scriptures say</div><div class='tg-p'>"+T(s.said)+"</div></div>"
       +"<div class='tg-sec'><div class='tg-lab'>What it means</div><div class='tg-p'>"+T(means)+"</div></div>"
       +(s.watch===false?"<div class='tg-sec tg-learn'><div class='tg-lab'>What is happening now</div><div class='tg-p'>This is still to come. No one can say when, and we do not guess.</div></div>"
-        :"<div class='tg-sec tg-learn'><div class='tg-lab'>What is happening now</div>"+tgNotes(notes.map(function(n){ return {on:n.on,note:chr&&typeof tlCleanText==="function"?tlCleanText(n.note||""):n.note,source:n.source,url:n.url}; }))+"</div>")
+        :"<div class='tg-sec tg-learn'><div class='tg-lab'>What is happening now</div>"+tgNotes(notes.map(function(n){ return {on:n.on,note:chr&&typeof tlCleanText==="function"?tlCleanText(n.note||""):n.note,source:n.source,url:n.url,ask:chr&&typeof tlCleanText==="function"?tlCleanText(n.ask||""):n.ask}; }))+"</div>")
       +"</div></div>"; };
   var grp=function(s){ return s.grp||(s.watch===false?"world":"now"); };
   var now=list.filter(function(s){ return grp(s)==="now"; }), am=list.filter(function(s){ return grp(s)==="america"; }), wo=list.filter(function(s){ return grp(s)==="world"; });
@@ -12775,7 +12775,7 @@ function tgList(arr,cls){ if(!Array.isArray(arr)||!arr.length) return ""; return
 function tgNotes(arr,withName){ if(!Array.isArray(arr)||!arr.length) return "<div class='tg-p' style='color:rgba(255,255,255,.5)'>Nothing new yet. This grows on its own.</div>";
   return arr.slice().sort(function(a,b){ return String(b.on||"").localeCompare(String(a.on||"")); }).map(function(n){
     var src=n.source?tgEsc(n.source):""; if(n.url&&/^https?:\/\//.test(String(n.url))) src="<a href='"+tgEsc(n.url)+"' target='_blank' rel='noopener'>"+(src||"source")+"</a>";
-    return "<div class='tg-note'><b>"+tgEsc(n.on||"")+(withName&&n.tech?" &#183; "+tgEsc(n.tech):"")+"</b><span>"+tgEsc(n.note||"")+"</span>"+(src?"<small>"+src+"</small>":"")+"</div>"; }).join(""); }
+    return "<div class='tg-note'><b>"+tgEsc(n.on||"")+(withName&&n.tech?" &#183; "+tgEsc(n.tech):"")+"</b><span>"+tgEsc(n.note||"")+"</span>"+(src?"<small>"+src+"</small>":"")+(n.ask?"<div class='tg-ask'><b>Talk about it</b>"+tgEsc(n.ask)+"</div>":"")+"</div>"; }).join(""); }
 function tgCard(it){
   var open=TG.open===it.id, names=function(ids){ return (ids||[]).map(function(id){ var b=tgById(id); return b?"<span class='tg-chip' onclick=\"tgJump('"+tgEsc(id)+"')\">"+tgEm(b.em)+" "+tgEsc(b.name)+"</span>":""; }).join(""); };
   var made=(TG.tech.items||[]).filter(function(o){ return (o.builtOn||[]).indexOf(it.id)>=0; }).map(function(o){ return o.id; });
