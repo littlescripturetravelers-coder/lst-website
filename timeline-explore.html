@@ -1754,6 +1754,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#5BD3DC">New This Week</b>
         <em>Everything the timeline learned in the last seven days, newest first, each with its source</em></span>
       <span class="sm-arr">&#8250;</span></div>
+    <div class="sm-item" onclick="smGo('road')">
+      <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
+      <span class="sm-txt"><b style="color:#F5C518">The Road to Bethlehem</b>
+        <em>From the first promises of a Savior to the night He was born, stop by stop, with each night's story</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('signs')">
       <span class="sm-ico" style="color:#A78BFA"><i data-lli=clock></i></span>
       <span class="sm-txt"><b style="color:#A78BFA">Signs of the Times</b>
@@ -2011,8 +2016,18 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
 <script src="data/society.js"></script>
 <script src="data/tribes.js"></script>
 <script src="data/atonement.js"></script>
-<script src="data/temples.js"></script>
-<script src="data/missions.js"></script>
+<script>
+/* THE CHRISTIAN EDITION OPENS LIGHTER (Levi, 8 Dec 2026, chosen from the morning list): the
+   temple and mission lists (about 780 KB) are for the Latter-day Saint lanes, which the
+   Christian edition never shows, so it does not load them. The edition is read the same way
+   as TL_ED below (?edition=, lst:edition, lst:faith, else Latter-day Saint). */
+(function(){
+  function n(v){ v=String(v||"").toLowerCase().trim(); return ["christian","nondenom","evangelical","baptist","methodist","catholic"].indexOf(v)>=0?"christian":(v==="lds"?"lds":""); }
+  var e=""; try{ e=n(new URLSearchParams(location.search).get("edition")); }catch(x){}
+  try{ e=e||n(localStorage.getItem("lst:edition"))||n(localStorage.getItem("lst:faith")); }catch(x){}
+  if(e!=="christian") document.write('<script src="data/temples.js"><\/script><script src="data/missions.js"><\/script>');
+})();
+</script>
 <script>
 /* ---------- Floating controls ----------
    The header rows are hidden, not deleted, and their contents are moved into the
@@ -5664,7 +5679,7 @@ function openGenMod(item,type){
   document.getElementById("dmod").classList.add("open");
 }
 
-function closeDmod(){document.getElementById("dmod").classList.remove("open");}
+function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ RD_BACK=false; openRoad(); }}
 
 // ── FAMOUS PEOPLE MODAL ─────────────────────────────────────
 function openFamousMod(fp){
@@ -12145,6 +12160,7 @@ function smGo(which){
       else if(which==="proph")  openProphTracker();
       else if(which==="signs")  openSigns();
       else if(which==="new")    openNewWeek();
+      else if(which==="road")   openRoad();
       else if(which==="quad")   openQuad();
       else if(which==="family") openFamilyHistory();
       else if(which==="systems") openSystems();
@@ -12274,6 +12290,7 @@ var CH={t:(window.LST_TEMPLES&&Array.isArray(window.LST_TEMPLES.items))?window.L
         m:(window.LST_MISSIONS&&Array.isArray(window.LST_MISSIONS.places))?window.LST_MISSIONS:{updated:"",places:[],areas:[],world:{},notListed:[],noMissionBased:[],changes:[]},
         tab:"temples",open:null,filter:"dedicated",q:""};
 (function(){
+  if(tlChristian()) return;   /* the Christian edition has no Latter-day Saint lanes */
   try{ var c=JSON.parse(localStorage.getItem("lst_church_feed")||"{}");
     if(c.t&&Array.isArray(c.t.items)&&String(c.t.updated||"")>String(CH.t.updated||"")) CH.t=c.t;
     if(c.m&&Array.isArray(c.m.places)&&String(c.m.updated||"")>String(CH.m.updated||"")) CH.m=c.m; }catch(e){}
@@ -12351,6 +12368,7 @@ function chEventButton(ev,body){
 
 /* ── the account's copy: a few bytes first, the whole row only when it is newer ── */
 function chFetch(){
+  if(tlChristian()) return;
   try{
     var ask=function(ids,cb){ slfRows(ids,cb); };
     var c=window.LST_CONFIG||{}, url=c.SUPABASE_URL, key=c.SUPABASE_ANON_KEY;
@@ -12751,6 +12769,61 @@ function nwOpen(go){ var k=String(go).split(":")[0], id=String(go).slice(k.lengt
   if(k==="tech"){ tgJump(id); return; }
   if(k==="find"){ openTechGuide("finds",id); return; }
   if(k==="sign"){ TG.tab="signs"; TG.open="sg-"+id; tgRender(); setTimeout(function(){ var el=document.getElementById("tg-sg-"+id); if(el) el.scrollIntoView({block:"start",behavior:"smooth"}); },60); } }
+/* THE ROAD TO BETHLEHEM (Levi, 8 Dec 2026, chosen from the morning list): a December walk on the timeline, from the
+   first promises of a Savior to the night He was born. Every stop is a night of our own books (December's We Have Waited
+   for Him, then the New Testament January book, Come and See!), so its words are the story's own; a promise shows the
+   verse that says it came true (KJV references only, nothing written for it) and, when the Prophecy Tracker holds that
+   prophecy, See it fulfilled. Read the story opens the night's card; closing it comes back here (RD_BACK). Nothing is
+   fetched, so it costs nothing and the timeline opens no slower. The Christian edition reads it in its own words. */
+var RD_BACK=false;
+var ROAD=[
+  {part:"The promises"},
+  {n:"b12-w4-n4",kept:"John 1:29",keptT:"John sees Jesus and says, Behold the Lamb of God."},
+  {n:"b12-w4-n1",kept:"Matthew 2:2",keptT:"The wise men say, We have seen his star."},
+  {n:"b12-w4-n2",kept:"Luke 1:32",keptT:"The angel tells Mary her Son will have the throne of His father David, the son of Jesse."},
+  {n:"b12-w4-n5",kept:"Matthew 4:16",keptT:"Matthew says the great light Isaiah saw had come in Jesus."},
+  {n:"b12-w4-n6",kept:"Luke 2:14",keptT:"The angels sing, on earth peace, good will toward men."},
+  {n:"b12-w1-n2",kept:"Matthew 2:5–6",keptT:"The scribes tell Herod the Christ is to be born in Bethlehem, as Micah wrote."},
+  {n:"b12-w3-n2",kept:"Luke 7:27",keptT:"Jesus says John the Baptist is the messenger Malachi promised."},
+  {part:"He came"},
+  {n:"b13-w1-n1"},{n:"b13-w1-n2"},
+  {n:"b13-w1-n7",kept:"Matthew 1:22–23",keptT:"Matthew says His birth fulfilled Isaiah: a virgin shall bring forth a son, Emmanuel."},
+  {n:"b13-w2-n1"},{n:"b13-w2-n2"},{n:"b13-w2-n3"},{n:"b13-w2-n4"},
+  {n:"b12-w4-n7"}
+];
+function roadNight(id){ var hit=null; try{ LST_BOOKS.forEach(function(bk){ (bk.nights||[]).forEach(function(n){ if(!hit&&nightId(bk,n)===id) hit={n:n,bk:bk}; }); }); }catch(e){} return hit; }
+function roadHtml(){
+  var chr=(typeof tlChristian==="function"&&tlChristian());
+  var T=function(x){ x=decodeT(String(x==null?"":x)); try{ if(chr&&typeof tlCleanText==="function") x=tlCleanText(x); }catch(e){} return tgEsc(x); };
+  var first=function(t){ var ss=String(t||"").match(/[^.!?]+[.!?]+["'’”]?/g)||[String(t||"")]; return ss.slice(0,2).join(" ").trim(); };
+  var h="<style>.rd-part{font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;color:#F5C518;margin:16px 2px 8px;letter-spacing:.3px}"
+    +".rd-stop{position:relative;margin:0 0 10px 14px;padding:12px 14px 12px 18px;border-radius:14px;background:var(--cardg,rgba(255,255,255,.05));box-shadow:0 2px 10px rgba(0,0,0,.25)}"
+    +".rd-stop:before{content:'';position:absolute;left:-14px;top:0;bottom:-10px;border-left:2px dashed rgba(245,197,24,.45)}"
+    +".rd-stop:after{content:'';position:absolute;left:-20px;top:16px;width:10px;height:10px;border-radius:50%;background:#F5C518;box-shadow:0 0 0 3px rgba(245,197,24,.2)}"
+    +".rd-k{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5)}"
+    +".rd-t{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;color:#fff;margin:2px 0}"
+    +".rd-r{font-size:12px;font-weight:700;color:#5BD3DC}.rd-p{font-size:13px;line-height:1.5;color:rgba(255,255,255,.8);margin:6px 0}"
+    +".rd-kept{font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.85);background:rgba(245,197,24,.08);border-left:3px solid #F5C518;border-radius:8px;padding:7px 10px;margin:6px 0}"
+    +".rd-kept b{color:#F5C518}.rd-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}"
+    +".rd-btn{font-family:Fredoka,sans-serif;font-weight:600;font-size:12.5px;padding:7px 12px;border-radius:99px;border:1px solid rgba(245,197,24,.55);background:rgba(245,197,24,.12);color:#F5C518;cursor:pointer}"
+    +".rd-btn.alt{border-color:rgba(91,211,220,.5);background:rgba(91,211,220,.1);color:#5BD3DC}</style>";
+  h+="<div class='tg-fresh'>"+ROAD.filter(function(x){ return x.n; }).length+" stops &#183; from our December book and the New Testament January book</div>";
+  ROAD.forEach(function(x){
+    if(x.part){ h+="<div class='rd-part'>"+tgEsc(x.part)+"</div>"; return; }
+    var hit=roadNight(x.n); if(!hit) return; var n=hit.n, bk=hit.bk;
+    var fp=[]; try{ fp=fpFor(decodeT(n.ref)); }catch(e){}
+    h+="<div class='rd-stop' id='rd-"+tgEsc(x.n)+"'><div class='rd-k'>"+T(bk.t)+" &#183; Week "+n.wk+", Night "+n.nt+"</div>"
+      +"<div class='rd-t'>"+T(n.t)+"</div><div class='rd-r'>"+T(n.ref)+"</div>"
+      +"<div class='rd-p'>"+T(first(n.de))+"</div>"
+      +(x.kept?"<div class='rd-kept'><b>It came true &#183; "+tgEsc(x.kept)+"</b><br>"+T(x.keptT)+"</div>":"")
+      +"<div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(x.n)+"')\">Read the story</button>"
+      +(fp.length?"<button type='button' class='rd-btn alt' onclick=\"fpOpen('"+tgEsc(fp[0].id)+"')\">See it fulfilled</button>":"")
+      +"</div></div>";
+  });
+  return h;
+}
+function roadStory(id){ var hit=roadNight(id); if(!hit) return; closeTechGuide(); RD_BACK=true; openStoryMod(hit.n,hit.bk); }
+function openRoad(){ TG.tab="road"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 function openNewWeek(){
   var go=function(){ TG.tab="new"; document.getElementById("tech-panel").classList.add("open"); tgRender(); signsFeed(); };
   if(SIGNS){ go(); return; }
@@ -12819,7 +12892,9 @@ function tgFindCard(it){
 function tgRender(){
   ["tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
-  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new");
+  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road");
+  if(TG.tab==="road"){ document.getElementById("tg-title").innerHTML="&#10022; The Road to Bethlehem"; document.getElementById("tg-intro").textContent="The promises of a Savior, then the nights they came true. Each stop has its story; tap Read the story.";
+    document.getElementById("tg-body").innerHTML=roadHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="new"){ document.getElementById("tg-title").innerHTML="&#10024; New This Week"; document.getElementById("tg-intro").textContent="Everything the timeline learned in the last seven days, newest first, each with its source. Tap one to open it.";
     document.getElementById("tg-body").innerHTML=newWeekHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(signs){ document.getElementById("tg-title").innerHTML="&#128336; Signs of the Times"; document.getElementById("tg-intro").textContent="The signs the scriptures name before Jesus Christ comes again, what is happening now, and the prophecies still to come. Ready, not afraid.";
