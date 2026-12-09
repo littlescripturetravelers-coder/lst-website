@@ -5,11 +5,19 @@ window.LST_APP_STORE = {
  "url": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173",
  "reviewsUrl": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173?see-all=reviews",
  "rating": 5.0,
- "count": 7,
+ "count": 8,
  "byCountry": {
-  "us": 7
+  "us": 8
  },
  "reviews": [
+  {
+   "stars": 5,
+   "title": "It is great!",
+   "text": "Little scripture traveler is awesome! My son loves to read the story each night and my daughter enjoys listening to the songs. It is a great resource to help young kids learn the gospel and come closer to Christ.",
+   "author": "Tanner Nakken",
+   "date": "2026-12-07",
+   "version": "1.0.7"
+  },
   {
    "stars": 5,
    "title": "Great scripture tool for parents and children",
@@ -43,5 +51,5 @@ window.LST_APP_STORE = {
    "version": "1.0.2"
   }
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-08"
 };
