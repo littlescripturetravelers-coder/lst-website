@@ -1,12 +1,14 @@
 # TONIGHT'S ANIMAL STORY (Levi, 23 Nov 2026): asks supabase/functions/night-tale (in lst-app) to write a night's animal
 # story and record it in Levi's voice. The nightly publisher does this by itself; this is for one night by hand
 # (a first try, or "write it again" with force). Spends a little Anthropic and ElevenLabs credit each time.
+# "Record again" (Levi, 9 Dec 2026: the storyteller performer) keeps the night's words and records them again, acted out.
 name: Animal story
 on:
   workflow_dispatch:
     inputs:
       date: { description: "Night (YYYY-MM-DD); empty = today in Denver", required: false, default: "" }
       force: { description: "Write and record it again even if it is there", type: boolean, default: false }
+      record_again: { description: "Keep the words; record them again (the storyteller performer)", type: boolean, default: false }
 jobs:
   tale:
     runs-on: ubuntu-latest
@@ -18,15 +20,20 @@ jobs:
           KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force }}
+          AGAIN: ${{ inputs.record_again }}
         run: |
           D="${DATE:-$(TZ=America/Denver date +%F)}"
           echo "night $D"
-          curl -sS -X POST "$SUPABASE_URL/functions/v1/night-tale" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
-            -d "{\"date\":\"$D\",\"force\":$FORCE}"; echo
+          Q="$SUPABASE_URL/rest/v1/night_tales?publish_date=eq.$D&select=status,title,animal,hero,score,chars,seconds,voice_model,updated_at,error"
+          BEFORE=$(curl -sS "$Q" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" | grep -o '"updated_at":"[^"]*"' || true)
+          if [ "$AGAIN" = "true" ]; then BODY="{\"date\":\"$D\",\"stage\":\"record\"}"; else BODY="{\"date\":\"$D\",\"force\":$FORCE}"; fi
+          curl -sS -X POST "$SUPABASE_URL/functions/v1/night-tale" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d "$BODY"; echo
           for i in $(seq 1 60); do
             sleep 10
-            R=$(curl -sS "$SUPABASE_URL/rest/v1/night_tales?publish_date=eq.$D&select=status,title,animal,hero,score,chars,seconds,error" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+            R=$(curl -sS "$Q" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
             echo "$R"
+            NOW=$(echo "$R" | grep -o '"updated_at":"[^"]*"' || true)
+            if [ "$AGAIN" = "true" ] && [ "$NOW" = "$BEFORE" ]; then continue; fi
             case "$R" in *'"ready"'*) echo "ready"; exit 0;; *'"failed"'*) echo "failed"; exit 1;; esac
           done
           echo "still not done after 10 minutes"; exit 1
