@@ -28,7 +28,7 @@
   "use strict";
   var LIVE = "https://app.littlescripturetravelers.com/";
   var PAGE = (document.body && document.body.getAttribute("data-lav")) || "";
-  var PAGES = { scriptures: "scriptures.html", study: "study.html", printables: "printables.html", people: "people.html", cards: "cards.html", resources: "lst-library.html" };
+  var PAGES = { scriptures: "scriptures.html", study: "study.html", printables: "printables.html", people: "people.html", cards: "cards.html", resources: "lst-library.html", parents: "parents.html", kids: "kids.html" };
 
   /* ---- where the app is. Always the live app, except a test may point it at a copy served on
      this machine (?app=http://localhost:PORT/). Nothing else is accepted, so a link can never
@@ -80,7 +80,7 @@
   window.faithId = function () { return isLds() ? "lds" : "nondenom"; };
 
   /* ---------------------------------------------------------- drawing */
-  var VIEW = { scriptures: "viewScriptures", study: "viewStudy", printables: "viewPrintables", people: "viewPeople", cards: "viewCards" }[PAGE];
+  var VIEW = { scriptures: "viewScriptures", study: "viewStudy", printables: "viewPrintables", people: "viewPeople", cards: "viewCards", parents: "viewParents" }[PAGE];
   var ready = false;
   function host() { return document.getElementById("scroll"); }
   /* words written for the phone that read wrongly in a browser */
@@ -252,6 +252,12 @@
      www/index.html): kept per chapter / per unit with the time it last changed, and whichever side
      changed it last wins, so the phone, the tablet and the website agree. */
   var PERSONAL = {
+    /* the reading plans each person made (the app's Reading Plans): read here only so the Parent Dashboard shows a plan made
+       for a child; whichever side changed them last wins, as in the app */
+    plans: {
+      get: function () { return { l: S.plans || [], mt: S.plansMt || 0 }; },
+      merge: function (r) { var rmt = (r && r.mt) || 0, lmt = S.plansMt || 0; if (rmt > lmt) { S.plans = Array.isArray(r.l) ? r.l : []; S.plansMt = rmt; return { changed: true, push: false }; } return { changed: false, push: false }; }
+    },
     scr_marks: {
       get: function () { return { m: S.scrMarks || {}, t: S.scrMarksT || {} }; },
       merge: function (r) {
@@ -421,6 +427,9 @@ function feelingPictureToRemember(html){
       window.lstPeopleRef = function (r) { location.href = "scriptures.html?ref=" + encodeURIComponent(r) + "&from=people.html"; };
       return script(APP + "data/people.js" + V).then(function () { return script(APP + "js/people.js" + V); });
     }
+    /* THE PARENT DASHBOARD (Levi, 8 Dec 2026): the app's own page (js/children.js); the children and their stars from the
+       family's account (lst_children), the reading plans each person made for a child from their own personal_data */
+    if (PAGE === "parents") { window.LST_APP_BASE = APP; personalPull("plans"); return script(APP + "js/children.js" + V); }
     if (PAGE === "printables") {
       /* the coloring books are offered with their month; Study & Tests gives the history tests */
       script(APP + "coloring/index.js" + V).then(function () { render(); }, function () {});
@@ -440,6 +449,7 @@ function feelingPictureToRemember(html){
     loadNights().then(function () { render(); });
     if (PAGE === "scriptures") { personalPull("scr_marks"); personalPull("scr_hearts"); }
     if (PAGE === "study" || PAGE === "printables") personalPull("study");
+    if (PAGE === "parents") { personalPull("plans"); if (window.LSTChildren) window.LSTChildren.list(true).then(function () { render(); }); }
   }
 
   /* A SCRIPTURE LINK OPENED HERE (Levi, 26 Oct 2026: "when I click on the links of the scriptures on the website I

@@ -27,6 +27,14 @@
   function wordsOf(list, title) { var w = (list || []).filter(function (x) { return x && x.word; }); if (w.length) return w; var seen = {};
     return String(title || "").replace(/[^A-Za-z'’ -]/g, " ").split(/\s+/).filter(function (x) { var l = x.toLowerCase(); if (x.length < 3 || STOPW.test(x) || seen[l]) return false; seen[l] = 1; return true; }).slice(0, 5).map(function (x) { return { word: x, kind: "story", say: "" }; }); }
   window.LSTKidsWords = { load: wordsLoad, of: wordsOf };
+  /* WHO IS LISTENING? STARS FOR EACH CHILD (Levi, 8 Dec 2026): the app's own js/children.js (the household's children, a star for
+     each thing a child does, badges, the gentle streak), loaded from the web app once the page opens */
+  var KL = null;
+  function kidsCore() { if (window.LSTChildren) return Promise.resolve(); if (KL) return KL;
+    window.LST_APP_BASE = APP;
+    KL = new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = APP + "js/children.js"; sc.onload = res; sc.onerror = function () { KL = null; rej(); }; document.head.appendChild(sc); });
+    KL.then(function () { window.LSTChildren.onChange = draw; draw(); }, function () {}); return KL; }
+  function kidStar(kind, ref, d) { try { if (window.LSTChildren) window.LSTChildren.star(kind, ref, d); } catch (e) {} }
   var PL = null;
   function placeLoad() { if (window.LSTBookPlace && window.LST_LIBRARY) return Promise.resolve(); if (PL) return PL;
     var one = function (src) { return new Promise(function (res, rej) { var sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }); };
@@ -93,6 +101,7 @@
       '<div class="kd-head"><div><div class="kd-kick">' + (L ? "Kids &middot; locked" : "For the kids") + '</div><h1 class="kd-h1">' + (d === tonight() ? "Tonight" : "That night") + "</h1></div>" +
         (L ? '<button type="button" class="kd-lockbtn on" id="kd-unlock">' + li("lock") + " Grown-ups</button>" : '<button type="button" class="kd-lockbtn" id="kd-lock">' + li("lock") + " Lock for my child</button>") + "</div>" +
       '<div class="kd-night">' + (pic ? '<img src="' + pic + '" alt="">' : "") + "<div><b>" + esc(n.title || "Tonight’s story") + "</b><small>" + esc(nice(d)) + (n.scripture ? " &middot; " + esc(n.scripture) : "") + "</small></div></div>" +
+      (window.LSTChildren ? window.LSTChildren.whoHtml({ locked: L }) : (kidsCore(), "")) +
       (NIGHTS.length > 1 ? '<div class="kd-days">' + days + "</div>" : "") + pages +
       '<div class="kd-grid">' + tiles + "</div>" +
       (L ? "" : '<h2 class="kd-h2">For grown-ups: print</h2><div class="kd-print">' +
@@ -103,7 +112,8 @@
         (h.coloring ? '<button type="button" class="kd-pbtn" data-print="coloring">Print the coloring pages</button>' : "") +
         (h.words && h.words.length ? '<button type="button" class="kd-pbtn" data-print="words">Print the words</button>' : "") +
         (h.chart ? '<button type="button" class="kd-pbtn" data-act="chart">Print the story chart</button>' : "") +
-        (h.cards ? '<button type="button" class="kd-pbtn" data-print="cards">Print the whole month&rsquo;s character cards</button>' : "") + "</div>") +
+        (h.cards ? '<button type="button" class="kd-pbtn" data-print="cards">Print the whole month&rsquo;s character cards</button>' : "") + "</div>" +
+        '<a class="kd-pbtn" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="parents.html">Parent Dashboard: stars, badges and progress</a>') +
       (L ? '<p class="kd-note">Locked: only a grown-up can unlock it, with the code. A web browser itself can still be closed; in the app the lock also uses your face or fingerprint.</p>'
          : '<p class="kd-note">Tap <b>Lock for my child</b> to keep your child on this page. Only a grown-up can unlock it, with your code.</p>') + "</div>";
   }
@@ -124,6 +134,8 @@
   function closeSheet() { var s = document.getElementById("kd-sheet"); if (!s) return; s.classList.remove("on"); document.getElementById("kd-frame").src = "about:blank"; document.body.style.overflow = ""; }
   function act(kind) {
     var d = DATE || tonight(), h = have(d), q = "?date=" + encodeURIComponent(d);
+    if (kind !== "coloring") kidStar(kind, d, d);
+    if (kind === "words") window.onLSTWordSpelled = function (w) { kidStar("spell", d + "#" + String(w).toLowerCase(), d); };
     if (kind === "story") return sheet("story.html" + q, "The Story");
     if (kind === "song") return sheet("lullaby.html" + q, "The Song");
     if (kind === "lullaby") return sheet("lullaby.html?which=lantern", "The Lantern Lullaby");
@@ -141,6 +153,7 @@
         sheet("timeline-explore.html?night=" + encodeURIComponent(id) + (when ? "" : "&show=map"), when ? "When did it happen?" : "Where did it happen?"); }, function () { alert("The timeline could not be opened. Check the connection."); }); }
   }
   function color(i) { var h = have(DATE || tonight()), p = h.coloring && h.coloring[i]; if (!p) return;
+    kidStar("coloring", (DATE || tonight()) + "#" + i, DATE || tonight());
     var th = document.documentElement.getAttribute("data-theme"); th = th === "dark" || th === "light" ? th : "navy";
     sheet(APP + "coloring.html?img=" + encodeURIComponent(p.url) + "&title=" + encodeURIComponent(p.title || "Coloring page") + "&theme=" + th + "&top=0", p.title || "Coloring"); }
 
