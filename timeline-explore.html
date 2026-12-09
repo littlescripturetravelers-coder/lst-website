@@ -2405,6 +2405,8 @@ function tonightMapIfAsked(){
   try{ if(new URLSearchParams(location.search).get("show")!=="map"||!TONIGHT_ID) return;
     LST_BOOKS.forEach(function(bk){ bk.nights.forEach(function(n){ if(nightId(bk,n)===TONIGHT_ID){ var w=slWhere({night:n,book:bk}); if(w) openMapFor(w); } }); }); }catch(e){ console.log("tonight map",e); }
 }
+/* the view is still where the fly to tonight left it: nobody has moved it since */
+function tlStillAtTonight(){ var a=window._tonightAt; return !!(a && tx===a[0] && ty===a[1] && sc===a[2]); }
 function goTonight(instant){
   if(!TONIGHT||!TONIGHT.cluster) return;
   var st=document.getElementById("stage"); var cl=TONIGHT.cluster;
@@ -5142,7 +5144,10 @@ function buildTL(){
         /* the first time tonight's story is drawn, the view flies to it */
         if(!window._flewTonight){ window._flewTonight=true; setTimeout(function(){ goTonight(true); },0); tonightMapIfAsked(); }
         /* drawn again when newer data arrives and lanes above grow: while the view is still where the fly-in left it, fly again (app watch, 22 Nov 2026) */
-        else if(window._tonightAt && tx===window._tonightAt[0] && ty===window._tonightAt[1] && sc===window._tonightAt[2]) setTimeout(goTonight,0);
+        else if(tlStillAtTonight()) setTimeout(function(){ if(tlStillAtTonight()) goTonight(); },0);
+        /* asked again when the fly is due: a reset (⊞, ↻) or a move made between the redraw and the fly
+           keeps its view (app watch, 9 Dec 2026: the account's data arrived as the view was reset to the
+           Atonement, and the late fly took it back to tonight) */
         /* the open box: tonight's story, named, sitting right over its marker */
         var box=document.createElement("div"); box.className="tonight-box";
         box.innerHTML="<div class='k'>&#10022; TONIGHT'S STORY</div><div class='t'></div><div class='s'>Tap to open it</div>";
