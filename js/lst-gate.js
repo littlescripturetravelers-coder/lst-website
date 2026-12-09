@@ -28,6 +28,11 @@
   var shown = false;      /* the box is on screen right now */
   var done = false;       /* already shown once on this page this session */
   var cfg = {};
+  /* THE FREE SCRIPTURES (Levi, 9 Dec 2026): a page armed with { free: true } (scriptures.html) is open to every signed-in
+     person; a visitor is invited to make a free account (openFreeSignup in js/lst-signup.js), and a paid tool inside it
+     calls LSTGate.upsell(what) for the free-week invitation (window.SCR_UPSELL, js/lst-app-pages.js). */
+  var offerPaid = false;
+  function freeInvite() { return cfg.free && !offerPaid; }
 
   function auth() { return window.LSTAuth; }
 
@@ -66,13 +71,13 @@
     veil.innerHTML =
       '<div class="lg-box">' +
         '<button type="button" class="lg-x" id="lg-x" aria-label="Close">&times;</button>' +
-        '<span class="lg-eyebrow">Your first 7 days are free</span>' +
+        '<span class="lg-eyebrow">' + (freeInvite() ? "Free with an account" : "Your first 7 days are free") + '</span>' +
         "<h2>" + (cfg.title ? esc(cfg.title) : "Keep going &mdash; the first week is free") + "</h2>" +
         "<p>" + (cfg.blurb ||
           "Little Scripture Travelers sends one short scripture story every night, " +
           "written for ages 3&ndash;8. Start tonight; you are not charged for seven days.") + "</p>" +
         (lines ? '<ul class="lg-list">' + lines + "</ul>" : "") +
-        '<a class="lg-cta" href="subscribe.html#plans" id="lg-go">' + (window.LST_FREE_FOR_NOW ? "Create a free account" : "Start the free week") + '</a>' +
+        '<a class="lg-cta" href="subscribe.html#plans" id="lg-go">' + (window.LST_FREE_FOR_NOW || freeInvite() ? "Create a free account" : "Start the free week") + '</a>' +
         (auth() && auth().giftFormHtml ? auth().giftFormHtml("lg-gift") : "") +
         '<p class="lg-fine">Cancel any time in two clicks &mdash; ' +
           '<a href="cancel.html" style="color:var(--ink-62);">here is how</a>.<br>' +
@@ -94,7 +99,7 @@
     shown = true; done = true; armed = false;
     rememberShown();
 
-    var veil = build();
+    var veil = build(); veil.__free = freeInvite();   /* which invitation this box is, fixed when it is drawn */
     document.body.appendChild(veil);
     document.documentElement.style.overflow = "hidden";
 
@@ -103,6 +108,7 @@
       /* Straight into the signup popup, so the email typed there is carried
          into Payhip. That link is what matches a payment to a Mailchimp
          subscriber, and it must never be bypassed. */
+      if (veil.__free && typeof window.openFreeSignup === "function") { e.preventDefault(); close(); window.openFreeSignup(); return; }
       if (typeof window.openTrialSignup === "function") {
         e.preventDefault();
         close();
@@ -169,6 +175,7 @@
       /* THE PAYWALL FOR ACCOUNTS THAT HAVE NOT SUBSCRIBED (Levi, 24 Nov 2026): signed in but not paying, it comes up
          at once, with the gift-code box, every time the page opens. A visitor who is not signed in still gets the
          invitation once, when they try to use the page. */
+      if (cfg.free && a && a.signedIn && a.signedIn()) { armed = false; listen(false); return; }
       if (a && a.signedIn && a.signedIn()) { armed = false; listen(false); show(true); return; }
       if (seen) { done = true; return; }
       if (!armed) { armed = true; listen(true); }
@@ -185,5 +192,14 @@
     }
   }
 
-  window.LSTGate = { arm: arm, show: show, close: close, paying: paying };
+  function upsell(what) {
+    if (paying()) return;
+    var keep = cfg; offerPaid = true;
+    cfg = { title: (what || "This") + " comes with The Lantern",
+      blurb: "Reading, listening, marking and notes in the scriptures are free. The Lantern adds everything else for your whole family, on the website and in the app.",
+      lines: ["Tags, the study guide for every chapter, and each verse\u2019s Hebrew and Greek words", "A new scripture story, song and lullaby every night",
+        "The Morning Lantern study for parents, the Kids page and Family Stories", "The World Timeline, Study & Tests, Printables and more"] };
+    close(); show(true); cfg = keep; offerPaid = false;
+  }
+  window.LSTGate = { arm: arm, show: show, close: close, paying: paying, upsell: upsell };
 })();

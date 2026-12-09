@@ -149,10 +149,28 @@
   };
 
   // Returns false to cancel the fallback <a href> (Payhip) when the popup opens.
+  /* THE FREE SCRIPTURES (Levi, 9 Dec 2026: "the scriptures in the app available to all and free for all"; chosen: a free
+     account, email only): openFreeSignup() is the same box with no plans and no card; the account is made and the
+     family goes to the Scriptures. */
+  var freeMode = false;
+  function freeLook(on) {
+    var pl = el("ts-plans"), cd = el("ts-code"), t = el("ts-terms"), b = el("ts-submit");
+    if (pl) pl.style.display = on || FREE_FOR_NOW ? "none" : "flex";
+    if (cd) cd.style.display = on ? "none" : "";
+    if (on && t) t.innerHTML = '<b style="color:var(--ink);">Free, no card.</b> Read and listen to the scriptures, mark them and write notes, on the website and in the app. Tags, the study guides, the Hebrew and Greek words and everything else in The Lantern can be added any time with a free week.';
+    if (b) b.innerHTML = on ? "Create my free account &rarr;" : (FREE_FOR_NOW ? "Create my account &rarr;" : "Continue to secure checkout &rarr;");
+  }
+  window.openFreeSignup = function () {
+    if (!sb) { if (window.LSTAuth && LSTAuth.openSignIn) LSTAuth.openSignIn(); return false; }
+    injectModal(); freeMode = true; setTrialPlan("monthly"); freeLook(true);
+    el("ts-err").textContent = ""; el("trial-modal").style.display = "flex";
+    setTimeout(function () { var n = el("ts-name"); if (n) n.focus(); }, 60);
+    return false;
+  };
   window.openTrialSignup = function (p) {
     if (!sb) return true; // library failed to load -> let the link go straight to Payhip
-    injectModal();
-    setTrialPlan(p || "annual");
+    injectModal(); freeMode = false;
+    setTrialPlan(p || "annual"); freeLook(false);
     el("ts-err").textContent = "";
     el("trial-modal").style.display = "flex";
     setTimeout(function () { var n = el("ts-name"); if (n) n.focus(); }, 60);
@@ -200,13 +218,13 @@
         if (uid) await sb.from("profiles").upsert({ id: uid, faith: faith });
       } catch (e) {}
     }
-    if (FREE_FOR_NOW) {
+    if (FREE_FOR_NOW || freeMode) {
       /* No checkout. A confirmed account goes straight in; one that must confirm
          its email is told so, and read.html signs it in when it comes back. */
       var session = res && res.data && res.data.session;
       err.style.color = "var(--gold-ink)";
       err.textContent = session ? "Your account is ready. Opening The Lantern\u2026" : "Your account is created. Check your email to confirm it, then sign in.";
-      if (session) setTimeout(function () { window.location.href = "read.html"; }, 700);
+      if (session) setTimeout(function () { window.location.href = freeMode ? "scriptures.html" : "read.html"; }, 700);
       else if (btn) { btn.disabled = false; btn.textContent = "Sign in"; btn.onclick = function () { closeTrialSignup(); if (window.LSTAuth && LSTAuth.openSignIn) LSTAuth.openSignIn(); else window.location.href = "read.html"; }; }
       return;
     }

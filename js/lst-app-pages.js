@@ -383,6 +383,13 @@ function feelingPictureToRemember(html){
      Lantern (this family's edition), and the answers kept under that night's date in the family's stories, the same row the
      Lantern's answers join, so an answer given here or on tonight.html shows in both */
   /* THE VERSE'S JOURNAL BUTTON (Levi, 6 Dec 2026): a new journal entry on journal.html that starts with the verse */
+  /* THE FREE SCRIPTURES (Levi, 9 Dec 2026): the page reads free for every signed-in person; the app's js/scriptures.js asks
+     SCR_PAID() before a paid tool (tags, study guide, Hebrew/Greek, Meaning, Teachings, Picture, Journal ...) and
+     SCR_UPSELL() shows the free-week invitation (js/lst-gate.js). */
+  if (PAGE === "scriptures") {
+    window.SCR_PAID = function () { try { return !!(window.LSTGate && LSTGate.paying()); } catch (e) { return false; } };
+    window.SCR_UPSELL = function (what) { if (window.LSTGate && LSTGate.upsell) LSTGate.upsell(what); };
+  }
   if (PAGE === "scriptures") window.SCR_JOURNAL = function (q) { location.href = "journal.html?quote=" + encodeURIComponent(q); };
   if (PAGE === "scriptures") window.SCR_HEART = {
     load: function (date) {
