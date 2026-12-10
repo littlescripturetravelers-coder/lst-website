@@ -11287,6 +11287,7 @@ function slFindHtml(it){
   if(f.scripture) h+=slSec("sl-teal","The scriptures it touches",slP(f.scripture));
   if(f.loc||f.date||f.added) h+=slSec("","Where and when",slP([f.loc,f.date].filter(Boolean).join(" &#183; ").replace(/&amp;#183;/g,"&#183;"))+(f.added?"<p class='sl-dim'>Added to the list "+slfEsc(f.added)+"</p>":""));
   if(f.forkids) h+=slSec("sl-green","For a child","<p class='sl-quote'>"+slfEsc(f.forkids)+"</p>");
+  if(f.ask) h+="<div class='tg-ask'><b>Talk about it</b>"+slfEsc(f.ask)+"</div>";
   var srcs=Array.isArray(f.sources)?f.sources.slice():[]; if(!srcs.length&&f.url) srcs.push({name:f.source||"source",url:f.url});
   var sh=""; srcs.forEach(function(s){ if(!s) return; var u=slfUrl(s.url); sh+=u?"<a class='sl-src-l' href='"+slfEsc(u)+"' target='_blank' rel='noopener'>&#128279; "+slfEsc(s.name||u)+"</a>":(s.name?"<div class='sl-src-n'>"+slfEsc(s.name)+"</div>":""); });
   if(sh) h+="<div class='sl-src'><div class='sl-src-t'>Sources: open and read them</div>"+sh+"</div>";
@@ -12889,6 +12890,7 @@ function tgFindCard(it){
     +"<div class='tg-sec'><div class='tg-lab'>What was found</div><div class='tg-p'>"+tgEsc(it.de||"")+"</div></div>"
     +(it.gospel?"<div class='tg-sec tg-why'><div class='tg-lab' style='color:#F5C518'>&#10022; Why it matters</div><div class='tg-p'>"+tgEsc(it.gospel)+"</div></div>":"")
     +(it.forkids?"<div class='tg-sec tg-kids'><div class='tg-lab'>For a child</div><div class='tg-p'>"+tgEsc(it.forkids)+"</div></div>":"")
+    +(it.ask?"<div class='tg-ask'><b>Talk about it</b>"+tgEsc(it.ask)+"</div>":"")
     +(src?"<div class='tg-sec'><div class='tg-lab' style='color:#22D3EE'>Source</div><div class='tg-p'>"+src+"</div></div>":"")
     +(it.lat!=null?"<button class='tg-btn tg-see' onclick=\"tgSee('finds','"+tgEsc(it.id)+"')\"><i data-lli=pin></i> See where this happened</button>":"")
     +"<button class='tg-btn' onclick=\"tgToTimeline('find-"+tgEsc(it.id)+"')\"><i data-lli=map></i> Find it on the timeline</button>"

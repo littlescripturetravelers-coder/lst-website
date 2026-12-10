@@ -51,7 +51,7 @@ SB_KEY     = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 OA_KEY     = os.environ.get("OPENAI_API_KEY", "").strip()
 HERE       = os.path.dirname(os.path.abspath(__file__))
 FEED_DIR   = os.path.join(HERE, "timeline-feed")
-ROW        = {"tech": "tech", "deep": "tech", "signs": "signs", "asks": "signs", "discoveries": "discoveries", "studies": "studies", "regions": "regions", "tribes": "tribes"}[JOB]
+ROW        = {"tech": "tech", "deep": "tech", "signs": "signs", "asks": "signs", "discoveries": "discoveries", "findasks": "discoveries", "studies": "studies", "regions": "regions", "tribes": "tribes"}[JOB]
 REGIONS_FILE = os.path.join(HERE, "..", "data", "regions.js")
 TRIBES_FILE  = os.path.join(HERE, "..", "data", "tribes.js")
 TRIBES_PER   = int(os.environ.get("TRIBES_PER_RUN") or "10")
@@ -354,7 +354,8 @@ def run_discoveries(body):
               "the Bible, the Book of Mormon, or the life of Jesus Christ. At most 8. For each give: id (short slug), t (title, plain), y (the year "
               "the thing itself dates from, as a number, negative for BC), date (text like 'c. 700 BC'), loc, lat, lng, em (one emoji as an HTML "
               "numeric entity), conf (confirmed | believed | debated), de (what was found, 2-3 sentences), gospel (why it matters for faith, 1-2 "
-              "sentences, gentle), forkids (one sentence a child could follow), source (name), url (https://...). "
+              "sentences, gentle), forkids (one sentence a child could follow), ask (ONE short question, under 20 words, a parent could ask the "
+              "children at dinner about it, from a gospel point of view, hopeful and wondering; " + FIND_EDITION + "), source (name), url (https://...). "
               "Answer with JSON only: {\"items\":[...]}") % (TODAY, known)
     ans = ask(instructions, prompt)
     added = 0; urls = {it.get("url") for it in items}; ids = {it.get("id") for it in items}
@@ -369,8 +370,41 @@ def run_discoveries(body):
                       "em": d.get("em") if re.match(r"^&#\d{2,7};$", str(d.get("em") or "")) else "&#127963;",
                       "conf": conf, "de": clean_str(d.get("de"), 600), "gospel": clean_str(d.get("gospel"), 400), "forkids": clean_str(d.get("forkids"), 200),
                       "source": clean_str(d.get("source"), 120) or "source", "url": url, "added": TODAY})
+        q = clean_ask(d.get("ask"))
+        if q: items[-1]["ask"] = q
         urls.add(url); ids.add(did); added += 1
     print("discoveries: %d new" % added)
+    return added + find_asks(items)
+
+# A family question on every discovery (Levi, 10 Dec 2026, chosen from the morning list: "Talk about it on discoveries"),
+# as the Signs of the Times notes have. Both editions see every discovery, so one question suits both.
+FIND_EDITION = ("it must suit Christian and Latter-day Saint families alike: say God or Jesus, nothing only one church teaches")
+def find_asks(items):
+    """Writes the question for every discovery that has none yet (no web search: the find is given)."""
+    todo = [it for it in items if isinstance(it, dict) and not it.get("ask")]
+    if not todo: return 0
+    instructions = ("You write for Little Scripture Travelers, a family scripture app for Christian and Latter-day Saint families with "
+                    "young children. " + TEXT_RULES)
+    added = 0
+    for i in range(0, len(todo), 20):
+        part = todo[i:i + 20]
+        listing = "\n".join("%d. %s (%s). Found: %s Why it matters: %s" % (k, it.get("t"), it.get("date") or "", it.get("de"), it.get("gospel") or "")
+                            for k, it in enumerate(part))
+        prompt = ("For each numbered discovery below write ONE short question (under 20 words) a parent could ask the children at dinner about it, "
+                  "from a gospel point of view, hopeful and wondering (what it shows about the people of the scriptures, how God kept His word, "
+                  "what we can learn or do). Never claim more than the find shows. " + FIND_EDITION + ". Do not search the web.\n" + listing +
+                  "\n\nAnswer with JSON only: {\"asks\":[{\"n\":0,\"ask\":\"...\"}]}")
+        try:
+            ans = ask(instructions, prompt, searches=1)
+        except NoCredits: raise
+        except Exception as e:
+            print("find asks: part skipped:", e); continue
+        for a in [x for x in (ans.get("asks") or []) if isinstance(x, dict)]:
+            try: k = int(a.get("n"))
+            except Exception: continue
+            q = clean_ask(a.get("ask"))
+            if 0 <= k < len(part) and q and not part[k].get("ask"): part[k]["ask"] = q; added += 1
+    print("find asks: %d questions" % added)
     return added
 
 # ── studies ─────────────────────────────────────────────────────────────────
@@ -761,7 +795,7 @@ def run_signs(body):
 body = read_row()
 seeded = body.pop("_seed_merged", None) is not None
 try:
-    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else run_discoveries(body)
+    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else find_asks(body.get("items", [])) if JOB == "findasks" else run_discoveries(body)
 except NoCredits as e:
     print("timeline-watch: STOPPED. " + str(e), file=sys.stderr)
     print("timeline-watch: STOPPED. " + str(e))
