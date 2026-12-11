@@ -243,6 +243,32 @@
       });
     },
 
+    /* EDIT AND DELETE ONE ANSWER (Levi, 10 Dec 2026, from the Scriptures' heart panel): the answer at `i` in one of this
+       person's rows is changed (its words `a` and, when formatted, clean html `h`) or taken out; a row left with nothing in it
+       goes. */
+    editAnswer: function (rowId, i, text, html) {
+      if (!ready()) return Promise.reject(new Error("not signed in"));
+      return sb().from("family_stories").select("id,user_id,answers").eq("id", rowId).maybeSingle().then(function (res) {
+        var r = res && res.data; if (!r || r.user_id !== uid()) throw new Error("not found");
+        var ans = Array.isArray(r.answers) ? r.answers.slice() : []; if (!ans[i]) throw new Error("not found");
+        var x = Object.assign({}, ans[i], { a: text, edited: new Date().toISOString() }); if (html) x.h = html; else delete x.h; ans[i] = x;
+        return sb().from("family_stories").update({ answers: ans, updated_at: new Date().toISOString() }).eq("id", rowId)
+          .then(function (u) { if (u && u.error) throw new Error(u.error.message); return true; });
+      });
+    },
+    removeAnswer: function (rowId, i) {
+      if (!ready()) return Promise.reject(new Error("not signed in"));
+      return sb().from("family_stories").select("id,user_id,answers,custom,body").eq("id", rowId).maybeSingle().then(function (res) {
+        var r = res && res.data; if (!r || r.user_id !== uid()) throw new Error("not found");
+        var ans = Array.isArray(r.answers) ? r.answers.slice() : []; if (!ans[i]) throw new Error("not found"); ans.splice(i, 1);
+        var left = ans.filter(function (x) { return x && String(x.a || "").trim(); });
+        var q = (!left.length && !(r.custom || []).length && !String(r.body || "").trim())
+          ? sb().from("family_stories").delete().eq("id", rowId)
+          : sb().from("family_stories").update({ answers: ans, updated_at: new Date().toISOString() }).eq("id", rowId);
+        return q.then(function (u) { if (u && u.error) throw new Error(u.error.message); return true; });
+      });
+    },
+
     /* Everything already written for one night, so a panel can open showing
        what was said last time rather than an empty box. */
     answersFor: function (night) {

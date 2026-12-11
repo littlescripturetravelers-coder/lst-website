@@ -400,12 +400,15 @@ function feelingPictureToRemember(html){
         try { var doc = new DOMParser().parseFromString(html, "text/html"), card = doc.querySelector(".card-gold.pinned-card");
           if (card) { var tt = card.querySelector(".card-title"); out.title = tt ? tt.textContent.trim() : "";
             card.querySelectorAll(".heart-q, .atonement-q").forEach(function (q) { out.questions.push({ q: q.textContent.replace(/\s+/g, " ").trim(), atone: q.classList.contains("atonement-q"), spark: q.getAttribute("data-spark") || "" }); }); } } catch (e) {}
-        (a[1] || []).forEach(function (r) { (r.answers || []).forEach(function (x) { if (x && x.a) out.answers.push({ q: x.q || "", a: String(x.a), at: x.at || "", who: x.who || "" }); }); });
+        (a[1] || []).forEach(function (r) { (r.answers || []).forEach(function (x, i) { if (x && x.a) out.answers.push({ id: r.id + ":" + i, q: x.q || "", a: String(x.a), h: x.h || "", at: x.at || "", who: x.who || "", edited: !!x.edited }); }); });
         return out; });
     },
     save: function (date, q, a, h) {
       return window.LSTData.familyStories.saveAnswer({ date: date, id: "night:" + date, title: (h && h.story) || "" }, q, a, {});
-    }
+    },
+    /* Edit and Delete under each answer (Levi, 10 Dec 2026): the id is "<row>:<n>" */
+    update: function (date, id, a, html) { var k = String(id), j = k.lastIndexOf(":"); return window.LSTData.familyStories.editAnswer(k.slice(0, j), +k.slice(j + 1), a, html); },
+    remove: function (date, id) { var k = String(id), j = k.lastIndexOf(":"); return window.LSTData.familyStories.removeAnswer(k.slice(0, j), +k.slice(j + 1)); }
   };
   function loadModule() {
     if (PAGE === "scriptures") return script(APP + "js/scriptures.js" + V);
