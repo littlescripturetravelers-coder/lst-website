@@ -1754,6 +1754,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#5BD3DC">New This Week</b>
         <em>Everything the timeline learned in the last seven days, newest first, each with its source</em></span>
       <span class="sm-arr">&#8250;</span></div>
+    <div class="sm-item" onclick="smGo('walk')">
+      <span class="sm-ico" style="color:#5BD3DC"><i data-lli=pin></i></span>
+      <span class="sm-txt"><b style="color:#5BD3DC">Walk with Jesus</b>
+        <em>The New Testament nights place by place on the map, from Jerusalem to the Sea of Galilee, with each night's story</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('road')">
       <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
       <span class="sm-txt"><b style="color:#F5C518">The Road to Bethlehem</b>
@@ -5684,7 +5689,7 @@ function openGenMod(item,type){
   document.getElementById("dmod").classList.add("open");
 }
 
-function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ RD_BACK=false; openRoad(); }}
+function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else openRoad(); }}
 
 // ── FAMOUS PEOPLE MODAL ─────────────────────────────────────
 function openFamousMod(fp){
@@ -12167,6 +12172,7 @@ function smGo(which){
       else if(which==="signs")  openSigns();
       else if(which==="new")    openNewWeek();
       else if(which==="road")   openRoad();
+      else if(which==="walk")   openWalk();
       else if(which==="quad")   openQuad();
       else if(which==="family") openFamilyHistory();
       else if(which==="systems") openSystems();
@@ -12828,7 +12834,34 @@ function roadHtml(){
   });
   return h;
 }
-function roadStory(id){ var hit=roadNight(id); if(!hit) return; closeTechGuide(); RD_BACK=true; openStoryMod(hit.n,hit.bk); }
+function roadStory(id,back){ var hit=roadNight(id); if(!hit) return; closeTechGuide(); RD_BACK=back||"road"; openStoryMod(hit.n,hit.bk); }
+/* WALK WITH JESUS (Levi, 11 Dec 2026, chosen from the morning list: "Walk with Jesus map tour"): the New Testament January
+   book (Come and See!, its nights from 31 Dec 2026) as a walk from place to place: each stop is a place the nights happened, in
+   the book's order, with its nights (the story's own first words, Read the story) and See it on the map, which opens the map
+   on that place (slWhere, openMapFor). Read from the book itself (LST_NT_JAN), so a night added is a stop by itself; nothing is
+   fetched or written, so it costs nothing. Closing a story comes back here (RD_BACK "walk"). */
+function walkStops(){ var bk=null; try{ bk=LST_NT_JAN; }catch(e){} if(!bk) return {bk:null,stops:[]};
+  var stops=[]; (bk.nights||[]).forEach(function(n){ var loc=decodeT(n.loc||""), last=stops[stops.length-1];
+    if(last&&last.loc===loc) last.nights.push(n); else stops.push({loc:loc,lat:n.lat,lng:n.lng,nights:[n]}); });
+  return {bk:bk,stops:stops}; }
+function walkHtml(){
+  var chr=(typeof tlChristian==="function"&&tlChristian());
+  var T=function(x){ x=decodeT(String(x==null?"":x)); try{ if(chr&&typeof tlCleanText==="function") x=tlCleanText(x); }catch(e){} return tgEsc(x); };
+  var first=function(t){ var ss=String(t||"").match(/[^.!?]+[.!?]+["'’”]?/g)||[String(t||"")]; return ss.slice(0,1).join(" ").trim(); };
+  var W=walkStops(); if(!W.bk) return "<p class='tg-p'>The New Testament book is not here yet.</p>";
+  var h=roadHtml().match(/^<style>[\s\S]*?<\/style>/)[0]+"<style>.wk-place{font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;color:#5BD3DC;margin:0 0 2px}.wk-n{border-top:1px solid rgba(255,255,255,.08);margin-top:8px;padding-top:8px}</style>";
+  h+="<div class='tg-fresh'>"+W.stops.length+" places &#183; "+W.bk.nights.length+" nights &#183; "+T(W.bk.t)+", the New Testament January book</div>";
+  W.stops.forEach(function(st,i){ var n0=st.nights[0];
+    h+="<div class='rd-stop' id='wk-"+i+"'><div class='rd-k'>Stop "+(i+1)+"</div><div class='wk-place'>"+T(st.loc)+"</div>";
+    st.nights.forEach(function(n){ var id=nightId(W.bk,n);
+      h+="<div class='wk-n'><div class='rd-k'>Week "+n.wk+", Night "+n.nt+"</div><div class='rd-t'>"+T(n.t)+"</div><div class='rd-r'>"+T(n.ref)+"</div>"
+        +"<div class='rd-p'>"+T(first(n.de))+"</div><div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(id)+"','walk')\">Read the story</button></div></div>"; });
+    if(n0.lat!=null) h+="<div class='rd-btns'><button type='button' class='rd-btn alt' onclick=\"walkMap("+i+")\"><i data-lli=pin></i> See it on the map</button></div>";
+    h+="</div>"; });
+  return h;
+}
+function walkMap(i){ var st=walkStops().stops[i]; if(!st) return; try{ openMapFor(slWhere({night:st.nights[0]})); }catch(e){} }
+function openWalk(){ TG.tab="walk"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 function openRoad(){ TG.tab="road"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 function openNewWeek(){
   var go=function(){ TG.tab="new"; document.getElementById("tech-panel").classList.add("open"); tgRender(); signsFeed(); };
@@ -12899,7 +12932,9 @@ function tgFindCard(it){
 function tgRender(){
   ["tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
-  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road");
+  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk");
+  if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML="&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow the New Testament January nights place by place, from the temple in Jerusalem to the Sea of Galilee. Tap See it on the map, or Read the story.";
+    document.getElementById("tg-body").innerHTML=walkHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="road"){ document.getElementById("tg-title").innerHTML="&#10022; The Road to Bethlehem"; document.getElementById("tg-intro").textContent="The promises of a Savior, then the nights they came true. Each stop has its story; tap Read the story.";
     document.getElementById("tg-body").innerHTML=roadHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="new"){ document.getElementById("tg-title").innerHTML="&#10024; New This Week"; document.getElementById("tg-intro").textContent="Everything the timeline learned in the last seven days, newest first, each with its source. Tap one to open it.";
