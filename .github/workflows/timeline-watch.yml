@@ -28,7 +28,7 @@ on:
         options: [tech, deep, signs, asks, discoveries, findasks, studies, regions, tribes]
         default: tech
       count:
-        description: 'deep only: how many technology cards this run (Levi, 27 Nov 2026: finish them all at once)'
+        description: 'deep or regions: how many technology cards or lands this run (Levi, 27 Nov 2026: finish them all at once; 13 Dec 2026: finish the lands)'
         type: string
         default: ''
       only:
@@ -69,6 +69,7 @@ jobs:
         env:
           JOB: ${{ steps.which.outputs.job }}
           DEEP_PER_RUN: ${{ inputs.count }}
+          REGIONS_PER_RUN: ${{ inputs.count }}
           DEEP_ONLY: ${{ inputs.only }}
           SUPABASE_URL: https://rdbvktqgrwhjucocobua.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
