@@ -40,6 +40,7 @@ NAMES = {
     "Zacchaeus": "Zak-ee-us", "Bartimaeus": "Bar-tih-mee-us",
     "Jairus": "Jye-rus", "Gethsemane": "Geth-sem-uh-nee", "Golgotha": "Gol-guh-thuh", "Capernaum": "Kuh-per-nay-um",
     "Edom": "Ee-dum", "Obadiah": "Oh-buh-dye-uh",
+    "Zerubbabel": "Zuh-rub-uh-bul",
 }
 
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’-]*|[^A-Za-z]+")
@@ -110,6 +111,7 @@ def _test():
         ("Isaiah came with happy news", "Isaiah came with happy news"),
         ("The people up in Edom said,", "The people up in Ee-dum said,"),
         ("Obadiah told them so.", "Oh-buh-dye-uh told them so."),
+        ("Zerubbabel had work to do,", "Zuh-rub-uh-bul had work to do,"),
     ]
     bad = 0
     for a, want in cases:
