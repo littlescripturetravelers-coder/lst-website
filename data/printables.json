@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-13T05:56:03.670Z",
+ "updated": "2026-12-13T19:23:51.542Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-not-by-might",
+   "type": "story",
+   "title": "Not by Might",
+   "nightLabel": "Week 2 · Night 5",
+   "download": "OldTestament_Story_NotByMight_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 2,
+   "night": 5,
+   "date": "2026-12-14",
+   "story": "not-by-might",
+   "ref": "Zechariah 4:1–6, 9",
+   "storyId": "ot-b12-w2n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/not-by-might/printables/story.pdf?v=b36131032d",
+     "pages": 5,
+     "bytes": 1081069
+    },
+    "christian": {
+     "url": "/lantern/not-by-might/printables/story-christian.pdf?v=b36131032d",
+     "pages": 5,
+     "bytes": 1080965
+    }
+   },
+   "thumb": "/lantern/not-by-might/printables/story.jpg?v=b36131032d",
+   "src": "b36131032d0cfe4f5a7947d83afb7e08eec33a7909d4570340c7afed954e40e5",
+   "updated": "2026-12-13",
+   "created": "2026-12-13",
+   "stored": "b36131032d0cfe4f5a7947d83afb7e08eec33a7909d4570340c7afed954e40e5"
+  },
+  {
+   "id": "song-not-by-might",
+   "type": "song",
+   "title": "By His Spirit",
+   "storyTitle": "Not by Might",
+   "download": "OldTestament_Song_ByHisSpirit_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 2,
+   "night": 5,
+   "date": "2026-12-14",
+   "story": "not-by-might",
+   "ref": "Zechariah 4:1–6, 9",
+   "storyId": "ot-b12-w2n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/not-by-might/printables/song.pdf?v=46c8f28612",
+     "pages": 1,
+     "bytes": 35766
+    }
+   },
+   "thumb": "/lantern/not-by-might/printables/song.jpg?v=46c8f28612",
+   "src": "46c8f28612a4dfec574c9f73f91085948c2c1af0c905c4e3b403f902e2d74832",
+   "updated": "2026-12-13",
+   "created": "2026-12-13",
+   "stored": "46c8f28612a4dfec574c9f73f91085948c2c1af0c905c4e3b403f902e2d74832"
+  },
   {
    "id": "story-clean-new-clothes",
    "type": "story",
