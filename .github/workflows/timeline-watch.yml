@@ -25,7 +25,7 @@ on:
       job:
         description: 'Which search to run'
         type: choice
-        options: [tech, deep, signs, asks, discoveries, findasks, studies, regions, tribes]
+        options: [tech, deep, signs, asks, discoveries, findasks, studies, regions, regionasks, tribes]
         default: tech
       count:
         description: 'deep or regions: how many technology cards or lands this run (Levi, 27 Nov 2026: finish them all at once; 13 Dec 2026: finish the lands)'

@@ -51,7 +51,7 @@ SB_KEY     = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 OA_KEY     = os.environ.get("OPENAI_API_KEY", "").strip()
 HERE       = os.path.dirname(os.path.abspath(__file__))
 FEED_DIR   = os.path.join(HERE, "timeline-feed")
-ROW        = {"tech": "tech", "deep": "tech", "signs": "signs", "asks": "signs", "discoveries": "discoveries", "findasks": "discoveries", "studies": "studies", "regions": "regions", "tribes": "tribes"}[JOB]
+ROW        = {"tech": "tech", "deep": "tech", "signs": "signs", "asks": "signs", "discoveries": "discoveries", "findasks": "discoveries", "studies": "studies", "regions": "regions", "regionasks": "regions", "tribes": "tribes"}[JOB]
 REGIONS_FILE = os.path.join(HERE, "..", "data", "regions.js")
 TRIBES_FILE  = os.path.join(HERE, "..", "data", "tribes.js")
 TRIBES_PER   = int(os.environ.get("TRIBES_PER_RUN") or "10")
@@ -310,7 +310,8 @@ def run_deep(body):
             "every language, serving the poor and the sick, strengthening families. Words every Christian family could use.\n"
             "- ldsWork: 2-3 ways it helps, as members of The Church of Jesus Christ of Latter-day Saints understand it, family history work, temple "
             "work, the gathering of Israel and preparing the world for the Second Coming of the Savior. Only what Church leaders have taught (cite "
-            "churchofjesuschrist.org or FamilySearch when you can); never predict dates.\n"
+            "churchofjesuschrist.org or FamilySearch when you can); never predict dates. Always give at least 2, even for an old technology: think of "
+            "how it helped the Saints gather, keep records, save their family's faces and stories, build temples or share the gospel (Levi, 14 Dec 2026).\n"
             "Answer with JSON only: {\"stages\":{...},\"studies\":[...],\"experts\":[...],\"future\":[...],\"work\":[...],\"ldsWork\":[...]}") % (
             TODAY, it.get("name"), it.get("date", ""), it.get("what", ""), "; ".join(it.get("harm") or it.get("dangers") or []), ", ".join(STAGE_KEYS))
         try:
@@ -574,7 +575,32 @@ def run_regions(body):
         written += 1; print("  wrote:", r["id"], "-", len(eras), "eras,", sum(len(e["text"]) for e in eras), "characters,", len(sources), "sources")
         body["version"] = int(body.get("version") or 0) + 1; body["updated"] = TODAY; write_row(body)
     print("regions: %d written this run" % written)
+    if written: region_asks(body)
     return written
+
+def region_asks(body):
+    """Talk about it for the lands (Levi, 14 Dec 2026, from the morning list): one dinner question for every land
+    of The World, Place by Place that has its history and no question yet, from its own eras (no web search)."""
+    items = body.get("items") or {}
+    todo = [(k, v) for k, v in items.items() if isinstance(v, dict) and v.get("eras") and not v.get("ask")]
+    if not todo: print("region asks: none wanted"); return 0
+    instructions = ("You write for Little Scripture Travelers, a family scripture app for Christian and Latter-day Saint families with "
+                    "young children. " + TEXT_RULES)
+    listing = "\n".join("%d. %s: %s" % (k, v.get("name"), " / ".join("%s: %s" % (e.get("era"), str(e.get("text") or "")[:260]) for e in v["eras"][:9]))
+                        for k, (_, v) in enumerate(todo))
+    prompt = ("For each numbered land below write ONE short question (under 20 words) a parent could ask the children at dinner after reading "
+              "its history, from a gospel point of view, hopeful and wondering (how God has cared for the people of that land, what we learn "
+              "from them, how we can love them). Use only what the history says. " + FIND_EDITION + ". Do not search the web.\n" + listing +
+              "\n\nAnswer with JSON only: {\"asks\":[{\"n\":0,\"ask\":\"...\"}]}")
+    ans = ask(instructions, prompt, searches=1)
+    added = 0
+    for a in [x for x in (ans.get("asks") or []) if isinstance(x, dict)]:
+        try: k = int(a.get("n"))
+        except Exception: continue
+        q = clean_ask(a.get("ask"))
+        if 0 <= k < len(todo) and q and not todo[k][1].get("ask"): todo[k][1]["ask"] = q; added += 1
+    print("region asks: %d questions" % added)
+    return added
 
 # ── the Native peoples ──────────────────────────────────────────────────────
 def run_tribes(body):
@@ -795,7 +821,7 @@ def run_signs(body):
 body = read_row()
 seeded = body.pop("_seed_merged", None) is not None
 try:
-    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else find_asks(body.get("items", [])) if JOB == "findasks" else run_discoveries(body)
+    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else region_asks(body) if JOB == "regionasks" else find_asks(body.get("items", [])) if JOB == "findasks" else run_discoveries(body)
 except NoCredits as e:
     print("timeline-watch: STOPPED. " + str(e), file=sys.stderr)
     print("timeline-watch: STOPPED. " + str(e))
