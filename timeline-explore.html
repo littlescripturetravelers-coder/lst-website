@@ -1765,6 +1765,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#F5C518">The Road to Bethlehem</b>
         <em>From the first promises of a Savior to the night He was born, stop by stop, with each night's story</em></span>
       <span class="sm-arr">&#8250;</span></div>
+    <div class="sm-item" onclick="smGo('star')">
+      <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
+      <span class="sm-txt"><b style="color:#F5C518">The Star of His Birth</b>
+        <em>All we know about the sign of Jesus' birth: the scriptures, what each nation wrote in the sky records, and what scholars think it was</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('signs')">
       <span class="sm-ico" style="color:#A78BFA"><i data-lli=clock></i></span>
       <span class="sm-txt"><b style="color:#A78BFA">Signs of the Times</b>
@@ -2601,6 +2606,7 @@ var EVS=[
   {id:"g15",l:"gospel",y:-250,em:"&#128214;",t:"The Scriptures in Greek",date:"c. 250 BC",conf:"confirmed",lst:true,loc:"Alexandria, Egypt",lat:31.2,lng:29.92,de:"Jewish scholars in Alexandria, Egypt, began turning the Hebrew scriptures into Greek, the language most people around the Mediterranean Sea spoke. This Greek Old Testament is called the Septuagint.",sc:"Acts 8:28-35",gospel:"When the apostles carried the good news of Jesus across the world, people could already read the prophecies about Him in a language they knew. The New Testament writers often quote it.",trav:"scout"},
   {id:"g16",l:"gospel",y:-164,em:"&#128367;",t:"The Temple Made Holy Again (Hanukkah)",date:"164 BC",conf:"confirmed",lst:true,loc:"Jerusalem - Temple Mount",lat:31.78,lng:35.23,de:"A Greek king, Antiochus IV, forbade the Jews to keep the Sabbath or read the law of Moses, and he set up an idol's altar in the Temple. A family called the Maccabees led the people to stay true to God. In 164 BC they cleaned the Temple and dedicated it to the Lord again. Jews remember it each winter at Hanukkah, the Feast of Dedication.",sc:"John 10:22-30",gospel:"Jesus Himself walked in the Temple at the Feast of Dedication. There He said His sheep hear His voice, and no one can take them out of His hand.",trav:"willow"},
   {id:"g17",l:"gospel",y:-20,em:"&#127963;",t:"Herod Rebuilds the Temple",date:"c. 20 BC",conf:"confirmed",lst:true,loc:"Jerusalem - Temple Mount",lat:31.78,lng:35.23,de:"King Herod the Great began rebuilding the Temple in about 20 BC and made it larger and more beautiful. It was still being built when Jesus was a man: the people told Him it had taken forty-six years.",sc:"John 2:16-20; Luke 2:22-49",gospel:"This was the Temple Jesus knew. Simeon and Anna held Him there as a baby, He taught there when He was twelve, and He called it His Father's house.",trav:"beau"},
+  {id:"g18",l:"gospel",y:-5,em:"&#11088;",t:"The Star of His Birth",date:"c. 7-2 BC",conf:"believed",lst:true,loc:"Bethlehem, Judea",lat:31.7,lng:35.2,de:"Wise men from the east saw His star and followed it to Jesus. In the same years China's sky watchers wrote down a new broom star that shone for more than seventy days (5 BC), and Babylon's star-watchers worked out a rare meeting of Jupiter and Saturn (7 BC). Studies, The Star of His Birth, tells all we know.",sc:"Matthew 2:1-12; Numbers 24:17; Helaman 14:5; 3 Nephi 1:21",gospel:"The scriptures do not say what kind of star it was, only that it was His, and that those who watched and followed it found Him.",trav:"willow"},
   {id:"nt01",l:"gospel",y:1,em:"&#11088;",t:"THE BIRTH OF JESUS CHRIST",date:"c. 1 BC - 1 AD",conf:"believed",lst:true,loc:"Bethlehem, Judea, Israel",lat:31.7,lng:35.2,de:"The Son of Heavenly Father was born in Bethlehem to the Virgin Mary. Angels sang to shepherds. Wise men followed a star. The most important birth in all of human history.",sc:"Luke 2; Matthew 1-2; 3 Nephi 1",gospel:"Everything before this was preparation. Everything after is response.",hand:"Heavenly Father orchestrated 4000 years of history to bring this one moment.",trav:"willow"},
   {id:"nt02",l:"gospel",y:30,em:"&#10013;",t:"THE ATONEMENT OF JESUS CHRIST",date:"c. 30 AD",conf:"believed",lst:true,loc:"Jerusalem - Gethsemane, Golgotha, Garden Tomb",lat:31.78,lng:35.23,de:"Jesus Christ suffered in Gethsemane for the sins pains and sorrows of all humanity. He was crucified. He rose from the dead on the third day. This is the center of all history - the reason the earth was created the reason families can be sealed the reason every bedtime story matters.",sc:"Luke 22-24; John 18-21; Alma 7:11-13",gospel:"The Atonement is the center of all human history. The reason the earth exists. The reason families can be together forever.",hand:"Every empire every war every invention every civilization before 30 AD was preparation. Everything after flows from this moment.",trav:"willow"},
   {id:"nt03",l:"gospel",y:34,em:"&#9729;",t:"Christ Visits the Nephites",date:"c. 34 AD",conf:"believed",lst:true,loc:"Bountiful, Americas",lat:17.0,lng:-92.0,de:"After His resurrection Jesus Christ appeared to thousands of Nephites. He blessed their children one by one and wept.",sc:"3 Nephi 11-27",gospel:"Christ is God of the whole earth. His visit to the Americas confirms this.",trav:"willow"},
@@ -5694,7 +5700,7 @@ function openGenMod(item,type){
   document.getElementById("dmod").classList.add("open");
 }
 
-function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else openRoad(); }}
+function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else if(b==="star") openStar(); else openRoad(); }}
 
 // ── FAMOUS PEOPLE MODAL ─────────────────────────────────────
 function openFamousMod(fp){
@@ -12197,6 +12203,7 @@ function smGo(which){
       else if(which==="signs")  openSigns();
       else if(which==="new")    openNewWeek();
       else if(which==="road")   openRoad();
+      else if(which==="star")   openStar();
       else if(which==="walk")   openWalk();
       else if(which==="quad")   openQuad();
       else if(which==="family") openFamilyHistory();
@@ -12860,6 +12867,69 @@ function roadHtml(){
   return h;
 }
 function roadStory(id,back){ var hit=roadNight(id); if(!hit) return; closeTechGuide(); RD_BACK=back||"road"; openStoryMod(hit.n,hit.bk); }
+/* THE STAR OF HIS BIRTH (Levi, 14 Dec 2026: "research on all nations and countries and if they have any records of a new star
+   around the time Christ was born and create a thing on the timeline of all we know about the sign of Christ birth"): one page,
+   in the Studies menu and from the gospel lane's event (g18): what the scriptures say (KJV words, the Book of Mormon's only in the
+   Latter-day Saint edition), what each nation wrote down (or that nothing is known), what the early Christians remembered, what
+   scholars think it was, each with an honest label (In the scriptures / Written down then / A modern idea / Debated / No record
+   known) and sources to open, then the bedtime stories of the star (Read the story, closing comes back, RD_BACK "star").
+   Researched 14 Dec 2026; nothing is fetched, so it costs nothing. Left out as not checked: the exact Chinese and Korean
+   wording, and a comet in Cassius Dio. */
+var STAR=[
+  {part:"What the scriptures say"},
+  {t:"A Star out of Jacob",when:"Moses' day",ref:"Numbers 24:17",c:"scr",q:"there shall come a Star out of Jacob, and a Sceptre shall rise out of Israel",de:"Long before Jesus was born, Balaam saw that a King would come from Israel, and he called Him a Star. Many Christians since have seen this as a promise of the Savior."},
+  {t:"We have seen his star",when:"When Jesus was born",ref:"Matthew 2:2",c:"scr",q:"Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.",de:"Wise men came from the east to Jerusalem because of a star. Matthew does not say what kind of star it was, only that it was His."},
+  {t:"The star went before them",when:"When Jesus was a young child",ref:"Matthew 2:9-10",c:"scr",q:"lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was. When they saw the star, they rejoiced with exceeding great joy.",de:"The star led the wise men to Bethlehem, to the house where Jesus was. Only Matthew tells of the star."},
+  {lds:1,t:"Samuel the Lamanite's sign",when:"About five years before",ref:"Helaman 14:3-5",c:"scr",q:"there shall a new star arise, such an one as ye never have beheld; and this also shall be a sign unto you.",de:"Samuel told the people in the Americas that the night before the Savior was born would have no darkness, and that a new star would rise."},
+  {lds:1,t:"A night with no darkness, and a new star",when:"The night He was born",ref:"3 Nephi 1:19-21",c:"scr",q:"there was no darkness in all that night, but it was as light as though it was mid-day ... a new star did appear, according to the word.",de:"On the other side of the world, the believers saw the sign come true. The Book of Mormon is a second witness that a new star marked His birth."},
+  {part:"What the nations wrote down"},
+  {t:"China: a broom star for more than 70 days",when:"Spring of 5 BC",c:"rec",de:"The Han court's sky watchers kept careful records. The Book of Han (Han shu, written about AD 100) says that in the second month of the second year of Emperor Ai's Jianping reign (about March and April, 5 BC) a 'broom star', a comet with a tail, appeared in the stars called Qianniu (near Capricorn) for more than seventy days. That is the right time, but nothing in the record links it to Judea.",src:[["Tyndale Bulletin: a comet in 5 BC","https://www.tyndalebulletin.org/article/30475-the-star-of-bethlehem-a-comet-in-5-bc-and-the-date-of-christ-s-birth.pdf"],["Journal of the British Astronomical Association, 2025","https://britastro.org/journal_contents_ite/the-star-that-stopped-the-star-of-bethlehem-the-comet-of-5-bce"]]},
+  {t:"China: a tailless star",when:"About April, 4 BC",c:"rec",de:"The next spring the Chinese record a 'po' star, a bright star with no tail. Ho Peng Yoke's catalogue of old Chinese records lists it. Little more is written about it.",src:[["Ho Peng Yoke, Vistas in Astronomy, 1962","https://www.sciencedirect.com/science/article/abs/pii/0083665662900077"]]},
+  {t:"Korea: a note written much later",when:"About 4 BC",c:"deb",de:"Korea's oldest history, the Samguk sagi, has a similar star for about the same year. It was written in AD 1145, more than a thousand years later, and its early sky notes often copy China's, so it may not be a second sighting.",src:[["F. R. Stephenson on Korean sky records","https://muse.jhu.edu/article/594897"]]},
+  {t:"Babylon: two bright planets meet three times",when:"7 BC",c:"rec",de:"In 7 BC the planets Jupiter and Saturn passed each other three times in the stars of Pisces. Babylonian star-watchers, the kind of 'wise men from the east' Matthew may mean, worked it out ahead of time: a clay almanac for that year (now in the British Museum) lists their places. The tablet does not say what it meant.",src:[["British Astronomical Association","https://britastro.org/journal_contents_ite/five-thousand-years-of-jupiter-saturn-conjunctions"]]},
+  {t:"Rome and Greece",when:"7 BC to 1 BC",c:"none",de:"No Roman or Greek writer is known to record a new star or comet in these years. Halley's comet came in 12 BC, which most think is too early.",src:[["Royal Museums Greenwich","https://www.rmg.co.uk/stories/topics/what-was-christmas-star"]]},
+  {lds:1,t:"The Americas",when:"About the time He was born",c:"none",de:"Besides the Book of Mormon, no Maya or other American record of a new star in these years is known. Very few written records of any kind survive from that time in the Americas.",src:[["The Met: Mesoamerica, 1000 BC to AD 1","https://www.metmuseum.org/toah/ht/04/caa.html"]]},
+  {t:"India, Persia, Egypt and Japan",when:"7 BC to 1 BC",c:"none",de:"No record of a new star in these years is known from these lands. That only means none has been found, not that nothing was seen."},
+  {part:"What the first Christians remembered"},
+  {t:"Ignatius of Antioch",when:"About AD 110",c:"rec",de:"A bishop who died for his faith wrote that a star shone in heaven brighter than all the stars, so new and strange that people were amazed (Letter to the Ephesians 19).",src:[["Irish Biblical Studies on the star in early writers","https://biblicalstudies.org.uk/pdf/irish-biblical-studies/24-4_175.pdf"]]},
+  {t:"Origen",when:"About AD 248",c:"rec",de:"The teacher Origen wrote that it was a new star, not one of the usual ones, and he likened it to a comet (Against Celsus 1.58-60).",src:[["Origen, Against Celsus","https://bkv.unifr.ch/en/works/cpg-1476/versions/origen-against-celsus/divisions/68"]]},
+  {part:"What scholars think it was"},
+  {t:"Two planets together",when:"7 BC",c:"idea",de:"In 1604 the astronomer Johannes Kepler saw Jupiter and Saturn meet, and then a new star appear. He wondered if the same thing happened before Jesus was born. Some still think the 7 BC meeting of the planets started the wise men's journey. A meeting of planets is not very bright, though.",src:[["Linda Hall Library: Kepler","https://www.lindahall.org/about/news/scientist-of-the-day/johannes-kepler-3/"]]},
+  {t:"A comet or new star",when:"5 BC",c:"idea",de:"Some scientists think it was China's broom star of 5 BC. One idea is that a comet coming near the earth could seem to stand still over a place for a while. Its own author says it cannot be proved.",src:[["Journal of the British Astronomical Association, 2025","https://britastro.org/journal_contents_ite/the-star-that-stopped-the-star-of-bethlehem-the-comet-of-5-bce"]]},
+  {t:"The Moon passes Jupiter",when:"17 April, 6 BC",c:"deb",de:"The astronomer Michael Molnar points to an old coin of Antioch with a ram and a star, and to a day when the Moon passed in front of Jupiter in the stars of Aries. Others answer that it happened in daylight and could not be seen.",src:[["Rutgers University: Michael Molnar","https://www.physics.rutgers.edu/colloq/molnar.html"]]},
+  {t:"Jupiter and Venus side by side",when:"3 and 2 BC",c:"idea",de:"In June of 2 BC the two brightest planets came so close they looked like one great light. This fits only if King Herod died after 4 BC.",src:[["Astronomy magazine","https://www.astronomy.com/today-in-the-history-of-astronomy/june-17-2-bce-a-conjunction-between-venus-and-jupiter/"]]},
+  {t:"When did King Herod die?",when:"4 BC or 1 BC",c:"deb",de:"Jesus was born before Herod died. The historian Josephus says the Moon went dark shortly before Herod's death. Most historians date that to 4 BC, so Jesus was born a little before; some argue for 1 BC.",src:[["Biblical Archaeology Society","https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/jesus-historical-jesus/herods-death-jesus-birth-and-a-lunar-eclipse/"]]},
+  {t:"A sign made by God",when:"",c:"idea",de:"Many believe the star was simply a miracle, a light God set in the sky for those who were watching. Scientists agree that no one explanation has won.",src:[["National Geographic","https://www.nationalgeographic.com/history/article/star-of-bethlehem-gospel-of-matthew-christmas-story-birth-of-jesus"]]}
+];
+var STAR_NIGHTS=["b12-w4-n1","b13-w2-n4","b24-w4-n6"];
+var STAR_C={scr:["In the scriptures","#F5C518"],rec:["Written down then","#34D399"],idea:["A modern idea","#5BD3DC"],deb:["Debated","#D9A227"],none:["No record known","rgba(255,255,255,.55)"]};
+function starHtml(){
+  var chr=(typeof tlChristian==="function"&&tlChristian());
+  var T=function(x){ x=decodeT(String(x==null?"":x)); try{ if(chr&&typeof tlCleanText==="function") x=tlCleanText(x); }catch(e){} return tgEsc(x); };
+  var h="<style>.st-c{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid;margin-top:4px}"
+    +".st-q{font-style:italic}.st-src{margin-top:6px;font-size:12px}.st-src a{color:#5BD3DC;display:block;margin:2px 0}</style>";
+  h+="<div class='tg-fresh'>Everything we know about the sign of His birth: the scriptures first, then what people wrote down in each land, then what scholars think.</div>";
+  STAR.forEach(function(x){
+    if(x.part){ h+="<div class='rd-part'>"+tgEsc(x.part)+"</div>"; return; }
+    if(x.lds&&chr) return;
+    var c=STAR_C[x.c]||STAR_C.idea;
+    h+="<div class='rd-stop st-it'>"+(x.when?"<div class='rd-k'>"+T(x.when)+"</div>":"")+"<div class='rd-t'>"+T(x.t)+"</div>"
+      +(x.ref?"<div class='rd-r'>"+T(x.ref)+"</div>":"")
+      +(x.q?"<div class='rd-kept st-q'>&ldquo;"+T(x.q)+"&rdquo;</div>":"")
+      +"<div class='rd-p'>"+T(x.de)+"</div>"
+      +"<span class='st-c' style='color:"+c[1]+";border-color:"+c[1]+"'>"+c[0]+"</span>"
+      +((x.src||[]).length?"<div class='st-src'>"+x.src.map(function(s){ return "<a href='"+tgEsc(s[1])+"' target='_blank' rel='noopener'>&#128279; "+tgEsc(s[0])+"</a>"; }).join("")+"</div>":"")
+      +"</div>";
+  });
+  h+="<div class='rd-part'>What we can know</div><div class='rd-stop'><div class='rd-p'>"+T("The scriptures say plainly that a star marked the birth of Jesus Christ and led the wise men to Him. History shows that people in those years were watching the sky closely, and China wrote down a long-lasting new light in 5 BC. Science cannot say for sure what the star was. What matters most is what it did: it led people who were looking to the Savior.")+"</div>"
+    +"<div class='tg-ask'><b>Talk about it</b>"+T("The wise men kept watching and followed the light they saw. What helps our family watch for Jesus and follow Him?")+"</div></div>";
+  h+="<div class='rd-part'>The stories of the star</div>";
+  STAR_NIGHTS.forEach(function(id){ var hit=roadNight(id); if(!hit) return; var n=hit.n, bk=hit.bk;
+    h+="<div class='rd-stop'><div class='rd-k'>"+T(bk.t)+" &#183; Week "+n.wk+", Night "+n.nt+"</div><div class='rd-t'>"+T(n.t)+"</div><div class='rd-r'>"+T(n.ref)+"</div>"
+      +"<div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(id)+"','star')\">Read the story</button></div></div>"; });
+  return h;
+}
+function openStar(){ TG.tab="star"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 /* WALK WITH JESUS (Levi, 11 Dec 2026, chosen from the morning list: "Walk with Jesus map tour"): the New Testament January
    book (Come and See!, its nights from 31 Dec 2026) as a walk from place to place: each stop is a place the nights happened, in
    the book's order, with its nights (the story's own first words, Read the story) and See it on the map, which opens the map
@@ -12964,9 +13034,11 @@ function tgFindCard(it){
 function tgRender(){
   ["tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
-  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk");
+  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star");
   if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML="&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow a New Testament book\u2019s nights place by place. Pick a month, then tap See it on the map, or Read the story.";
     document.getElementById("tg-body").innerHTML=walkHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
+  if(TG.tab==="star"){ document.getElementById("tg-title").innerHTML="&#11088; The Star of His Birth"; document.getElementById("tg-intro").textContent="All we know about the sign of His birth, from the scriptures and from the sky records of the nations, each with an honest label and its sources.";
+    document.getElementById("tg-body").innerHTML=roadHtml().split("</style>")[0]+"</style>"+starHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="road"){ document.getElementById("tg-title").innerHTML="&#10022; The Road to Bethlehem"; document.getElementById("tg-intro").textContent="The promises of a Savior, then the nights they came true. Each stop has its story; tap Read the story.";
     document.getElementById("tg-body").innerHTML=roadHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="new"){ document.getElementById("tg-title").innerHTML="&#10024; New This Week"; document.getElementById("tg-intro").textContent="Everything the timeline learned in the last seven days, newest first, each with its source. Tap one to open it.";
