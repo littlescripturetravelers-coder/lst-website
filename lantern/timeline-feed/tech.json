@@ -244,12 +244,12 @@
    ],
    "stages": {
     "0-2": "Babies and toddlers should never touch fire, hot drinks or hot pans. Keep them back from stoves, candles and fireplaces, because children aged 0 to 4 get burned more than any other age, most often by hot liquids.",
+    "18+": "Young adults should be able to run a home kitchen safely, keep smoke alarms working, and treat a small burn. When they become parents, they can pass these habits on to their own children.",
     "3-5": "Little ones can sit by a family fire or candle with a grown-up right beside them and learn simple words like \"hot, stay back.\" Keep matches and lighters locked away, because their hands are quicker than their sense of danger.",
     "6-8": "Children this age are often very curious about fire. Let them learn in the open: they can help with a campfire or the stove while you stand next to them, and they can learn stop, drop and roll and how to get out of the house in a fire. Curiosity kept secret is what makes fire-play dangerous.",
     "9-11": "With a parent watching, they can learn to light a match safely, put out a campfire all the way, and help cook simple meals. They still need to ask first every time, because children who play with fire alone are usually between 5 and 10 years old.",
     "12-14": "Young teens can start to cook and build campfires on their own after showing you they can do it safely. Keep talking with them, because older children sometimes play with fire on purpose to show off or to take risks.",
-    "15-17": "Teens can cook, care for a fireplace and lead a campfire on their own, and they can learn basic first aid for burns. Talk openly about dares and stunts with fire or fuel, because burns become more common again around age 15.",
-    "18+": "Young adults should be able to run a home kitchen safely, keep smoke alarms working, and treat a small burn. When they become parents, they can pass these habits on to their own children."
+    "15-17": "Teens can cook, care for a fireplace and lead a campfire on their own, and they can learn basic first aid for burns. Talk openly about dares and stunts with fire or fuel, because burns become more common again around age 15."
    },
    "builtOn": [],
    "dangers": [
@@ -261,21 +261,21 @@
    "experts": [
     {
      "say": "About two-thirds of fires set by children come from simple curiosity. Most of these children never go on to harmful fire-setting, and when matches and lighters are kept out of reach, it usually does not happen again.",
+     "url": "https://www.fireengineering.com/firefighting/addressing-the-growing-problem-of-juvenile-fire-setting/",
      "who": "Fire service writers citing the National Fire Protection Association",
-     "source": "Fire Engineering",
-     "url": "https://www.fireengineering.com/firefighting/addressing-the-growing-problem-of-juvenile-fire-setting/"
+     "source": "Fire Engineering"
     },
     {
      "say": "Households that cook or heat with open fires, unsteady stoves or dangerous fuels put women and children at higher risk of burns. Safer homes and stoves can prevent many of these injuries.",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/burns",
      "who": "World Health Organization",
-     "source": "WHO Burns fact sheet",
-     "url": "https://www.who.int/news-room/fact-sheets/detail/burns"
+     "source": "WHO Burns fact sheet"
     },
     {
      "say": "Smoke from cooking fires is linked to about 2.9 million deaths each year, including more than 309,000 children under 5. Using cleaner stoves and fuels for cooking could save many of these lives.",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
      "who": "World Health Organization",
-     "source": "WHO Household air pollution fact sheet",
-     "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health"
+     "source": "WHO Household air pollution fact sheet"
     }
    ],
    "ldsWork": [
@@ -292,28 +292,28 @@
    ],
    "studies": [
     {
-     "finding": "Many burns happen at home, and children are especially at risk of being scalded by hot liquids. The WHO advises proven home safety steps: working smoke alarms, water that is not too hot, and guards that keep young children away from heat.",
-     "source": "World Health Organization, Burns fact sheet",
+     "on": "2025",
      "url": "https://www.who.int/news-room/fact-sheets/detail/burns",
-     "on": "2025"
+     "source": "World Health Organization, Burns fact sheet",
+     "finding": "Many burns happen at home, and children are especially at risk of being scalded by hot liquids. The WHO advises proven home safety steps: working smoke alarms, water that is not too hot, and guards that keep young children away from heat."
     },
     {
-     "finding": "Children have the highest risk of burns from birth to age 4, mostly from hot liquids. A second rise comes around age 15, when burns from flames are linked with risk-taking.",
-     "source": "American Academy of Physical Medicine and Rehabilitation, Pediatric Burns",
+     "on": "2026",
      "url": "https://now.aapmr.org/pediatric-burns/",
-     "on": "2026"
+     "source": "American Academy of Physical Medicine and Rehabilitation, Pediatric Burns",
+     "finding": "Children have the highest risk of burns from birth to age 4, mostly from hot liquids. A second rise comes around age 15, when burns from flames are linked with risk-taking."
     },
     {
-     "finding": "A school program in Mexico taught more than 25,000 children how to prevent burns, using short cartoons, booklets and comics. The authors report that it helped reduce burns, but they say stronger studies are still needed to prove it, so this research is early.",
-     "source": "Journal of Burn Care & Research, \"No More Burns\" program abstract",
+     "on": "2025",
      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11958118/",
-     "on": "2025"
+     "source": "Journal of Burn Care & Research, \"No More Burns\" program abstract",
+     "finding": "A school program in Mexico taught more than 25,000 children how to prevent burns, using short cartoons, booklets and comics. The authors report that it helped reduce burns, but they say stronger studies are still needed to prove it, so this research is early."
     },
     {
-     "finding": "Smoke from cooking indoors over open fires, or with fuels like wood, coal or kerosene, almost doubles the risk of chest infections in young children. It causes about 44% of pneumonia deaths in children under 5. Clean stoves and good airflow protect children.",
-     "source": "World Health Organization, Household air pollution fact sheet",
+     "on": "2025",
      "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
-     "on": "2025"
+     "source": "World Health Organization, Household air pollution fact sheet",
+     "finding": "Smoke from cooking indoors over open fires, or with fuels like wood, coal or kerosene, almost doubles the risk of chest infections in young children. It causes about 44% of pneumonia deaths in children under 5. Clean stoves and good airflow protect children."
     }
    ]
   },
@@ -1078,12 +1078,12 @@
    ],
    "stages": {
     "0-2": "Babies and toddlers can enjoy trains, steam and big machines from a safe distance, held in a grown-up's arms or buckled into a stroller. They cannot yet understand danger, and they grab and run without warning, so they should never be on a worksite or near tracks.",
+    "18+": "Young adults can use, repair, design and run machines in their work, and many will. Help them see that knowing how a machine works, following safety rules every time and looking out for the children nearby are part of using these gifts well.",
     "3-5": "Little children love train books, toy engines and watching a real train go by from behind a fence with a grown-up holding their hand. At this age they learn rules by doing them over and over, so teach one simple rule: tracks and moving machines are only for grown-ups. Rides on tractors or other working machines are not a good idea.",
     "6-8": "Children this age can visit a train museum or heritage railway, see how boiling water pushes a piston, and play with a model engine while a grown-up runs the hot parts. They are curious but cannot yet judge speed and distance well, so they stay off tracks, cross only at marked crossings with an adult, and keep hands away from anything that moves or is hot.",
     "9-11": "Older children can learn how engines and machines work by building simple models, taking safe science projects apart and doing small chores fitted to their size and skills. They are growing in skill and want to help, so match each chore to what the child can really do and keep a grown-up close by, since machines do not stop for a hand or a foot.",
     "12-14": "Young teens can start learning to use real tools and machines with training and close watching. They often feel brave and like to show off for friends, so talk plainly about why walking on tracks, taking photos on them or climbing on trains can kill, and make clear these are never okay.",
-    "15-17": "Teens can learn to run some machines, take jobs where they get proper training, and learn to drive safely over railroad crossings. Their judgment is still growing and friends' dares can feel strong, so keep talking about train surfing, earbuds near tracks and rushing a crossing, and praise them when they choose to be careful.",
-    "18+": "Young adults can use, repair, design and run machines in their work, and many will. Help them see that knowing how a machine works, following safety rules every time and looking out for the children nearby are part of using these gifts well."
+    "15-17": "Teens can learn to run some machines, take jobs where they get proper training, and learn to drive safely over railroad crossings. Their judgment is still growing and friends' dares can feel strong, so keep talking about train surfing, earbuds near tracks and rushing a crossing, and praise them when they choose to be careful."
    },
    "builtOn": [
     "wheel",
@@ -1097,21 +1097,21 @@
    "experts": [
     {
      "say": "The safest choice for young children is to keep them away from places where machines are working. That means no rides on tractors, and safe play areas or child care while grown-ups work. Older children's chores should fit their size, strength and understanding.",
+     "url": "https://www.dtnpf.com/agriculture/web/ag/news/farm-life/article/2019/07/15/child-ag-related-injuries-happen",
      "who": "Marsha Salzwedel, National Children's Center for Rural and Agricultural Health and Safety",
-     "source": "DTN/Progressive Farmer",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/farm-life/article/2019/07/15/child-ag-related-injuries-happen"
+     "source": "DTN/Progressive Farmer"
     },
     {
      "say": "Rail safety educators are worried about a rise in teens 'train surfing', or riding on the outside of trains. New York planned video lessons aimed at young people, and other states planned family and youth safety outreach.",
+     "url": "https://oli.org/about-us/news/operation-lifesaver-inc-awards-219155-rail-safety-public-awareness-campaigns-11",
      "who": "Operation Lifesaver, Inc., a rail safety education group working with the Federal Railroad Administration",
-     "source": "Operation Lifesaver, Inc. news (April 24, 2025)",
-     "url": "https://oli.org/about-us/news/operation-lifesaver-inc-awards-219155-rail-safety-public-awareness-campaigns-11"
+     "source": "Operation Lifesaver, Inc. news (April 24, 2025)"
     },
     {
      "say": "People have loved trains for about two hundred years, and tracks can feel like a place for adventure or pretty photos. But walking or posing on tracks is against the law and can be deadly, so children of every age need rail safety lessons, with materials made for grades K-2 up through teens.",
+     "url": "https://www.vumc.org/injuryprevention/operation-lifesaver-rail-safety",
      "who": "Vanderbilt University Medical Center, Injury Prevention Program",
-     "source": "Operation Lifesaver (Rail Safety), VUMC",
-     "url": "https://www.vumc.org/injuryprevention/operation-lifesaver-rail-safety"
+     "source": "Operation Lifesaver (Rail Safety), VUMC"
     }
    ],
    "ldsWork": [
@@ -1128,22 +1128,22 @@
    ],
    "studies": [
     {
-     "finding": "Farm and work machines are still a leading danger to children. A study from the National Children's Center for Rural and Agricultural Health and Safety cites data that about 33 children are seriously hurt every day in the United States in farm-related incidents, and a child dies about every 3 days. The authors note there is no single national database, so the numbers are estimates.",
-     "source": "Needs assessment survey for enhancing United States child agricultural injury prevention capacity (National Children's...",
+     "on": "2023",
      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10083427/",
-     "on": "2023"
+     "source": "Needs assessment survey for enhancing United States child agricultural injury prevention capacity (National Children's...",
+     "finding": "Farm and work machines are still a leading danger to children. A study from the National Children's Center for Rural and Agricultural Health and Safety cites data that about 33 children are seriously hurt every day in the United States in farm-related incidents, and a child dies about every 3 days. The authors note there is no single national database, so the numbers are estimates."
     },
     {
-     "finding": "A review of children and youth admitted to trauma care in North Dakota found that machines caused some of the injuries, including pinched fingers and hand injuries while children were running machinery. Children who live around working machines face extra risks.",
-     "source": "Children and youth agricultural injuries: A retrospective analysis of pediatric trauma admissions in North Dakota...",
+     "on": "2023",
      "url": "https://www.sciencedirect.com/science/article/pii/S2405844023038331",
-     "on": "2023"
+     "source": "Children and youth agricultural injuries: A retrospective analysis of pediatric trauma admissions in North Dakota...",
+     "finding": "A review of children and youth admitted to trauma care in North Dakota found that machines caused some of the injuries, including pinched fingers and hand injuries while children were running machinery. Children who live around working machines face extra risks."
     },
     {
-     "finding": "In 2020, 35 children in the United States died from injuries after going onto railroad property where they should not be, and 51 more were hurt. The rate of these incidents among children fell by 38 percent between 2011 and 2020, but the death rate stayed about the same. Teaching children to stay off tracks still matters.",
-     "source": "Safe Kids Worldwide, Rail Safety Fact Sheet",
+     "on": "2021-12",
      "url": "https://www.safekids.org/sites/default/files/documents/rail_safety_fact_sheet_2021_dec2021.pdf",
-     "on": "2021-12"
+     "source": "Safe Kids Worldwide, Rail Safety Fact Sheet",
+     "finding": "In 2020, 35 children in the United States died from injuries after going onto railroad property where they should not be, and 51 more were hurt. The rate of these incidents among children fell by 38 percent between 2011 and 2020, but the death rate stayed about the same. Teaching children to stay off tracks still matters."
     }
    ]
   },
@@ -1212,12 +1212,12 @@
    ],
    "stages": {
     "0-2": "Babies and toddlers should not take or post photos. They are in front of the camera, and they can't yet understand who might see a picture or agree to it being shared. Parents can take lots of pictures and keep most of them private, sending them only to family they trust.",
+    "18+": "Young adults choose for themselves. They do best when they think about who will see a photo years from now, ask people before posting pictures of them, and use their skill to keep family memories and do good work.",
     "3-5": "Young children can take photos of flowers, pets and family with a grown-up right beside them, which helps them notice and enjoy the world around them. Parents still choose what gets shared, and they can start one simple rule: we ask before we take or share someone's picture.",
     "6-8": "Children this age can use a family camera or a tablet with no sharing turned on. Photos stay in the family. They can learn three simple ideas: never send a picture to someone you don't know, never take a picture of anyone in the bathroom or getting dressed, and always tell a parent if anyone asks for a photo.",
     "9-11": "Children can take photos for school, hobbies and family history. Posting should wait, or parents should approve every post. Kids this age compare themselves to others more and more, so it's a good time to show how filters and editing change faces and bodies in pictures.",
     "12-14": "Young teens can begin sharing a few photos on private accounts with family rules they help make, and parents should talk with them often. They need to hear clearly that anyone who asks for a private photo, or threatens them over one, is doing wrong, and that they will be helped, not punished, if they tell.",
-    "15-17": "Older teens can run their own accounts, take on bigger photo projects and handle their own privacy settings, while parents stay close and ready to help. Talk together about photos that are faked or changed to hurt someone. Remind them that a picture sent to anyone may be kept forever.",
-    "18+": "Young adults choose for themselves. They do best when they think about who will see a photo years from now, ask people before posting pictures of them, and use their skill to keep family memories and do good work."
+    "15-17": "Older teens can run their own accounts, take on bigger photo projects and handle their own privacy settings, while parents stay close and ready to help. Talk together about photos that are faked or changed to hurt someone. Remind them that a picture sent to anyone may be kept forever."
    },
    "builtOn": [
     "telescope",
@@ -1231,27 +1231,27 @@
    "experts": [
     {
      "say": "The FBI warns that sextortion is rising: strangers trick young people into sending private photos and then threaten them. Teenage boys are often the targets. The FBI says parents should talk with children ahead of time so they know this can happen and feel safe coming to a parent for help.",
+     "url": "https://cbsaustin.com/news/local/the-receipts-local-fbi-agents-detail-how-sextortion-schemes-target-teens",
      "who": "FBI agents, San Antonio and Austin area",
-     "source": "CBS Austin",
-     "url": "https://cbsaustin.com/news/local/the-receipts-local-fbi-agents-detail-how-sextortion-schemes-target-teens"
+     "source": "CBS Austin"
     },
     {
      "say": "FBI investigators say they are seeing these photo schemes at younger and younger ages. They encourage parents to be active and involved in their children's social media, not to wait until something goes wrong.",
+     "url": "https://www.wtae.com/article/fbi-sends-warning-about-sextortion-schemes-targeting-children/70522084",
      "who": "FBI Pittsburgh Field Office",
-     "source": "WTAE",
-     "url": "https://www.wtae.com/article/fbi-sends-warning-about-sextortion-schemes-targeting-children/70522084"
+     "source": "WTAE"
     },
     {
      "say": "Child-safety researchers say that as new tools make it easy to change any photo, fake nude pictures of real young people have already become a real problem that teens have to deal with. Children need to understand that fake pictures still hurt real people.",
+     "url": "https://www.thorn.org/research/library/deepfake-nudes-and-young-people/",
      "who": "Thorn, a nonprofit that researches child safety online",
-     "source": "Thorn research",
-     "url": "https://www.thorn.org/research/library/deepfake-nudes-and-young-people/"
+     "source": "Thorn research"
     },
     {
      "say": "Researchers who reviewed studies of parents sharing photos say there is real good here: families use photos to stay close and keep memories. They also call on parents to share with care and on professionals to help families understand the risks.",
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12344405/",
      "who": "Authors of a 2025 systematic review",
-     "source": "PubMed Central",
-     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12344405/"
+     "source": "PubMed Central"
     }
    ],
    "ldsWork": [
@@ -1268,28 +1268,28 @@
    ],
    "studies": [
     {
-     "finding": "In an experiment with teenage girls, edited and reshaped photos of other girls on Instagram led to more worries about their own bodies, mostly in girls who tend to compare themselves with others. Many girls didn't notice how much the photos had been changed, and they liked the edited ones better. (A 2025 research review describes this 2018 study.)",
-     "source": "Springer research chapter, 'Social Media Use, Body Image Concerns, and Disordered Eating Among Adolescents'",
+     "on": "2025",
      "url": "https://link.springer.com/chapter/10.1007/978-3-031-69362-5_21",
-     "on": "2025"
+     "source": "Springer research chapter, 'Social Media Use, Body Image Concerns, and Disordered Eating Among Adolescents'",
+     "finding": "In an experiment with teenage girls, edited and reshaped photos of other girls on Instagram led to more worries about their own bodies, mostly in girls who tend to compare themselves with others. Many girls didn't notice how much the photos had been changed, and they liked the edited ones better. (A 2025 research review describes this 2018 study.)"
     },
     {
-     "finding": "In a survey of 1,200 young people aged 13 to 20, about 1 in 17 teens said someone had used technology to make fake nude pictures of them. 84% of teens said these fakes are harmful, but 16% thought they were not a serious problem because they are 'not real.'",
-     "source": "Thorn, Deepfake Nudes & Young People",
+     "on": "2025",
      "url": "https://www.thorn.org/blog/deepfake-nudes-are-a-harmful-reality-for-youth-new-research-from-thorn/",
-     "on": "2025"
+     "source": "Thorn, Deepfake Nudes & Young People",
+     "finding": "In a survey of 1,200 young people aged 13 to 20, about 1 in 17 teens said someone had used technology to make fake nude pictures of them. 84% of teens said these fakes are harmful, but 16% thought they were not a serious problem because they are 'not real.'"
     },
     {
-     "finding": "A 2025 review of many studies found that parents mostly share photos of their children to show pride, keep family informed and save memories. The researchers asked parents to be 'mindful,' weighing what they want against what is best for the child now and later.",
-     "source": "Systematic review, 'Parents' Sharenting Behaviours' (PubMed Central)",
+     "on": "2025-07-16",
      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12344405/",
-     "on": "2025-07-16"
+     "source": "Systematic review, 'Parents' Sharenting Behaviours' (PubMed Central)",
+     "finding": "A 2025 review of many studies found that parents mostly share photos of their children to show pride, keep family informed and save memories. The researchers asked parents to be 'mindful,' weighing what they want against what is best for the child now and later."
     },
     {
-     "finding": "When teenagers were asked about their parents posting about them, they said they liked happy posts such as holiday photos and birthday wishes. But the study also found that these posts can cause tension between parents and teens, which is a good reason to talk with your child before posting.",
-     "source": "Peleg, 'To Share or Not to Share: Adolescents' Experience With Sharenting,' Children & Society",
+     "on": "2025-04-01",
      "url": "https://onlinelibrary.wiley.com/doi/10.1111/chso.12963",
-     "on": "2025-04-01"
+     "source": "Peleg, 'To Share or Not to Share: Adolescents' Experience With Sharenting,' Children & Society",
+     "finding": "When teenagers were asked about their parents posting about them, they said they liked happy posts such as holiday photos and birthday wishes. But the study also found that these posts can cause tension between parents and teens, which is a good reason to talk with your child before posting."
     }
    ]
   },
@@ -4075,12 +4075,12 @@
    "modern": true,
    "stages": {
     "0-2": "No virtual reality for babies and toddlers. They learn by touching, crawling and looking at real faces, and their eyes and balance are only starting to develop.",
+    "18+": "Young adults can use VR freely and wisely. Encourage them to use it for learning, work and service, and to make sure it doesn't crowd out sleep, real friends or family.",
     "3-5": "No headsets yet. Young children often can't tell pretend from real, and makers set minimum ages for good reason, so real toys, books and play are better at this age.",
     "6-8": "It's best to wait. If a child tries a headset once, for example in a museum, keep it to a few minutes with a grown-up watching, and never let them use social VR, where they would meet strangers.",
     "9-11": "Many headset makers now allow children from about age 10, but only on an account a parent sets up and manages. Keep sessions short and in a shared room, take breaks, and use only apps you have checked yourself, because children this age still need help judging what is safe.",
     "12-14": "Some careful use is fine with time limits and the headset kept in a family room. Talk often about the strangers your child may meet in social VR and how to block, mute or leave, because young teens want to fit in and may not speak up when something feels wrong.",
-    "15-17": "Teens can use VR more on their own, while parents keep talking with them and agree on limits for time and for social apps. Teens are building judgment and habits that will last, so help them choose learning and creative uses as well as games.",
-    "18+": "Young adults can use VR freely and wisely. Encourage them to use it for learning, work and service, and to make sure it doesn't crowd out sleep, real friends or family."
+    "15-17": "Teens can use VR more on their own, while parents keep talking with them and agree on limits for time and for social apps. Teens are building judgment and habits that will last, so help them choose learning and creative uses as well as games."
    },
    "builtOn": [
     "tv",
@@ -4095,27 +4095,27 @@
    "experts": [
     {
      "say": "Children are meeting new kinds of harassment in social VR, and parents often can't see or hear it while it happens.",
+     "url": "https://dl.acm.org/doi/10.1145/3652867",
      "who": "Human-computer interaction researchers",
-     "source": "ACM Transactions on Computer-Human Interaction",
-     "url": "https://dl.acm.org/doi/10.1145/3652867"
+     "source": "ACM Transactions on Computer-Human Interaction"
     },
     {
      "say": "Children, parents and experts all worry about how much freedom children have in social VR, about rising harassment, and about the lack of good safety and supervision tools. Better built-in protections are needed.",
+     "url": "https://theses.gla.ac.uk/85863/",
      "who": "University of Glasgow researchers",
-     "source": "Enlighten Theses, University of Glasgow",
-     "url": "https://theses.gla.ac.uk/85863/"
+     "source": "Enlighten Theses, University of Glasgow"
     },
     {
      "say": "Letting children as young as 10 use Quest headsets raises safety and health concerns, and much of the job of keeping children safe now falls on parents.",
+     "url": "https://www.engadget.com/meta-will-lower-the-quest-headsets-recommended-age-from-13-to-10-211153535.html",
      "who": "Technology reporters",
-     "source": "Engadget",
-     "url": "https://www.engadget.com/meta-will-lower-the-quest-headsets-recommended-age-from-13-to-10-211153535.html"
+     "source": "Engadget"
     },
     {
      "say": "VR is seen as a promising new tool for helping children practice attention and thinking skills, but the research is still early.",
+     "url": "https://pediatrics.jmir.org/2025/1/e66617/citations",
      "who": "Clinical researchers",
-     "source": "JMIR Pediatrics and Parenting",
-     "url": "https://pediatrics.jmir.org/2025/1/e66617/citations"
+     "source": "JMIR Pediatrics and Parenting"
     }
    ],
    "ldsWork": [
@@ -4132,28 +4132,28 @@
    ],
    "studies": [
     {
-     "finding": "Children aged 10 to 12 played VR for 60 minutes a day over several days. The researchers found that this moderate daily use did not harm their eyesight, balance or thinking in the short term. This was a small, short study, so we still don't know much about long-term effects.",
-     "source": "Silva et al., Frontiers in Virtual Reality",
+     "on": "2025-07-02",
      "url": "https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2025.1547198/full",
-     "on": "2025-07-02"
+     "source": "Silva et al., Frontiers in Virtual Reality",
+     "finding": "Children aged 10 to 12 played VR for 60 minutes a day over several days. The researchers found that this moderate daily use did not harm their eyesight, balance or thinking in the short term. This was a small, short study, so we still don't know much about long-term effects."
     },
     {
-     "finding": "Researchers who studied children in social VR apps such as Rec Room and VRChat found that children often faced harassment, including social situations far beyond their maturity. They also found that the safety features did not work well.",
-     "source": "\"Abracadabra, Block the Bullies!\" ACM Interaction Design and Children conference",
+     "on": "2025",
      "url": "https://dl.acm.org/doi/full/10.1145/3713043.3728850",
-     "on": "2025"
+     "source": "\"Abracadabra, Block the Bullies!\" ACM Interaction Design and Children conference",
+     "finding": "Researchers who studied children in social VR apps such as Rec Room and VRChat found that children often faced harassment, including social situations far beyond their maturity. They also found that the safety features did not work well."
     },
     {
-     "finding": "Meta lowered the minimum age for Quest headsets from 13 to 10. Accounts for children aged 10 to 12 must be set up and managed by a parent, which means parents are responsible for supervising.",
-     "source": "CBS News",
+     "on": "2023",
      "url": "https://www.cbsnews.com/sanfrancisco/news/meta-quest-vr-headsets-facebook-parent-lowers-minimum-age-to-10/",
-     "on": "2023"
+     "source": "CBS News",
+     "finding": "Meta lowered the minimum age for Quest headsets from 13 to 10. Accounts for children aged 10 to 12 must be set up and managed by a parent, which means parents are responsible for supervising."
     },
     {
-     "finding": "A VR game designed to train attention showed early promise for children with ADHD symptoms. The researchers called these results preliminary, so it is not yet a proven treatment.",
-     "source": "JMIR Pediatrics and Parenting",
+     "on": "2025",
      "url": "https://pediatrics.jmir.org/2025/1/e66617/citations",
-     "on": "2025"
+     "source": "JMIR Pediatrics and Parenting",
+     "finding": "A VR game designed to train attention showed early promise for children with ADHD symptoms. The researchers called these results preliminary, so it is not yet a proven treatment."
     }
    ]
   },
@@ -4823,7 +4823,7 @@
   }
  ],
  "updated": "2026-12-14",
- "version": 39,
+ "version": 40,
  "agesNote": "Children do not grow all at once. What a two-year-old needs from a screen (almost nothing) and what a sixteen-year-old needs (practice governing themselves) are different, so this guide is written by stage: Babies & Toddlers, then the same six stages the Morning Lantern uses. The stages follow how a child's mind, body and conscience develop, and lean on the American Academy of Pediatrics, the World Health Organization, the U.S. Surgeon General and the American Psychological Association, and on the counsel in For the Strength of Youth. Every line is a starting point for a family's own rules, not a substitute for them.",
  "principle": "Light and knowledge build on light and knowledge. Nothing is invented alone: every new thing stands on something that came before it, and Heavenly Father gives it so His work can go forward. The same tool can bless a family or hurt one. Knowing which is which is the whole lesson.",
  "modernNote": "The parent's guide - what it can do to a child, what to stay away from, blessing others, and what fits at each age - is written for the tools of today, from the Internet on. The older technologies are here for the story of how one light led to the next.",
@@ -4857,5 +4857,206 @@
    "name": "Common Sense Media"
   }
  ],
- "agesVersion": 2
+ "agesVersion": 2,
+ "parents": [
+  {
+   "week": "2026-12-14",
+   "on": "2026-12-14",
+   "intro": "This week's research keeps coming back to one simple thing: sleep, talks and real people matter most. Screens can bless our families when we choose how and when to use them, and new rules help most when we keep talking with our kids at home.",
+   "points": [
+    {
+     "t": "Let phones sleep outside the bedroom",
+     "kind": "home",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "New studies found that teens spend about 50 minutes to almost an hour on their phones after bedtime on school nights, mostly on social media. Teens who used their phones more at night slept less and felt sleepier the next day, and younger children with more screen time also slept worse.",
+     "todo": "Pick one spot outside the bedrooms where every phone in the family, yours too, charges overnight.",
+     "sources": [
+      {
+       "source": "Medical Xpress (study by Nagata and colleagues in Sleep Health)",
+       "url": "https://medicalxpress.com/news/2026-12-teens-hour-scrolling-wee-hours.html",
+       "tech": "smartphone",
+       "on": "2026-12-12"
+      },
+      {
+       "source": "U.S. News & World Report (HealthDay)",
+       "url": "https://www.usnews.com/news/health-news/articles/2026-12-07/teens-spend-nearly-an-hour-scrolling-into-the-wee-hours-of-school-nights",
+       "tech": "smartphone",
+       "on": "2026-12-11"
+      },
+      {
+       "source": "Frontiers in Public Health",
+       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1996922/full",
+       "tech": "smartphone",
+       "on": "2026-12-14"
+      }
+     ]
+    },
+    {
+     "t": "Turn screens off a little earlier for little ones",
+     "kind": "home",
+     "stages": [
+      "3-5",
+      "6-8"
+     ],
+     "means": "A study of preschoolers found that turning the TV off earlier before bed went along with longer sleep, even when total screen time stayed the same. Another study linked more screen time with less sleep. It shows the two go together, but it does not prove that screens are the cause.",
+     "todo": "Start a short quiet time with no screens before bed, with a story, a song or a prayer.",
+     "sources": [
+      {
+       "source": "Frontiers in Sleep (Wilder, Spencer and Riggins, 2026)",
+       "url": "https://www.frontiersin.org/journals/sleep/articles/10.3389/frsle.2026.1783027/full",
+       "tech": "tv",
+       "on": "2026-12-08"
+      },
+      {
+       "source": "World Journal of Clinical Pediatrics (PubMed Central)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720633",
+       "tech": "tablet",
+       "on": "2026-12-14"
+      }
+     ]
+    },
+    {
+     "t": "For babies and toddlers, less screen time is better",
+     "kind": "harm",
+     "stages": [
+      "0-2",
+      "3-5"
+     ],
+     "means": "Studies found that a lot of screen time in the baby and toddler years was linked to slower skills by age 3, mostly skills that use small hand movements, and to weaker memory and school results later on. This shows a link, not proof that screens caused it, and how and when screens were used mattered too.",
+     "todo": "Swap one screen time each day for blocks, crayons or a picture book on your lap.",
+     "sources": [
+      {
+       "source": "Frontiers in Public Health (University of Pécs)",
+       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1934086/full",
+       "tech": "tablet",
+       "on": "2026-12-10"
+      },
+      {
+       "source": "ScienceDaily",
+       "url": "https://www.sciencedaily.com/releases/2026/11/261126033220.htm",
+       "tech": "tablet",
+       "on": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "t": "A chatbot can help, but it is not a doctor or a friend",
+     "kind": "teach",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17",
+      "18+"
+     ],
+     "means": "Many children use AI, often from about age 7, and some do so without their parents knowing. Some teens turn to chatbots because they are always there, and some people found that chatbots made unhealthy eating habits worse. Research says these tools can help, but they work best alongside caring people, not in place of them.",
+     "todo": "Ask your child which AI tools they have tried, and tell them they can always come to you first.",
+     "sources": [
+      {
+       "source": "NPR (December 12, 2026)",
+       "url": "https://www.wwno.org/npr-news/2026-12-12/when-people-with-eating-disorders-turn-to-ai-chatbots-sick-choices-can-happen",
+       "tech": "ai",
+       "on": "2026-12-13"
+      },
+      {
+       "source": "Children (MDPI), scoping review",
+       "url": "https://www.mdpi.com/2227-9067/13/12/1741",
+       "tech": "ai",
+       "on": "2026-12-12"
+      },
+      {
+       "source": "European Journal of Pediatrics (Springer)",
+       "url": "https://link.springer.com/article/10.1007/s00431-026-07708-6",
+       "tech": "ai",
+       "on": "2026-12-08"
+      },
+      {
+       "source": "eSafety Adviser (reporting Ofcom research)",
+       "url": "https://www.esafety-adviser.com/online-safety-weekly-update-2nd-december-2026/",
+       "tech": "ai",
+       "on": "2026-12-06"
+      }
+     ]
+    },
+    {
+     "t": "How screens are used can matter as much as how long",
+     "kind": "good",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "One study found that teens who used social media more did not always feel worse about themselves. Another found that children with more screen time thought a little better as teens. This research is early and mixed, so what children do on a screen is worth watching, not only the clock.",
+     "todo": "Sit with your child for ten minutes and enjoy one good thing they like doing on a screen.",
+     "sources": [
+      {
+       "source": "WDIV ClickOnDetroit (reporting on a Michigan State University study)",
+       "url": "https://www.clickondetroit.com/news/local/2026/12/08/is-social-media-hurting-teens-self-esteem/",
+       "tech": "social",
+       "on": "2026-12-14"
+      },
+      {
+       "source": "ScienceDaily (Finnish eight-year study)",
+       "url": "https://www.sciencedaily.com/releases/2026/11/261116014725.htm",
+       "tech": "tv",
+       "on": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "t": "New rules help, but home talks matter most",
+     "kind": "law",
+     "stages": [
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "A year after Australia's under-16 ban, 91 out of every 100 young teens asked said they used social media about as much as before, and more parents did not know their kids were on it. Places like Massachusetts are moving toward phone-free school days, but no rule takes the place of loving, open talks at home.",
+     "todo": "Ask your child, kindly and without scolding, which apps they and their friends really use.",
+     "sources": [
+      {
+       "source": "Nieman Lab (reporting on a study in JAMA Pediatrics)",
+       "url": "https://www.niemanlab.org/reading/one-year-into-australias-social-media-ban-a-new-study-suggests-most-teens-shock-are-still-scrolling/",
+       "tech": "social",
+       "on": "2026-12-14"
+      },
+      {
+       "source": "Crikey",
+       "url": "https://www.crikey.com.au/2026/12/09/teen-social-media-ban-australia-one-year-impact-online-safety/",
+       "tech": "social",
+       "on": "2026-12-11"
+      },
+      {
+       "source": "Phys.org (University of Newcastle and HMRI research)",
+       "url": "https://phys.org/news/2026-12-parents-teens-social-media.html",
+       "tech": "social",
+       "on": "2026-12-10"
+      },
+      {
+       "source": "GBH News",
+       "url": "https://www.wgbh.org/news/local/2026-12-10/school-cell-phone-ban-social-media-restrictions-for-minors-approved-by-mass-lawmakers",
+       "tech": "social",
+       "on": "2026-12-12"
+      }
+     ]
+    }
+   ],
+   "stages": {
+    "0-2": "The American Academy of Pediatrics advises no screens for babies under about 18 months, except video calls with family. New research links lots of early screen time with slower skills, so choose play with your hands and face-to-face time.",
+    "3-5": "Keep screen time short and watch together when you can, as the American Academy of Pediatrics and the WHO advise. Try turning the TV off a little earlier before bed, which went along with longer sleep in preschoolers.",
+    "6-8": "Many children start using AI around age 7, sometimes without parents knowing. Gently ask what they have tried, and remind them that a talking tool is not a real friend.",
+    "9-11": "More screen time went along with worse sleep in primary school children. Set up a family charging spot outside the bedrooms before the habits of the teen years begin.",
+    "12-14": "Teens lose sleep to phones after bedtime, mostly on social media. Agree together on a time when phones go to bed, and talk openly about which apps they use instead of relying on rules alone.",
+    "15-17": "Some teens turn to chatbots because they are always there, and chatbots can give unsafe advice about food and the body. Let your teen know they can always come to you or a real helper when they are struggling.",
+    "18+": "Young adults learn most from what they see us do. Put your own phone away at night and talk to real people, not only a chatbot, when life feels hard."
+   },
+   "ask": "How can we use our screens this week to bless someone, the way Jesus would?"
+  }
+ ]
 }
