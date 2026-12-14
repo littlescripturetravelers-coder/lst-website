@@ -51,7 +51,7 @@ SB_KEY     = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 OA_KEY     = os.environ.get("OPENAI_API_KEY", "").strip()
 HERE       = os.path.dirname(os.path.abspath(__file__))
 FEED_DIR   = os.path.join(HERE, "timeline-feed")
-ROW        = {"tech": "tech", "deep": "tech", "signs": "signs", "asks": "signs", "discoveries": "discoveries", "findasks": "discoveries", "studies": "studies", "regions": "regions", "regionasks": "regions", "tribes": "tribes"}[JOB]
+ROW        = {"tech": "tech", "parents": "tech", "deep": "tech", "signs": "signs", "asks": "signs", "discoveries": "discoveries", "findasks": "discoveries", "studies": "studies", "regions": "regions", "regionasks": "regions", "tribes": "tribes"}[JOB]
 REGIONS_FILE = os.path.join(HERE, "..", "data", "regions.js")
 TRIBES_FILE  = os.path.join(HERE, "..", "data", "tribes.js")
 TRIBES_PER   = int(os.environ.get("TRIBES_PER_RUN") or "10")
@@ -280,6 +280,90 @@ def run_tech(body):
         added_ms += 1
     print("tech: %d notes, %d new technologies, %d milestones" % (added_notes, added_items, added_ms))
     return added_notes + added_items + added_ms
+
+# ── RAISING KIDS WITH TECHNOLOGY: the parents' weekly guide ───────────────────
+# Levi, 14 Dec 2026: "a tool that is so useful and good for parents to help arm them with the best information on how to go
+# about using technology in the home and helping their kids learn it and the harms of it for the kids and what is great with it
+# ... from our finding we get each week ... at all the developmental stages". Once a week (Mondays, inside the daily tech run,
+# or when the last one is more than 7 days old) Claude reads what the scans found in the last 10 days (the notes and the
+# milestones, each with its source) and writes the week for parents: a short summary, 3 to 6 points (what it means for your
+# family, one thing to try this week, which ages, its sources), one tip for each of the seven stages and a dinner question.
+# No web search: only what the scans already found and sourced, so it costs about a cent or two a week.
+PARENT_KINDS = ("harm", "good", "teach", "home", "law")
+PARENT_WEEKS = 12
+def week_of(d):
+    return (d - datetime.timedelta(days=d.weekday())).isoformat()
+
+def parents_due(body):
+    weeks = body.get("parents") if isinstance(body.get("parents"), list) else []
+    last = (weeks[0] or {}).get("on", "") if weeks else ""
+    today = datetime.date.today()
+    if not last: return True
+    if last >= week_of(today): return False
+    return today.weekday() == 0 or last < (today - datetime.timedelta(days=7)).isoformat()
+
+def run_parents(body, force=False):
+    if not force and not parents_due(body): return 0
+    items = [x for x in body.get("items", []) if isinstance(x, dict)]
+    since = (datetime.date.today() - datetime.timedelta(days=10)).isoformat()
+    found = []
+    for it in items:
+        for n in it.get("learned") or []:
+            if isinstance(n, dict) and str(n.get("on", "")) >= since and n.get("note") and n.get("url"):
+                found.append({"tech": it.get("name"), "id": it.get("id"), "on": n.get("on"), "text": n.get("note"), "source": n.get("source") or "source", "url": n.get("url")})
+        for m in it.get("milestones") or []:
+            if isinstance(m, dict) and str(m.get("added") or m.get("on") or "") >= since and m.get("url"):
+                found.append({"tech": it.get("name"), "id": it.get("id"), "on": m.get("on"), "text": "%s. %s" % (m.get("t"), m.get("de") or ""), "source": m.get("source") or "source", "url": m.get("url")})
+    found.sort(key=lambda x: str(x.get("on") or ""), reverse=True); found = found[:30]
+    if len(found) < 2:
+        print("parents: too little found in the last 10 days (%d); next week" % len(found)); return 0
+    listing = "\n".join("%d. [%s, %s] %s (%s)" % (k, x["tech"], x["on"], x["text"], x["source"]) for k, x in enumerate(found))
+    instructions = ("You write the weekly guide 'Raising Kids with Technology' for Little Scripture Travelers, a family scripture app "
+                    "for Christian and Latter-day Saint parents of young children and teens. " + TEXT_RULES +
+                    " Say God or Jesus, nothing only one church teaches.")
+    prompt = ("Today is %s. These are this week's findings about technology and children, each already sourced:\n%s\n\n"
+              "Write this week's guide for parents, from these findings only (do not search the web, never add a fact that is not in them):\n"
+              "- intro: 2 short sentences, what parents most need to know this week, calm and hopeful.\n"
+              "- points: 3 to 6, the most useful for a parent at home. Each: t (a headline under 80 letters), kind (one of: harm = a harm "
+              "to watch for, good = something good it does for children, teach = how to help them learn it well, home = a home rule or "
+              "habit, law = a new law or rule), stages (which of these ages it fits: 0-2, 3-5, 6-8, 9-11, 12-14, 15-17, 18+), means (1-2 "
+              "sentences: what it means for your family), todo (one small thing to try this week, starting with a verb), n (the numbers "
+              "of the findings it rests on). Weigh harms and goods honestly; when the research is early or mixed, say so.\n"
+              "- stages: for EACH of the seven ages above, one practical tip (1-2 sentences) for a parent of a child that age this week, "
+              "drawn from the findings where they fit, otherwise from well-established guidance (the American Academy of Pediatrics, "
+              "the WHO), never invented numbers.\n"
+              "- ask: one short question (under 20 words) a family could talk about at dinner, from a gospel point of view.\n\n"
+              "Answer with JSON only: {\"intro\":\"...\",\"points\":[{\"t\":\"...\",\"kind\":\"harm\",\"stages\":[\"6-8\"],\"means\":\"...\","
+              "\"todo\":\"...\",\"n\":[0]}],\"stages\":{\"0-2\":\"...\"},\"ask\":\"...\"}") % (TODAY, listing)
+    try:
+        ans = ask(instructions, prompt, searches=1)
+    except NoCredits: raise
+    except Exception as e:
+        print("parents: skipped:", e); return 0
+    points = []
+    for p in [x for x in (ans.get("points") or []) if isinstance(x, dict)][:6]:
+        t = clean_str(p.get("t"), 90); means = clean_str(p.get("means"), 400); todo = clean_str(p.get("todo"), 260)
+        if not (t and means and todo): continue
+        srcs = []
+        for k in p.get("n") or []:
+            try: k = int(k)
+            except Exception: continue
+            if 0 <= k < len(found) and not any(s["url"] == found[k]["url"] for s in srcs):
+                srcs.append({"source": clean_str(found[k]["source"], 120), "url": found[k]["url"], "tech": found[k]["id"], "on": found[k]["on"]})
+        if not srcs: continue      # every point rests on a sourced finding
+        st = [x for x in (p.get("stages") or []) if x in STAGE_KEYS] or list(STAGE_KEYS)
+        kind = p.get("kind") if p.get("kind") in PARENT_KINDS else "home"
+        points.append({"t": t, "kind": kind, "stages": st, "means": means, "todo": todo, "sources": srcs[:4]})
+    stages = {k: clean_str((ans.get("stages") or {}).get(k), 320) for k in STAGE_KEYS if clean_str((ans.get("stages") or {}).get(k), 320)}
+    if len(points) < 2:
+        print("parents: the answer had too few sourced points; next week"); return 0
+    week = {"week": week_of(datetime.date.today()), "on": TODAY, "intro": clean_str(ans.get("intro"), 400), "points": points, "stages": stages}
+    q = clean_ask(ans.get("ask"))
+    if q: week["ask"] = q
+    weeks = [w for w in (body.get("parents") if isinstance(body.get("parents"), list) else []) if isinstance(w, dict) and w.get("week") != week["week"]]
+    body["parents"] = ([week] + weeks)[:PARENT_WEEKS]
+    print("parents: the week of %s, %d points, %d stage tips" % (week["week"], len(points), len(stages)))
+    return 1
 
 # ── deep: a card's parent guide, by stage, with studies and experts ─────────
 STAGE_KEYS = ["0-2", "3-5", "6-8", "9-11", "12-14", "15-17", "18+"]
@@ -821,7 +905,7 @@ def run_signs(body):
 body = read_row()
 seeded = body.pop("_seed_merged", None) is not None
 try:
-    changed = run_tech(body) if JOB == "tech" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else region_asks(body) if JOB == "regionasks" else find_asks(body.get("items", [])) if JOB == "findasks" else run_discoveries(body)
+    changed = (run_tech(body) + run_parents(body)) if JOB == "tech" else run_parents(body, True) if JOB == "parents" else run_deep(body) if JOB == "deep" else run_signs(body) if JOB == "signs" else run_asks(body) if JOB == "asks" else run_studies(body) if JOB == "studies" else run_regions(body) if JOB == "regions" else run_tribes(body) if JOB == "tribes" else region_asks(body) if JOB == "regionasks" else find_asks(body.get("items", [])) if JOB == "findasks" else run_discoveries(body)
 except NoCredits as e:
     print("timeline-watch: STOPPED. " + str(e), file=sys.stderr)
     print("timeline-watch: STOPPED. " + str(e))

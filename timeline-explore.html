@@ -1805,6 +1805,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#F472B6">My Family History</b>
         <em>Add your own family to the timeline</em></span>
       <span class="sm-arr">&#8250;</span></div>
+    <div class="sm-item" onclick="smGo('kidstech')">
+      <span class="sm-ico" style="color:#F5C518"><i data-lli=family></i></span>
+      <span class="sm-txt"><b style="color:#F5C518">Raising Kids with Technology</b>
+        <em>For parents, new every Monday: the harms, the good, how to help them learn it, and your home plan, for every age</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('tech')">
       <span class="sm-ico" style="color:#22D3EE"><i data-lli=bulb></i></span>
       <span class="sm-txt"><b style="color:#22D3EE">Technology for Good</b>
@@ -12210,6 +12215,7 @@ function smGo(which){
       else if(which==="systems") openSystems();
       else if(which==="tribes") openTribes();
       else if(which==="atonement") openAtonement();
+      else if(which==="kidstech") openTechGuide("parents");
       else if(which==="tech")   openTechGuide("tech");
       else if(which==="finds")  openTechGuide("finds");
       else if(which==="temples") openChurchGuide("temples");
@@ -12667,6 +12673,7 @@ setTimeout(chFetch,1200);
     <button id="tg-close" onclick="closeTechGuide()">&#10005;</button>
   </div>
   <div id="tg-tabs">
+    <button class="tg-tab" id="tg-tab-parents" onclick="tgTab('parents')"><i data-lli=family></i> For parents</button>
     <button class="tg-tab on" id="tg-tab-tech" onclick="tgTab('tech')"><i data-lli=bulb></i> Technology</button>
     <button class="tg-tab" id="tg-tab-ages" onclick="tgTab('ages')"><i data-lli=family></i> By age</button>
     <button class="tg-tab" id="tg-tab-learn" onclick="tgTab('learn')"><i data-lli=microscope></i> What we are learning</button>
@@ -12972,6 +12979,72 @@ function openNewWeek(){
   if(window.LST_SIGNS){ take(); return; }
   var sc=document.createElement("script"); sc.src="data/signs.js"; sc.onload=take; sc.onerror=function(){ SIGNS={signs:[]}; go(); }; document.head.appendChild(sc);
 }
+/* ── RAISING KIDS WITH TECHNOLOGY (Levi, 14 Dec 2026: "a tool that is so useful and good for parents to help arm them with
+   the best information on how to go about using technology in the home and helping their kids learn it and the harms of it
+   for the kids and what is great with it ... from our finding we get each week ... at all the developmental stages"):
+   the Technology guide's first tab. Pick a child's age; the week's guide for parents (written every Monday by the Timeline
+   watch from the week's sourced findings, TG.tech.parents, newest first, older weeks with the arrows): a summary, the tip
+   for that age, the points that fit it (Watch out / Good news / Help them learn it / At home / New rule or law, what it means,
+   Try this week, its sources), Talk about it; then that age's own guide (what is growing, what fits, Our home plan with ticks
+   kept on this device, watch for, bless others, technology by technology) and the newest findings. Read from what the
+   timeline already holds, so it costs nothing to open. */
+var PTG_KIND={harm:["#F87171","Watch out"],good:["#34D399","Good news"],teach:["#22D3EE","Help them learn it"],home:["#F5C518","At home"],law:["#C4B5FD","New rule or law"]};
+var PTG={stage:"",wk:0};
+try{ PTG.stage=localStorage.getItem("lst_ptg_stage")||""; }catch(e){}
+function ptgKey(s){ return String(s&&s.years||"").replace(" to ","-").replace(" and up","+"); }
+function ptgStage(k){ PTG.stage=(PTG.stage===k?"":k); try{ localStorage.setItem("lst_ptg_stage",PTG.stage); }catch(e){} tgRender(); }
+function ptgWeek(d){ var n=((TG.tech&&TG.tech.parents)||[]).length; PTG.wk=Math.max(0,Math.min(n-1,PTG.wk+d)); tgRender(); }
+function ptgPlanGet(){ try{ return JSON.parse(localStorage.getItem("lst_ptg_plan")||"{}")||{}; }catch(e){ return {}; } }
+function ptgPlan(k,i){ var p=ptgPlanGet(), a=Array.isArray(p[k])?p[k]:[], j=a.indexOf(i); if(j>=0) a.splice(j,1); else a.push(i); p[k]=a;
+  try{ localStorage.setItem("lst_ptg_plan",JSON.stringify(p)); }catch(e){} tgRender(); }
+function ptgDay(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||"")); if(!m) return tgEsc(iso||"");
+  return ["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2]-1]+" "+(+m[3])+", "+m[1]; }
+function ptgSrcs(arr){ return (arr||[]).map(function(s){ if(!s) return ""; var u=/^https?:\/\//.test(String(s.url||""))?s.url:"";
+  return u?"<a href='"+tgEsc(u)+"' target='_blank' rel='noopener'>&#128279; "+tgEsc(s.source||"source")+"</a>":"<span>"+tgEsc(s.source||"")+"</span>"; }).join(""); }
+function parentsHtml(){
+  var T=TG.tech||{}, ages=(T.ages||[]).filter(function(s){ return s&&s.years; }), weeks=Array.isArray(T.parents)?T.parents.filter(function(w){ return w&&Array.isArray(w.points); }):[];
+  var st=null; ages.forEach(function(s){ if(ptgKey(s)===PTG.stage) st=s; }); if(!st) PTG.stage="";
+  var k=PTG.stage, h="<style>.ptg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.ptg-chip{font-family:Fredoka,sans-serif;font-weight:600;font-size:12px;padding:7px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:none;color:rgba(255,255,255,.75);cursor:pointer;line-height:1.15;text-align:left}.ptg-chip small{display:block;font-size:10px;opacity:.65;font-weight:500}.ptg-chip.on{background:#F5C518;border-color:#F5C518;color:#1B2D5F}.ptg-wk{display:flex;align-items:center;gap:8px;margin-bottom:4px}.ptg-wk b{flex:1;font-family:Fredoka,sans-serif;font-size:16px;color:#F5C518}.ptg-arr{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;font-size:16px;cursor:pointer}.ptg-arr:disabled{opacity:.25;cursor:default}.ptg-tip{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(91,211,220,.12);border-left:3px solid #5BD3DC;font-size:14px;line-height:1.5}.ptg-tip b{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#5BD3DC;margin-bottom:2px}.ptg-pt{margin:10px 0;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}.ptg-kind{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-bottom:5px}.ptg-t{font-family:Fredoka,sans-serif;font-weight:600;font-size:15.5px;line-height:1.3;margin-bottom:4px}.ptg-pt p{margin:4px 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}.ptg-do{margin-top:6px;padding:7px 10px;border-radius:10px;background:rgba(245,197,24,.1);font-size:13.5px;line-height:1.45}.ptg-do b{color:#F5C518}.ptg-src{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11.5px}.ptg-src a{color:#5BD3DC}.ptg-ages{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:4px}.ptg-plan{list-style:none;padding:0;margin:4px 0}.ptg-plan li{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:14px;line-height:1.45;cursor:pointer}.ptg-box{flex:0 0 20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:13px;color:#1B2D5F;margin-top:1px}.ptg-plan li.on .ptg-box{background:#34D399;border-color:#34D399}.ptg-plan li.on span{opacity:.7}.ptg-h{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;color:#fff;margin:18px 2px 6px}.ptg-more summary{cursor:pointer;color:#5BD3DC;font-weight:700;font-size:13px;margin:8px 0}.ptg-empty{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.7)}</style>";
+  h+="<div class='tg-fresh'>For parents &#183; written every Monday from what the week&#39;s searches found &#183; every point with its source</div>";
+  h+="<div class='tg-lab' style='color:#F5C518;margin:2px 2px 6px'>How old is your child?</div><div class='ptg-chips'>"
+    +"<button class='ptg-chip"+(k?"":" on")+"' onclick=\"ptgStage('')\">All ages<small>everything</small></button>"
+    +ages.map(function(s){ var kk=ptgKey(s); return "<button class='ptg-chip"+(kk===k?" on":"")+"' onclick=\"ptgStage('"+tgEsc(kk)+"')\">"+tgEsc(s.label)+"<small>"+tgEsc(s.years)+"</small></button>"; }).join("")+"</div>";
+  /* the week */
+  if(!weeks.length){ h+="<div class='ptg-empty'>The first week&#39;s guide for parents is being written. It comes every Monday, from that week&#39;s findings, each with its source. Meanwhile, pick an age above for its guide.</div>"; }
+  else{ if(PTG.wk>=weeks.length) PTG.wk=0; var w=weeks[PTG.wk];
+    h+="<div class='tg-card open'><div class='tg-detail' style='padding-top:10px'>";
+    h+="<div class='ptg-wk'><button class='ptg-arr' "+(PTG.wk>=weeks.length-1?"disabled":"")+" onclick='ptgWeek(1)' aria-label='The week before'>&#8249;</button><b>"+(PTG.wk?"The week of "+ptgDay(w.week):"This week for parents")+"</b><button class='ptg-arr' "+(PTG.wk?"":"disabled")+" onclick='ptgWeek(-1)' aria-label='The week after'>&#8250;</button></div>";
+    h+="<div class='tg-fresh' style='margin:0 0 6px'>Written "+ptgDay(w.on||w.week)+"</div>";
+    if(w.intro) h+="<div class='tg-p'>"+tgEsc(w.intro)+"</div>";
+    if(st&&w.stages&&w.stages[k]) h+="<div class='ptg-tip'><b>For your child, "+tgEsc(st.label)+" ("+tgEsc(st.years)+")</b>"+tgEsc(w.stages[k])+"</div>";
+    var pts=w.points.filter(function(p){ return p&&(!k||!Array.isArray(p.stages)||!p.stages.length||p.stages.indexOf(k)>=0); });
+    if(!pts.length) h+="<div class='ptg-empty'>Nothing this week is about this age. The tip above is for you, and All ages shows every point.</div>";
+    pts.forEach(function(p){ var kd=PTG_KIND[p.kind]||PTG_KIND.home;
+      var al=(!k&&Array.isArray(p.stages)&&p.stages.length&&p.stages.length<7)?"<div class='ptg-ages'>For ages "+tgEsc(p.stages.join(", "))+"</div>":"";
+      h+="<div class='ptg-pt'><span class='ptg-kind' style='background:"+kd[0]+"22;color:"+kd[0]+"'>"+kd[1]+"</span><div class='ptg-t'>"+tgEsc(p.t||"")+"</div>"
+        +"<p>"+tgEsc(p.means||"")+"</p>"+(p.todo?"<div class='ptg-do'><b>Try this week:</b> "+tgEsc(p.todo)+"</div>":"")+al+"<div class='ptg-src'>"+ptgSrcs(p.sources)+"</div></div>"; });
+    if(w.ask) h+="<div class='tg-ask'><b>Talk about it</b>"+tgEsc(w.ask)+"</div>";
+    h+="</div></div>"; }
+  /* the age's own guide */
+  if(st){ var plan=ptgPlanGet()[k]||[];
+    h+="<div class='ptg-h'>"+tgEsc(st.label)+" &#183; "+tgEsc(st.years)+"</div><div class='tg-card open'><div class='tg-detail' style='padding-top:6px'>";
+    if(st.growing) h+="<div class='tg-sec tg-talk'><div class='tg-lab'>What is growing at this age</div><div class='tg-p'>"+tgEsc(st.growing)+"</div></div>";
+    if((st.fits||[]).length) h+="<div class='tg-sec tg-good'><div class='tg-lab'>What is good at this age</div>"+tgList(st.fits)+"</div>";
+    if((st.rules||[]).length) h+="<div class='tg-sec tg-kids'><div class='tg-lab'>Our home plan &#183; tick what your family does</div><ul class='ptg-plan'>"
+      +st.rules.map(function(r,i){ var on=plan.indexOf(i)>=0; return "<li class='"+(on?"on":"")+"' onclick=\"ptgPlan('"+tgEsc(k)+"',"+i+")\"><span class='ptg-box'>"+(on?"&#10003;":"")+"</span><span>"+tgEsc(r)+"</span></li>"; }).join("")+"</ul></div>";
+    if((st.watch||[]).length) h+="<div class='tg-sec tg-bad'><div class='tg-lab'>Harms to watch for</div>"+tgList(st.watch)+"</div>";
+    if((st.bless||[]).length) h+="<div class='tg-sec tg-kids'><div class='tg-lab'>Help them bless others with it</div>"+tgList(st.bless)+"</div>";
+    var lines=""; (T.items||[]).forEach(function(it){ var ta=(typeof slTechAges==="function")?slTechAges(it):(it.stages||{}), t=ta&&ta[k]; if(t) lines+="<div class='tg-note'><b>"+tgEm(it.em)+" "+tgEsc(it.name)+"</b><span>"+tgEsc(t)+"</span></div>"; });
+    if(lines) h+="<details class='ptg-more'><summary>Technology by technology, at this age</summary>"+lines+"</details>";
+    h+="</div></div>"; }
+  else if(ages.length) h+="<div class='ptg-empty' style='margin-top:12px'>Pick your child&#39;s age above for what is growing at that age, what is good, your home plan, the harms to watch for, and every technology at that age.</div>";
+  /* the newest findings */
+  var all=[]; (T.items||[]).forEach(function(it){ (it.learned||[]).forEach(function(n){ if(n&&n.note) all.push({on:n.on,note:n.note,source:n.source,url:n.url,tech:it.name}); }); });
+  all.sort(function(a,b){ return String(b.on||"").localeCompare(String(a.on||"")); });
+  if(all.length){ h+="<div class='ptg-h'>The newest findings</div><div class='tg-card open'><div class='tg-detail' style='padding-top:4px'>"+tgNotes(all.slice(0,6),true)
+    +"<button class='tg-btn' onclick=\"tgTab('learn')\"><i data-lli=microscope></i> See every finding</button></div></div>"; }
+  return h;
+}
 function openTechGuide(tab,focus){
   TG.tab=tab||"tech"; TG.open=focus||TG.open;
   document.getElementById("tech-panel").classList.add("open"); tgRender();
@@ -13032,7 +13105,7 @@ function tgFindCard(it){
     +"</div></div>";
 }
 function tgRender(){
-  ["tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
+  ["parents","tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
   var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star");
   if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML="&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow a New Testament book\u2019s nights place by place. Pick a month, then tap See it on the map, or Read the story.";
@@ -13055,6 +13128,10 @@ function tgRender(){
     h+="<div class='tg-fresh'>"+(TG.tech.items||[]).length+" technologies &#183; updated "+tgEsc(TG.tech.updated||"")+" &#183; looks for new learning every day</div>";
     if(TG.tech.principle) h+="<div class='tg-sec tg-why' style='margin:0 0 6px'><div class='tg-lab' style='color:#F5C518'>The one lesson</div><div class='tg-p'>"+tgEsc(TG.tech.principle)+"</div></div>";
     items.forEach(function(it){ var e=tgEra(it.y); if(e!==era){ era=e; h+="<div class='tg-era'>"+e+"</div>"; } h+=tgCard(it); });
+  } else if(TG.tab==="parents"){
+    document.getElementById("tg-title").innerHTML="&#128106; Raising Kids with Technology";
+    document.getElementById("tg-intro").textContent=decodeT("For parents, new every Monday from the week\u2019s findings: the harms, the good, how to help them learn it, and your home plan, for every age.");
+    h+=parentsHtml();
   } else if(TG.tab==="ages"){
     h+="<div class='tg-fresh'>"+(TG.tech.ages||[]).length+" stages of growing up &#183; what fits, the rules, what to watch for, and how to bless others at each age</div>";
     h+="<div class='tg-card open'><div class='tg-detail' style='padding-top:2px'>"+slAgesHtml({ages:TG.tech,cat:"tech",id:"tg-ages"})+"</div></div>";
