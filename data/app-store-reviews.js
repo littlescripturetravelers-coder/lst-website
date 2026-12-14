@@ -5,11 +5,19 @@ window.LST_APP_STORE = {
  "url": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173",
  "reviewsUrl": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173?see-all=reviews",
  "rating": 5.0,
- "count": 8,
+ "count": 9,
  "byCountry": {
-  "us": 8
+  "us": 9
  },
  "reviews": [
+  {
+   "stars": 5,
+   "title": "So fun really great for the family",
+   "text": "Well put together and so fun for the kiddos. Everyone likes it",
+   "author": "wby30378",
+   "date": "2026-12-09",
+   "version": "1.0.7"
+  },
   {
    "stars": 5,
    "title": "It is great!",
@@ -51,5 +59,5 @@ window.LST_APP_STORE = {
    "version": "1.0.2"
   }
  ],
- "updated": "2026-12-08"
+ "updated": "2026-12-14"
 };
