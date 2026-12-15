@@ -1468,7 +1468,7 @@
       <img src="images/book-cover-december.jpg?v=2" alt="We Have Waited for Him — Little Scripture Travelers December Book" />
       <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">✦ New — December</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="We Have Waited for Him">
       <span class="featured-tag">✦ THE OLD TESTAMENT VOLUME · BOOK 12 OF 12</span>
       <h2>We Have Waited <em>for Him</em></h2>
       <div class="featured-meta">
@@ -1499,7 +1499,7 @@
       <img src="images/book-cover-november.jpg?v=2" alt="Morning by Morning — Little Scripture Travelers November Book" />
       <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">✦ November</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="Morning by Morning">
       <span class="featured-tag">✦ THE OLD TESTAMENT VOLUME · BOOK 11 OF 12</span>
       <h2>Morning <em>by Morning</em></h2>
       <div class="featured-meta">
@@ -1532,7 +1532,7 @@
       <img src="images/book-cover-october.jpg" alt="He Gathers the Lambs — Little Scripture Travelers October Book" />
       <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">✦ October</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="He Gathers the Lambs">
       <span class="featured-tag">✦ THE OLD TESTAMENT VOLUME · BOOK 10 OF 12</span>
       <h2>He Gathers <em>the Lambs</em></h2>
       <div class="featured-meta">
@@ -1562,7 +1562,7 @@
       <img src="images/book-cover-september.jpg" alt="Wonderful Is His Way — Little Scripture Travelers September Book" />
       <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">&#10022; September</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="Wonderful Is His Way">
       <span class="featured-tag">&#10022; THE OLD TESTAMENT VOLUME &middot; BOOK 9 OF 12</span>
       <h2>Wonderful Is <em>His Way</em></h2>
       <div class="featured-meta">
@@ -1592,7 +1592,7 @@
       <img src="images/book-cover-august.jpg" alt="I Will Trust and Sing — Little Scripture Travelers August Book" />
       <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">✦ August</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="I Will Trust and Sing">
       <span class="featured-tag">✦ THE OLD TESTAMENT VOLUME · BOOK 8 OF 12</span>
       <h2>I Will Trust <em>and Sing</em></h2>
       <div class="featured-meta">
@@ -1623,7 +1623,7 @@
       <img src="images/book-cover-june.jpg" alt="A Heart That Follows the Lord — Little Scripture Travelers June Book" />
       <span class="featured-book-badge">✦ Available Now</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="A Heart That Follows the Lord">
       <span class="featured-tag">✦ THE OLD TESTAMENT VOLUME · BOOK 6 OF 12</span>
       <h2>A Heart That Follows <em>the Lord</em></h2>
       <div class="featured-meta">
@@ -1655,7 +1655,7 @@
       <img src="images/book-cover-july.jpg" alt="There Is a Prophet in Israel — Little Scripture Travelers July Book" />
       <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">✦ Now Available</span>
     </div>
-    <div class="featured-book-info">
+    <div class="featured-book-info" data-bk-title="There Is a Prophet in Israel">
       <span class="featured-tag">✦ THE OLD TESTAMENT VOLUME · BOOK 7 OF 12</span>
       <h2>There Is a Prophet <em>in Israel</em></h2>
       <div class="featured-meta">
@@ -1718,6 +1718,13 @@
     </div>
   </div>
 </section>
+
+<!-- ===== ANIMAL STORY BOOKS (Levi, 15 Dec 2026: "spots for the nightly animal stories to buy the paperbacks, the hardbacks, and the ebooks on Amazon"): js/animal-shelf.js, the app's own file byte for byte, draws every animal story book with Amazon links, by the monthly book it goes with; hidden until one has a link ===== -->
+<section class="lst-animal-books" id="animal-books" hidden>
+  <style>.lst-animal-books{padding:40px 20px;background:var(--bg)}.lst-animal-in{max-width:1080px;margin:0 auto}</style>
+  <div class="lst-animal-in" id="lstAnimalShelf"></div>
+</section>
+
 
 <!-- ===== SERIES AT A GLANCE ===== -->
 <section class="glance sky-bg">
@@ -2181,7 +2188,7 @@ function renderBooks(volumeKey) {
          <span class="book-btn disabled">Kindle — Coming Soon</span>`;
 
     return `
-      <div class="book-card">
+      <div class="book-card"${isAvailable && book.title ? ` data-bk-title="${String(book.title).replace(/"/g,'&quot;')}"` : ''}>
         ${coverHTML}
         <div class="book-info">
           <span class="book-number">Book ${bookOfTwelve} of 12 ✦ ${bookOfFortyEight} of ${window.LST_EDITION==="christian"?24:48}</span>
@@ -2547,6 +2554,8 @@ if (mobileBtn) {
 
 </script><script src="js/vendor/supabase.js"></script>
 <script src="js/lst-auth.js"></script>
+<script src="js/animal-shelf.js"></script>
+<script>(function(){function go(){try{var c=window.LSTAuth&&LSTAuth.client&&LSTAuth.client();if(!c||!window.LSTAnimalShelf)return;LSTAnimalShelf.mount(document.getElementById('lstAnimalShelf'),{client:c}).then(function(n){document.getElementById('animal-books').hidden=!n;});}catch(e){}}if(document.readyState==='complete')go();else addEventListener('load',go);})();</script>
 <script src="js/lst-signup.js"></script>
   <script src="js/lst-signed-in.js"></script>
 </body>
