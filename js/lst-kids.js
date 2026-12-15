@@ -88,6 +88,8 @@
       tile("t-teal", "music", "The Song", "Sing along", "song") +
       tile("t-lilac", "moon", "The Lantern Lullaby", "For sleepy time", "lullaby") +
       (h.tale ? tile("t-peach", "paw", "Animal Story", h.tale.title || "", "tale") : "") +
+      /* TONIGHT'S ANIMAL PICTURE BOOK (Levi, 15 Dec 2026, as the app's) */
+      (h.tale ? tile("t-gold", "book", "Animal Picture Book", "Read along, word by word", "talebook") : "") +
       (h.words && h.words.length ? tile("t-mint", "books", "Words", h.words.map(function (w) { return w.word; }).slice(0, 3).join(" · "), "words") : "") +
       (h.coloring ? tile("t-pink", "pencil", "Coloring", h.coloring.length + " page" + (h.coloring.length === 1 ? "" : "s"), "coloring") : "") +
       (h.cards ? tile("t-green", "cards", "Character Cards", h.cards.cards.length + " card" + (h.cards.cards.length === 1 ? "" : "s"), "cards") : "") +
@@ -131,14 +133,16 @@
     document.getElementById("kd-frame").src = url;
     s.classList.add("on"); document.body.style.overflow = "hidden";
   }
+  window.addEventListener("message", function (e) { var m = e && e.data; if (m && m.type === "lst:kids-back" && e.origin === location.origin) closeSheet(); });
   function closeSheet() { var s = document.getElementById("kd-sheet"); if (!s) return; s.classList.remove("on"); document.getElementById("kd-frame").src = "about:blank"; document.body.style.overflow = ""; }
   function act(kind) {
     var d = DATE || tonight(), h = have(d), q = "?date=" + encodeURIComponent(d);
-    if (kind !== "coloring") kidStar(kind, d, d);
+    if (kind !== "coloring") kidStar(kind === "talebook" ? "tale" : kind, d, d);
     if (kind === "words") window.onLSTWordSpelled = function (w) { kidStar("spell", d + "#" + String(w).toLowerCase(), d); };
     if (kind === "story") return sheet("story.html" + q, "The Story");
     if (kind === "song") return sheet("lullaby.html" + q, "The Song");
     if (kind === "lullaby") return sheet("lullaby.html?which=lantern", "The Lantern Lullaby");
+    if (kind === "talebook" && h.tale) return sheet("animal-book.html" + q, "Animal Picture Book");
     if (kind === "tale" && h.tale) { if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(h.tale); return; }
     if (kind === "coloring" && h.coloring) { if (h.coloring.length === 1) return color(0); COLOR_OPEN = !COLOR_OPEN; draw(); return; }
     if (kind === "cards" && h.cards) return sheet("cards.html" + q, "Character Cards");

@@ -512,7 +512,8 @@
       try { E.doc().querySelectorAll(".lst-w.lst-now").forEach(function (x) { x.classList.remove("lst-now"); }); } catch (e) {}
     }
     function tick() {
-      if (!audio || !times || (key && key.tale)) return;
+      /* the animal story lights its words too when it is read as its picture book (animal-book.html, 15 Dec 2026) */
+      if (!audio || !times || (key && key.tale && !el("lst-book"))) return;
       var E = engine(); if (!E) return;
       var M = build(E); if (!M) return;
       var cur = audio.currentTime || 0, T = M.t, lo = 0, hi = T.length - 1, g = -1;
