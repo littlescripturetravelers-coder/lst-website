@@ -122,6 +122,7 @@
         (window.LSTScrLinks ? row("Scripture links", window.LSTScrLinks.pickerHtml()) : "") +
         (isAdmin ? row("Owner &middot; Tonight&rsquo;s Picture Prompt", '<div id="ac-tale-art"></div>') : "") +
         (isAdmin ? row("Owner &middot; Coloring Page Prompts", '<div id="ac-coloring"></div>') : "") +
+        (isAdmin ? row("Owner &middot; Book Studio", '<p style="margin:0 0 8px">Every character, picture, prompt and book file in one place. Type to find anything, copy batch prompts, bring in your old files.</p><div id="ac-studio"><button type="button" class="mp-btn mp-btn-gold" id="ac-bs-open">Open the Book Studio</button></div>') : "") +
         (isAdmin ? row("Owner &middot; Animal Story Books", '<div id="ac-tale-books"><button type="button" class="mp-btn mp-btn-gold" id="ac-tb-open">Open Animal Story Books</button></div>') : "") +
       "</div>" +
 
@@ -210,6 +211,20 @@
       s3.onload = function () { window.LSTTaleBooks.mount(host); };
       s3.onerror = function () { host.innerHTML = "<p style=\"margin:0\">Animal Story Books could not open. Check the connection.</p>"; };
       document.head.appendChild(s3);
+    });
+    /* THE BOOK STUDIO (Levi, 15 Dec 2026: "access these under my admin account on the website"): the app's own screen
+       (app.littlescripturetravelers.com/js/book-studio.js), fetched only when the owner taps Open */
+    var bs = document.getElementById("ac-bs-open");
+    if (bs) bs.addEventListener("click", function () {
+      var host = document.getElementById("ac-studio"); if (!host) return;
+      var APP = "https://app.littlescripturetravelers.com/";
+      window.BS_API = { client: function () { return window.LSTAuth.client(); } };
+      host.innerHTML = "<p style=\"margin:0\">Opening&hellip;</p>";
+      if (window.LSTBookStudio) { window.LSTBookStudio.mount(host); return; }
+      var s4 = document.createElement("script"); s4.src = APP + "js/book-studio.js";
+      s4.onload = function () { window.LSTBookStudio.mount(host); };
+      s4.onerror = function () { host.innerHTML = "<p style=\"margin:0\">The Book Studio could not open. Check the connection.</p>"; };
+      document.head.appendChild(s4);
     });
     /* the owner's coloring page prompts (Levi, 4 Dec 2026), the same way */
     var co = document.getElementById("ac-coloring");
