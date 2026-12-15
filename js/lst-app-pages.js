@@ -190,6 +190,11 @@
   /* ----------------------------------------------------- the account */
   window.LST = {
     listArchive: function () { return loadNights(); },
+    /* the World Timeline's rows (anyone may read them): the printable Dinner questions take their questions from them */
+    timelineFeed: function (ids) {
+      var c = client(); if (!c) return Promise.resolve(null);
+      return c.from("timeline_feed").select("id,body").in("id", ids).then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; });
+    },
     printableNights: function (d0, d1) {
       var c = client(); if (!c || !uid()) return Promise.resolve(null);
       return c.rpc("printable_nights", { d0: d0, d1: d1 }).then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; });
