@@ -1760,6 +1760,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#5BD3DC">Walk with Jesus</b>
         <em>Every New Testament month's nights place by place on the map, with each night's story</em></span>
       <span class="sm-arr">&#8250;</span></div>
+<div class="sm-item" onclick="smGo('prophets')">
+      <span class="sm-ico" style="color:#5BD3DC"><i data-lli=pin></i></span>
+      <span class="sm-txt"><b style="color:#5BD3DC">Walk with the Prophets</b>
+        <em>Every Old Testament month's nights place by place on the map, from Eden to the prophets, with each night's story</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('road')">
       <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
       <span class="sm-txt"><b style="color:#F5C518">The Road to Bethlehem</b>
@@ -12209,7 +12214,8 @@ function smGo(which){
       else if(which==="new")    openNewWeek();
       else if(which==="road")   openRoad();
       else if(which==="star")   openStar();
-      else if(which==="walk")   openWalk();
+      else if(which==="walk")   openWalk("nt");
+      else if(which==="prophets") openWalk("ot");
       else if(which==="quad")   openQuad();
       else if(which==="family") openFamilyHistory();
       else if(which==="systems") openSystems();
@@ -12945,32 +12951,40 @@ function openStar(){ TG.tab="star"; document.getElementById("tech-panel").classL
    EVERY MONTH (Levi, 13 Dec 2026, from the morning list: "Walk with Jesus, every month"): month chips at the top pick any of
    the twelve New Testament books (WALK_BOOKS, TG.walk; January first), the same walk for that book's nights. */
 var WALK_BOOKS=["LST_NT_JAN","LST_NT_FEB","LST_NT_MAR","LST_NT_APR","LST_NT_MAY","LST_NT_JUNE","LST_NT_JULY","LST_NT_AUG","LST_NT_SEPT","LST_NT_OCT","LST_NT_NOV","LST_NT_DEC"];
-function walkBook(k){ return window[WALK_BOOKS[k]]||null; }
-function walkPick(k){ TG.walk=k; tgRender(); var b=document.getElementById("tg-body"); if(b) b.scrollTop=0; }
-function walkStops(){ var bk=walkBook(TG.walk||0); if(!bk) return {bk:null,stops:[]};
-  var stops=[]; (bk.nights||[]).forEach(function(n){ var loc=decodeT(n.loc||""), last=stops[stops.length-1];
+/* WALK WITH THE PROPHETS (Levi, 15 Dec 2026, from the morning list): the same walk for the twelve Old Testament books
+   (WALK_OT, TG.walkT "ot", its own month TG.walkO); the Christian edition leaves out a night that is the Church's own (tlLdsRecord). */
+var WALK_OT=["LST_JAN","LST_FEB","LST_MAR","LST_APR","LST_MAY","LST_JUNE","LST_JULY","LST_AUG","LST_SEPT","LST_OCT","LST_NOV","LST_DEC"];
+function walkOt(){ return TG.walkT==="ot"; }
+function walkList(){ return walkOt()?WALK_OT:WALK_BOOKS; }
+function walkAt(){ return (walkOt()?TG.walkO:TG.walk)||0; }
+function walkBook(k){ return window[walkList()[k]]||null; }
+function walkPick(k){ if(walkOt()) TG.walkO=k; else TG.walk=k; tgRender(); var b=document.getElementById("tg-body"); if(b) b.scrollTop=0; }
+function walkStops(){ var bk=walkBook(walkAt()); if(!bk) return {bk:null,stops:[]};
+  var chr=(typeof tlChristian==="function"&&tlChristian());
+  var stops=[]; (bk.nights||[]).forEach(function(n){ if(chr&&typeof tlLdsRecord==="function"&&tlLdsRecord(n)) return; var loc=decodeT(n.loc||""), last=stops[stops.length-1];
     if(last&&last.loc===loc) last.nights.push(n); else stops.push({loc:loc,lat:n.lat,lng:n.lng,nights:[n]}); });
   return {bk:bk,stops:stops}; }
 function walkHtml(){
   var chr=(typeof tlChristian==="function"&&tlChristian());
   var T=function(x){ x=decodeT(String(x==null?"":x)); try{ if(chr&&typeof tlCleanText==="function") x=tlCleanText(x); }catch(e){} return tgEsc(x); };
   var first=function(t){ var ss=String(t||"").match(/[^.!?]+[.!?]+["'’”]?/g)||[String(t||"")]; return ss.slice(0,1).join(" ").trim(); };
-  var W=walkStops(); if(!W.bk) return "<p class='tg-p'>The New Testament book is not here yet.</p>";
+  var W=walkStops(); var TS=walkOt()?"Old Testament":"New Testament";
+  if(!W.bk) return "<p class='tg-p'>The "+TS+" book is not here yet.</p>";
   var h=roadHtml().match(/^<style>[\s\S]*?<\/style>/)[0]+"<style>.wk-place{font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;color:#5BD3DC;margin:0 0 2px}.wk-n{border-top:1px solid rgba(255,255,255,.08);margin-top:8px;padding-top:8px}</style>";
   h+="<style>.wk-mo{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.wk-mo button{font-family:Fredoka,sans-serif;font-weight:600;font-size:12.5px;padding:6px 11px;border-radius:99px;border:1px solid rgba(91,211,220,.45);background:transparent;color:#5BD3DC;cursor:pointer}.wk-mo button.on{background:#5BD3DC;color:#1B2D5F}</style><div class='wk-mo'>";
-  WALK_BOOKS.forEach(function(v,k){ var b=walkBook(k); if(b) h+="<button type='button' class='"+(k===(TG.walk||0)?"on":"")+"' onclick='walkPick("+k+")'>"+tgEsc(String(b.month||"").slice(0,3))+"</button>"; });
-  h+="</div><div class='tg-fresh'>"+W.stops.length+" places &#183; "+W.bk.nights.length+" nights &#183; "+T(W.bk.t)+", the New Testament "+T(W.bk.month||"")+" book</div>";
+  walkList().forEach(function(v,k){ var b=walkBook(k); if(b) h+="<button type='button' class='"+(k===walkAt()?"on":"")+"' onclick='walkPick("+k+")'>"+tgEsc(String(b.month||"").slice(0,3))+"</button>"; });
+  h+="</div><div class='tg-fresh'>"+W.stops.length+" places &#183; "+W.stops.reduce(function(a,st){ return a+st.nights.length; },0)+" nights &#183; "+T(W.bk.t)+", the "+TS+" "+T(W.bk.month||"")+" book</div>";
   W.stops.forEach(function(st,i){ var n0=st.nights[0];
     h+="<div class='rd-stop' id='wk-"+i+"'><div class='rd-k'>Stop "+(i+1)+"</div><div class='wk-place'>"+T(st.loc)+"</div>";
     st.nights.forEach(function(n){ var id=nightId(W.bk,n);
       h+="<div class='wk-n'><div class='rd-k'>Week "+n.wk+", Night "+n.nt+"</div><div class='rd-t'>"+T(n.t)+"</div><div class='rd-r'>"+T(n.ref)+"</div>"
-        +"<div class='rd-p'>"+T(first(n.de))+"</div><div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(id)+"','walk')\">Read the story</button></div></div>"; });
+        +(n.de?"<div class='rd-p'>"+T(first(n.de))+"</div>":"")+"<div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(id)+"','walk')\">Read the story</button></div></div>"; });
     if(n0.lat!=null) h+="<div class='rd-btns'><button type='button' class='rd-btn alt' onclick=\"walkMap("+i+")\"><i data-lli=pin></i> See it on the map</button></div>";
     h+="</div>"; });
   return h;
 }
 function walkMap(i){ var st=walkStops().stops[i]; if(!st) return; try{ openMapFor(slWhere({night:st.nights[0]})); }catch(e){} }
-function openWalk(){ TG.tab="walk"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
+function openWalk(t){ if(t) TG.walkT=t; TG.tab="walk"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 function openRoad(){ TG.tab="road"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 function openNewWeek(){
   var go=function(){ TG.tab="new"; document.getElementById("tech-panel").classList.add("open"); tgRender(); signsFeed(); };
@@ -13108,7 +13122,7 @@ function tgRender(){
   ["parents","tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
   var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star");
-  if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML="&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow a New Testament book\u2019s nights place by place. Pick a month, then tap See it on the map, or Read the story.";
+  if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML=walkOt()?"&#10022; Walk with the Prophets":"&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow "+(walkOt()?"an Old":"a New")+" Testament book\u2019s nights place by place. Pick a month, then tap See it on the map, or Read the story.";
     document.getElementById("tg-body").innerHTML=walkHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="star"){ document.getElementById("tg-title").innerHTML="&#11088; The Star of His Birth"; document.getElementById("tg-intro").textContent="All we know about the sign of His birth, from the scriptures and from the sky records of the nations, each with an honest label and its sources.";
     document.getElementById("tg-body").innerHTML=roadHtml().split("</style>")[0]+"</style>"+starHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
