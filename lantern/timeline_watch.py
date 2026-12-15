@@ -439,7 +439,8 @@ def run_discoveries(body):
               "the Bible, the Book of Mormon, or the life of Jesus Christ. At most 8. For each give: id (short slug), t (title, plain), y (the year "
               "the thing itself dates from, as a number, negative for BC), date (text like 'c. 700 BC'), loc, lat, lng, em (one emoji as an HTML "
               "numeric entity), conf (confirmed | believed | debated), de (what was found, 2-3 sentences), gospel (why it matters for faith, 1-2 "
-              "sentences, gentle), forkids (one sentence a child could follow), ask (ONE short question, under 20 words, a parent could ask the "
+              "sentences, gentle), forkids (one sentence a child could follow), scripture (the King James references it bears on, like 'John 10:22-23; "
+              "Luke 19:1-10', book chapter:verses joined by '; ', no chapter ranges, or empty when none truly fits), ask (ONE short question, under 20 words, a parent could ask the "
               "children at dinner about it, from a gospel point of view, hopeful and wondering; " + FIND_EDITION + "), source (name), url (https://...). "
               "Answer with JSON only: {\"items\":[...]}") % (TODAY, known)
     ans = ask(instructions, prompt)
@@ -455,6 +456,9 @@ def run_discoveries(body):
                       "em": d.get("em") if re.match(r"^&#\d{2,7};$", str(d.get("em") or "")) else "&#127963;",
                       "conf": conf, "de": clean_str(d.get("de"), 600), "gospel": clean_str(d.get("gospel"), 400), "forkids": clean_str(d.get("forkids"), 200),
                       "source": clean_str(d.get("source"), 120) or "source", "url": url, "added": TODAY})
+        # its verses, so a bedtime story on those verses shows it under Found by archaeologists (findsFor in the timeline; Levi, 15 Dec 2026)
+        ref = clean_str(d.get("scripture"), 160)
+        if re.match(r"^(?:[1-4] )?[A-Za-z][A-Za-z .']* \d+(?::[\d,\s-]+)?(?:; ?(?:(?:[1-4] )?[A-Za-z][A-Za-z .']* )?\d+(?::[\d,\s-]+)?)*$", ref): items[-1]["scripture"] = ref
         q = clean_ask(d.get("ask"))
         if q: items[-1]["ask"] = q
         urls.add(url); ids.add(did); added += 1
