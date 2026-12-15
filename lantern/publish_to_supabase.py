@@ -33,7 +33,7 @@ resource buttons point at and what the app opens by name.
 Needs SUPABASE_SERVICE_ROLE_KEY in the environment. Without it, it says so and
 does nothing - it never fails the run over a missing secret.
 """
-import glob, hashlib, html, json, os, re, sys, time, urllib.error, urllib.request
+import datetime, glob, hashlib, html, json, os, re, sys, time, urllib.error, urllib.request
 
 DEST      = os.environ.get("DEST", "lantern")
 URL       = os.environ.get("SUPABASE_URL", "https://rdbvktqgrwhjucocobua.supabase.co").rstrip("/")
@@ -351,6 +351,15 @@ def tale(date):
         print(f"    coloring prompt: {cs} {str(cr)[:120]}")
     except Exception as e:
         print(f"    coloring prompt: not asked ({e})")
+    # THE ANIMAL STORY BOOKS (Levi, 14 Dec 2026: "an agent that takes that story and gives me image prompts for all the images to
+    # go in the book and all the stuff to plug into Amazon KDP"): the night before's animal story is finished by now, so its book
+    # is planned (tale-book: 8 pages, a ChatGPT prompt for each picture and the cover, the Amazon listing; about a cent; once)
+    try:
+        prev = (datetime.date.fromisoformat(str(date)) - datetime.timedelta(days=1)).isoformat()
+        bs, br = http("POST", URL + "/functions/v1/tale-book", {"date": prev}, hdr, timeout=150)
+        print(f"    animal story book ({prev}): {bs} {str(br)[:120]}")
+    except Exception as e:
+        print(f"    animal story book: not asked ({e})")
     return status, resp[:300]
 
 # THE MARKETING RULE. The moment a night is in the account, its marketing is
