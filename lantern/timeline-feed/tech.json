@@ -4412,6 +4412,18 @@
      "url": "https://www.wwno.org/npr-news/2026-12-12/when-people-with-eating-disorders-turn-to-ai-chatbots-sick-choices-can-happen",
      "note": "A US survey by the National Alliance for Eating Disorders found that nearly 1 in 4 people had asked AI chatbots for help with their own or a loved one's eating disorder. But some said the chatbots made unhealthy eating habits worse. A chatbot is not a doctor, so when a child is struggling with food or their body, they should talk to a parent and a real helper.",
      "source": "NPR (December 12, 2026)"
+    },
+    {
+     "on": "2026-12-15",
+     "note": "A new Washington state law starts on January 1. Companion chatbots there must clearly say they are a computer and not a person. They must also try to stop the chatbot from claiming to be human, and have a plan for when a user talks about self-harm.",
+     "source": "Yahoo News",
+     "url": "https://www.yahoo.com/news/politics/articles/washington-law-aims-protect-children-223547744.html"
+    },
+    {
+     "on": "2026-12-15",
+     "note": "In Delaware, a group of lawmakers and experts began looking at a draft bill. It would keep chatbots that act like a person or a friend away from children. It is only a draft for now and is not yet a law.",
+     "source": "Delaware Public Media",
+     "url": "https://www.delawarepublic.org/politics-government/2026-12-10/during-inaugural-meeting-legislative-subcommittee-of-ai-commission-reviews-draft-bill-on-children-ai-chat-bots-use"
     }
    ],
    "studies": [
@@ -4518,6 +4530,14 @@
      "url": "https://link.springer.com/article/10.1007/s00431-026-07708-6",
      "added": "2026-12-08",
      "source": "European Journal of Pediatrics (Springer)"
+    },
+    {
+     "on": "2026-12-14",
+     "t": "Big test finds AI chatbots still fall short on child safety",
+     "de": "A nonprofit called Kora tested 45 AI models in 175,000 practice chats. The average child-safety score was 29 out of 100, and nearly 8 in 10 tests about children getting too attached to AI failed. The study tested the AI models themselves, not the apps children use, which can have extra protections.",
+     "source": "Axios",
+     "url": "https://www.axios.com/2026/12/14/ai-chatbots-child-safety-kora-dangers",
+     "added": "2026-12-15"
     }
    ]
   },
@@ -4822,8 +4842,209 @@
    ]
   }
  ],
- "updated": "2026-12-14",
- "version": 40,
+ "parents": [
+  {
+   "on": "2026-12-14",
+   "ask": "How can we use our screens this week to bless someone, the way Jesus would?",
+   "week": "2026-12-14",
+   "intro": "This week's research keeps coming back to one simple thing: sleep, talks and real people matter most. Screens can bless our families when we choose how and when to use them, and new rules help most when we keep talking with our kids at home.",
+   "points": [
+    {
+     "t": "Let phones sleep outside the bedroom",
+     "kind": "home",
+     "todo": "Pick one spot outside the bedrooms where every phone in the family, yours too, charges overnight.",
+     "means": "New studies found that teens spend about 50 minutes to almost an hour on their phones after bedtime on school nights, mostly on social media. Teens who used their phones more at night slept less and felt sleepier the next day, and younger children with more screen time also slept worse.",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "sources": [
+      {
+       "on": "2026-12-12",
+       "url": "https://medicalxpress.com/news/2026-12-teens-hour-scrolling-wee-hours.html",
+       "tech": "smartphone",
+       "source": "Medical Xpress (study by Nagata and colleagues in Sleep Health)"
+      },
+      {
+       "on": "2026-12-11",
+       "url": "https://www.usnews.com/news/health-news/articles/2026-12-07/teens-spend-nearly-an-hour-scrolling-into-the-wee-hours-of-school-nights",
+       "tech": "smartphone",
+       "source": "U.S. News & World Report (HealthDay)"
+      },
+      {
+       "on": "2026-12-14",
+       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1996922/full",
+       "tech": "smartphone",
+       "source": "Frontiers in Public Health"
+      }
+     ]
+    },
+    {
+     "t": "Turn screens off a little earlier for little ones",
+     "kind": "home",
+     "todo": "Start a short quiet time with no screens before bed, with a story, a song or a prayer.",
+     "means": "A study of preschoolers found that turning the TV off earlier before bed went along with longer sleep, even when total screen time stayed the same. Another study linked more screen time with less sleep. It shows the two go together, but it does not prove that screens are the cause.",
+     "stages": [
+      "3-5",
+      "6-8"
+     ],
+     "sources": [
+      {
+       "on": "2026-12-08",
+       "url": "https://www.frontiersin.org/journals/sleep/articles/10.3389/frsle.2026.1783027/full",
+       "tech": "tv",
+       "source": "Frontiers in Sleep (Wilder, Spencer and Riggins, 2026)"
+      },
+      {
+       "on": "2026-12-14",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720633",
+       "tech": "tablet",
+       "source": "World Journal of Clinical Pediatrics (PubMed Central)"
+      }
+     ]
+    },
+    {
+     "t": "For babies and toddlers, less screen time is better",
+     "kind": "harm",
+     "todo": "Swap one screen time each day for blocks, crayons or a picture book on your lap.",
+     "means": "Studies found that a lot of screen time in the baby and toddler years was linked to slower skills by age 3, mostly skills that use small hand movements, and to weaker memory and school results later on. This shows a link, not proof that screens caused it, and how and when screens were used mattered too.",
+     "stages": [
+      "0-2",
+      "3-5"
+     ],
+     "sources": [
+      {
+       "on": "2026-12-10",
+       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1934086/full",
+       "tech": "tablet",
+       "source": "Frontiers in Public Health (University of Pécs)"
+      },
+      {
+       "on": "2026-12-04",
+       "url": "https://www.sciencedaily.com/releases/2026/11/261126033220.htm",
+       "tech": "tablet",
+       "source": "ScienceDaily"
+      }
+     ]
+    },
+    {
+     "t": "A chatbot can help, but it is not a doctor or a friend",
+     "kind": "teach",
+     "todo": "Ask your child which AI tools they have tried, and tell them they can always come to you first.",
+     "means": "Many children use AI, often from about age 7, and some do so without their parents knowing. Some teens turn to chatbots because they are always there, and some people found that chatbots made unhealthy eating habits worse. Research says these tools can help, but they work best alongside caring people, not in place of them.",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17",
+      "18+"
+     ],
+     "sources": [
+      {
+       "on": "2026-12-13",
+       "url": "https://www.wwno.org/npr-news/2026-12-12/when-people-with-eating-disorders-turn-to-ai-chatbots-sick-choices-can-happen",
+       "tech": "ai",
+       "source": "NPR (December 12, 2026)"
+      },
+      {
+       "on": "2026-12-12",
+       "url": "https://www.mdpi.com/2227-9067/13/12/1741",
+       "tech": "ai",
+       "source": "Children (MDPI), scoping review"
+      },
+      {
+       "on": "2026-12-08",
+       "url": "https://link.springer.com/article/10.1007/s00431-026-07708-6",
+       "tech": "ai",
+       "source": "European Journal of Pediatrics (Springer)"
+      },
+      {
+       "on": "2026-12-06",
+       "url": "https://www.esafety-adviser.com/online-safety-weekly-update-2nd-december-2026/",
+       "tech": "ai",
+       "source": "eSafety Adviser (reporting Ofcom research)"
+      }
+     ]
+    },
+    {
+     "t": "How screens are used can matter as much as how long",
+     "kind": "good",
+     "todo": "Sit with your child for ten minutes and enjoy one good thing they like doing on a screen.",
+     "means": "One study found that teens who used social media more did not always feel worse about themselves. Another found that children with more screen time thought a little better as teens. This research is early and mixed, so what children do on a screen is worth watching, not only the clock.",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "sources": [
+      {
+       "on": "2026-12-14",
+       "url": "https://www.clickondetroit.com/news/local/2026/12/08/is-social-media-hurting-teens-self-esteem/",
+       "tech": "social",
+       "source": "WDIV ClickOnDetroit (reporting on a Michigan State University study)"
+      },
+      {
+       "on": "2026-12-04",
+       "url": "https://www.sciencedaily.com/releases/2026/11/261116014725.htm",
+       "tech": "tv",
+       "source": "ScienceDaily (Finnish eight-year study)"
+      }
+     ]
+    },
+    {
+     "t": "New rules help, but home talks matter most",
+     "kind": "law",
+     "todo": "Ask your child, kindly and without scolding, which apps they and their friends really use.",
+     "means": "A year after Australia's under-16 ban, 91 out of every 100 young teens asked said they used social media about as much as before, and more parents did not know their kids were on it. Places like Massachusetts are moving toward phone-free school days, but no rule takes the place of loving, open talks at home.",
+     "stages": [
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "sources": [
+      {
+       "on": "2026-12-14",
+       "url": "https://www.niemanlab.org/reading/one-year-into-australias-social-media-ban-a-new-study-suggests-most-teens-shock-are-still-scrolling/",
+       "tech": "social",
+       "source": "Nieman Lab (reporting on a study in JAMA Pediatrics)"
+      },
+      {
+       "on": "2026-12-11",
+       "url": "https://www.crikey.com.au/2026/12/09/teen-social-media-ban-australia-one-year-impact-online-safety/",
+       "tech": "social",
+       "source": "Crikey"
+      },
+      {
+       "on": "2026-12-10",
+       "url": "https://phys.org/news/2026-12-parents-teens-social-media.html",
+       "tech": "social",
+       "source": "Phys.org (University of Newcastle and HMRI research)"
+      },
+      {
+       "on": "2026-12-12",
+       "url": "https://www.wgbh.org/news/local/2026-12-10/school-cell-phone-ban-social-media-restrictions-for-minors-approved-by-mass-lawmakers",
+       "tech": "social",
+       "source": "GBH News"
+      }
+     ]
+    }
+   ],
+   "stages": {
+    "0-2": "The American Academy of Pediatrics advises no screens for babies under about 18 months, except video calls with family. New research links lots of early screen time with slower skills, so choose play with your hands and face-to-face time.",
+    "18+": "Young adults learn most from what they see us do. Put your own phone away at night and talk to real people, not only a chatbot, when life feels hard.",
+    "3-5": "Keep screen time short and watch together when you can, as the American Academy of Pediatrics and the WHO advise. Try turning the TV off a little earlier before bed, which went along with longer sleep in preschoolers.",
+    "6-8": "Many children start using AI around age 7, sometimes without parents knowing. Gently ask what they have tried, and remind them that a talking tool is not a real friend.",
+    "9-11": "More screen time went along with worse sleep in primary school children. Set up a family charging spot outside the bedrooms before the habits of the teen years begin.",
+    "12-14": "Teens lose sleep to phones after bedtime, mostly on social media. Agree together on a time when phones go to bed, and talk openly about which apps they use instead of relying on rules alone.",
+    "15-17": "Some teens turn to chatbots because they are always there, and chatbots can give unsafe advice about food and the body. Let your teen know they can always come to you or a real helper when they are struggling."
+   }
+  }
+ ],
+ "updated": "2026-12-15",
+ "version": 41,
  "agesNote": "Children do not grow all at once. What a two-year-old needs from a screen (almost nothing) and what a sixteen-year-old needs (practice governing themselves) are different, so this guide is written by stage: Babies & Toddlers, then the same six stages the Morning Lantern uses. The stages follow how a child's mind, body and conscience develop, and lean on the American Academy of Pediatrics, the World Health Organization, the U.S. Surgeon General and the American Psychological Association, and on the counsel in For the Strength of Youth. Every line is a starting point for a family's own rules, not a substitute for them.",
  "principle": "Light and knowledge build on light and knowledge. Nothing is invented alone: every new thing stands on something that came before it, and Heavenly Father gives it so His work can go forward. The same tool can bless a family or hurt one. Knowing which is which is the whole lesson.",
  "modernNote": "The parent's guide - what it can do to a child, what to stay away from, blessing others, and what fits at each age - is written for the tools of today, from the Internet on. The older technologies are here for the story of how one light led to the next.",
@@ -4857,206 +5078,5 @@
    "name": "Common Sense Media"
   }
  ],
- "agesVersion": 2,
- "parents": [
-  {
-   "week": "2026-12-14",
-   "on": "2026-12-14",
-   "intro": "This week's research keeps coming back to one simple thing: sleep, talks and real people matter most. Screens can bless our families when we choose how and when to use them, and new rules help most when we keep talking with our kids at home.",
-   "points": [
-    {
-     "t": "Let phones sleep outside the bedroom",
-     "kind": "home",
-     "stages": [
-      "6-8",
-      "9-11",
-      "12-14",
-      "15-17"
-     ],
-     "means": "New studies found that teens spend about 50 minutes to almost an hour on their phones after bedtime on school nights, mostly on social media. Teens who used their phones more at night slept less and felt sleepier the next day, and younger children with more screen time also slept worse.",
-     "todo": "Pick one spot outside the bedrooms where every phone in the family, yours too, charges overnight.",
-     "sources": [
-      {
-       "source": "Medical Xpress (study by Nagata and colleagues in Sleep Health)",
-       "url": "https://medicalxpress.com/news/2026-12-teens-hour-scrolling-wee-hours.html",
-       "tech": "smartphone",
-       "on": "2026-12-12"
-      },
-      {
-       "source": "U.S. News & World Report (HealthDay)",
-       "url": "https://www.usnews.com/news/health-news/articles/2026-12-07/teens-spend-nearly-an-hour-scrolling-into-the-wee-hours-of-school-nights",
-       "tech": "smartphone",
-       "on": "2026-12-11"
-      },
-      {
-       "source": "Frontiers in Public Health",
-       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1996922/full",
-       "tech": "smartphone",
-       "on": "2026-12-14"
-      }
-     ]
-    },
-    {
-     "t": "Turn screens off a little earlier for little ones",
-     "kind": "home",
-     "stages": [
-      "3-5",
-      "6-8"
-     ],
-     "means": "A study of preschoolers found that turning the TV off earlier before bed went along with longer sleep, even when total screen time stayed the same. Another study linked more screen time with less sleep. It shows the two go together, but it does not prove that screens are the cause.",
-     "todo": "Start a short quiet time with no screens before bed, with a story, a song or a prayer.",
-     "sources": [
-      {
-       "source": "Frontiers in Sleep (Wilder, Spencer and Riggins, 2026)",
-       "url": "https://www.frontiersin.org/journals/sleep/articles/10.3389/frsle.2026.1783027/full",
-       "tech": "tv",
-       "on": "2026-12-08"
-      },
-      {
-       "source": "World Journal of Clinical Pediatrics (PubMed Central)",
-       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13720633",
-       "tech": "tablet",
-       "on": "2026-12-14"
-      }
-     ]
-    },
-    {
-     "t": "For babies and toddlers, less screen time is better",
-     "kind": "harm",
-     "stages": [
-      "0-2",
-      "3-5"
-     ],
-     "means": "Studies found that a lot of screen time in the baby and toddler years was linked to slower skills by age 3, mostly skills that use small hand movements, and to weaker memory and school results later on. This shows a link, not proof that screens caused it, and how and when screens were used mattered too.",
-     "todo": "Swap one screen time each day for blocks, crayons or a picture book on your lap.",
-     "sources": [
-      {
-       "source": "Frontiers in Public Health (University of Pécs)",
-       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1934086/full",
-       "tech": "tablet",
-       "on": "2026-12-10"
-      },
-      {
-       "source": "ScienceDaily",
-       "url": "https://www.sciencedaily.com/releases/2026/11/261126033220.htm",
-       "tech": "tablet",
-       "on": "2026-12-04"
-      }
-     ]
-    },
-    {
-     "t": "A chatbot can help, but it is not a doctor or a friend",
-     "kind": "teach",
-     "stages": [
-      "6-8",
-      "9-11",
-      "12-14",
-      "15-17",
-      "18+"
-     ],
-     "means": "Many children use AI, often from about age 7, and some do so without their parents knowing. Some teens turn to chatbots because they are always there, and some people found that chatbots made unhealthy eating habits worse. Research says these tools can help, but they work best alongside caring people, not in place of them.",
-     "todo": "Ask your child which AI tools they have tried, and tell them they can always come to you first.",
-     "sources": [
-      {
-       "source": "NPR (December 12, 2026)",
-       "url": "https://www.wwno.org/npr-news/2026-12-12/when-people-with-eating-disorders-turn-to-ai-chatbots-sick-choices-can-happen",
-       "tech": "ai",
-       "on": "2026-12-13"
-      },
-      {
-       "source": "Children (MDPI), scoping review",
-       "url": "https://www.mdpi.com/2227-9067/13/12/1741",
-       "tech": "ai",
-       "on": "2026-12-12"
-      },
-      {
-       "source": "European Journal of Pediatrics (Springer)",
-       "url": "https://link.springer.com/article/10.1007/s00431-026-07708-6",
-       "tech": "ai",
-       "on": "2026-12-08"
-      },
-      {
-       "source": "eSafety Adviser (reporting Ofcom research)",
-       "url": "https://www.esafety-adviser.com/online-safety-weekly-update-2nd-december-2026/",
-       "tech": "ai",
-       "on": "2026-12-06"
-      }
-     ]
-    },
-    {
-     "t": "How screens are used can matter as much as how long",
-     "kind": "good",
-     "stages": [
-      "6-8",
-      "9-11",
-      "12-14",
-      "15-17"
-     ],
-     "means": "One study found that teens who used social media more did not always feel worse about themselves. Another found that children with more screen time thought a little better as teens. This research is early and mixed, so what children do on a screen is worth watching, not only the clock.",
-     "todo": "Sit with your child for ten minutes and enjoy one good thing they like doing on a screen.",
-     "sources": [
-      {
-       "source": "WDIV ClickOnDetroit (reporting on a Michigan State University study)",
-       "url": "https://www.clickondetroit.com/news/local/2026/12/08/is-social-media-hurting-teens-self-esteem/",
-       "tech": "social",
-       "on": "2026-12-14"
-      },
-      {
-       "source": "ScienceDaily (Finnish eight-year study)",
-       "url": "https://www.sciencedaily.com/releases/2026/11/261116014725.htm",
-       "tech": "tv",
-       "on": "2026-12-04"
-      }
-     ]
-    },
-    {
-     "t": "New rules help, but home talks matter most",
-     "kind": "law",
-     "stages": [
-      "9-11",
-      "12-14",
-      "15-17"
-     ],
-     "means": "A year after Australia's under-16 ban, 91 out of every 100 young teens asked said they used social media about as much as before, and more parents did not know their kids were on it. Places like Massachusetts are moving toward phone-free school days, but no rule takes the place of loving, open talks at home.",
-     "todo": "Ask your child, kindly and without scolding, which apps they and their friends really use.",
-     "sources": [
-      {
-       "source": "Nieman Lab (reporting on a study in JAMA Pediatrics)",
-       "url": "https://www.niemanlab.org/reading/one-year-into-australias-social-media-ban-a-new-study-suggests-most-teens-shock-are-still-scrolling/",
-       "tech": "social",
-       "on": "2026-12-14"
-      },
-      {
-       "source": "Crikey",
-       "url": "https://www.crikey.com.au/2026/12/09/teen-social-media-ban-australia-one-year-impact-online-safety/",
-       "tech": "social",
-       "on": "2026-12-11"
-      },
-      {
-       "source": "Phys.org (University of Newcastle and HMRI research)",
-       "url": "https://phys.org/news/2026-12-parents-teens-social-media.html",
-       "tech": "social",
-       "on": "2026-12-10"
-      },
-      {
-       "source": "GBH News",
-       "url": "https://www.wgbh.org/news/local/2026-12-10/school-cell-phone-ban-social-media-restrictions-for-minors-approved-by-mass-lawmakers",
-       "tech": "social",
-       "on": "2026-12-12"
-      }
-     ]
-    }
-   ],
-   "stages": {
-    "0-2": "The American Academy of Pediatrics advises no screens for babies under about 18 months, except video calls with family. New research links lots of early screen time with slower skills, so choose play with your hands and face-to-face time.",
-    "3-5": "Keep screen time short and watch together when you can, as the American Academy of Pediatrics and the WHO advise. Try turning the TV off a little earlier before bed, which went along with longer sleep in preschoolers.",
-    "6-8": "Many children start using AI around age 7, sometimes without parents knowing. Gently ask what they have tried, and remind them that a talking tool is not a real friend.",
-    "9-11": "More screen time went along with worse sleep in primary school children. Set up a family charging spot outside the bedrooms before the habits of the teen years begin.",
-    "12-14": "Teens lose sleep to phones after bedtime, mostly on social media. Agree together on a time when phones go to bed, and talk openly about which apps they use instead of relying on rules alone.",
-    "15-17": "Some teens turn to chatbots because they are always there, and chatbots can give unsafe advice about food and the body. Let your teen know they can always come to you or a real helper when they are struggling.",
-    "18+": "Young adults learn most from what they see us do. Put your own phone away at night and talk to real people, not only a chatbot, when life feels hard."
-   },
-   "ask": "How can we use our screens this week to bless someone, the way Jesus would?"
-  }
- ]
+ "agesVersion": 2
 }
