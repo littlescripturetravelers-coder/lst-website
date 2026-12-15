@@ -122,6 +122,7 @@
         (window.LSTScrLinks ? row("Scripture links", window.LSTScrLinks.pickerHtml()) : "") +
         (isAdmin ? row("Owner &middot; Tonight&rsquo;s Picture Prompt", '<div id="ac-tale-art"></div>') : "") +
         (isAdmin ? row("Owner &middot; Coloring Page Prompts", '<div id="ac-coloring"></div>') : "") +
+        (isAdmin ? row("Owner &middot; Animal Story Books", '<div id="ac-tale-books"><button type="button" class="mp-btn mp-btn-gold" id="ac-tb-open">Open Animal Story Books</button></div>') : "") +
       "</div>" +
 
       '<div class="mp-bar" style="margin-top:1.25rem;">' +
@@ -195,6 +196,21 @@
     /* the owner's picture prompt (Levi, 4 Dec 2026): its file is fetched only for the owner */
     var ta = document.getElementById("ac-tale-art");
     if (ta) { if (window.LSTTaleArt) window.LSTTaleArt.mount(ta); else { var s = document.createElement("script"); s.src = "js/lst-tale-art.js"; s.onload = function () { var h = document.getElementById("ac-tale-art"); if (h && window.LSTTaleArt) window.LSTTaleArt.mount(h); }; document.head.appendChild(s); } }
+    /* ANIMAL STORY BOOKS (Levi, 14 Dec 2026): the app's own screen (app.littlescripturetravelers.com/js/tale-books.js), fetched only
+       when the owner taps Open; it reads the account through this site's sign-in and makes the Amazon files here in the browser */
+    var tb = document.getElementById("ac-tb-open");
+    if (tb) tb.addEventListener("click", function () {
+      var host = document.getElementById("ac-tale-books"); if (!host) return;
+      var APP = "https://app.littlescripturetravelers.com/";
+      window.LST_APP_BASE = window.LST_APP_BASE || APP;
+      window.TB_API = { client: function () { return window.LSTAuth.client(); }, tonight: function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); } };
+      host.innerHTML = "<p style=\"margin:0\">Opening&hellip;</p>";
+      if (window.LSTTaleBooks) { window.LSTTaleBooks.mount(host); return; }
+      var s3 = document.createElement("script"); s3.src = APP + "js/tale-books.js";
+      s3.onload = function () { window.LSTTaleBooks.mount(host); };
+      s3.onerror = function () { host.innerHTML = "<p style=\"margin:0\">Animal Story Books could not open. Check the connection.</p>"; };
+      document.head.appendChild(s3);
+    });
     /* the owner's coloring page prompts (Levi, 4 Dec 2026), the same way */
     var co = document.getElementById("ac-coloring");
     if (co) { if (window.LSTColoringOwner) window.LSTColoringOwner.mount(co); else { var s2 = document.createElement("script"); s2.src = "js/lst-coloring-owner.js"; s2.onload = function () { var h = document.getElementById("ac-coloring"); if (h && window.LSTColoringOwner) window.LSTColoringOwner.mount(h); }; document.head.appendChild(s2); } }
