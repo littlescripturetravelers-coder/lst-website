@@ -541,7 +541,7 @@ META = {
 META["index-default.html"] = META["index.html"]
 META["index-july.html"] = META["index.html"]
 
-SKIP = {"googlea5f8bfd252ef63cf.html", "link-check.html", "read.html", "reset-password.html"}
+SKIP = {"googlea5f8bfd252ef63cf.html", "link-check.html", "read.html", "reset-password.html", "tale-book.html"}  # tale-book.html is the app's file byte for byte (tests/website-tale-book.js)
 NO_SITEMAP = {"index-default.html", "index-july.html", "delete-account.html", "cancel.html", "privacy.html"}
 SHOTS = {
  "come-follow-me-for-kids.html": ["story","lantern","lullaby"],
