@@ -8,7 +8,7 @@
   function sb() { return window.LSTAuth.client(); }
   function fn(body) { return sb().functions.invoke("night-coloring", { body: body }).then(function (r) { var d = r && r.data; if (!d || !d.ok) throw new Error((d && d.error) || (r.error && r.error.message) || "no answer"); return d; }); }
   function row(date) { return sb().from("night_coloring").select("title,scenes,prompt,pages,words").eq("publish_date", date).maybeSingle().then(function (r) { return (r && r.data) || null; }, function () { return null; }); }
-  var host, DATE, DATA, PICS, BUSY = false;
+  var host, DATE, DATA, PICS, BUSY = false, TONIGHT_N = null;
   function clean(file) { return new Promise(function (res, rej) { var img = new Image(), u = URL.createObjectURL(file);
     img.onload = function () { var k = Math.min(1, 1700 / Math.max(img.width, img.height)), w = Math.round(img.width * k), h = Math.round(img.height * k);
       var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
@@ -19,6 +19,8 @@
     var sc = (DATA && DATA.scenes) || [], pages = (DATA && DATA.pages) || [], now = new Date(), tm = new Date(now.getTime() + 864e5);
     var tab = function (d, l) { return '<button type="button" class="mp-btn' + (DATE === d ? " mp-btn-gold" : "") + '" data-d="' + d + '">' + l + "</button>"; };
     host.innerHTML = '<div style="display:flex;gap:.5rem;flex-wrap:wrap">' + tab(iso(now), "Tonight") + tab(iso(tm), "Tomorrow") + "</div>" +
+      '<p style="margin:.5rem 0 0"><b>' + (DATE === iso(now) ? "For tonight" : DATE === iso(tm) ? "For tomorrow night" : esc(DATE)) + "</b></p>" +
+      (DATE !== iso(now) && TONIGHT_N === 0 ? '<p style="margin:.5rem 0;padding:.6rem .8rem;border-radius:12px;background:#F5C518;color:#1B2D5F;font-weight:700">Tonight has no coloring pages yet, so the Kids page shows none tonight. Tap <b>Tonight</b> to add them.</p>' : "") +
       (msg ? '<p style="margin:.6rem 0">' + esc(msg) + "</p>" : "") +
       (DATA && DATA.prompt ? '<ol style="margin:.6rem 0 .4rem 1.1rem;padding:0;line-height:1.55"><li>Save the picture under a page.</li><li>Copy its prompt.</li><li>In ChatGPT, attach the picture, paste the prompt and send.</li><li>Save the page it makes; then tap <b>Add the pages</b>.</li></ol>' +
         sc.map(function (s, i) { var p = PICS && PICS[i]; return '<div style="margin:.6rem 0;padding:.7rem;border-radius:12px;background:var(--fill-06)"><b>Page ' + (i + 1) + ": " + esc(s.title) + "</b>" +
@@ -51,10 +53,12 @@
       if (e.target.id !== "co-file") return; var files = [].slice.call(e.target.files || []); e.target.value = ""; if (!files.length) return;
       BUSY = true; draw("Adding the pages…");
       files.reduce(function (p, f) { return p.then(function () { return clean(f).then(function (u) { return fn({ date: DATE, page: u }); }).then(function (r) { DATA.pages = r.pages; }); }); }, Promise.resolve())
-        .then(function () { BUSY = false; draw(files.length + " page" + (files.length === 1 ? "" : "s") + " added. Families see them tonight."); }, function (e2) { BUSY = false; draw("A page was not added: " + (e2.message || e2)); });
+        .then(function () { BUSY = false; var today = iso(new Date()); if (DATE === today) TONIGHT_N = (DATA.pages || []).length; draw(files.length + " page" + (files.length === 1 ? "" : "s") + " added. Families see " + (files.length === 1 ? "it " : "them ") + (DATE === today ? "tonight" : DATE === iso(new Date(Date.now() + 864e5)) ? "tomorrow night" : "on " + DATE) + "."); }, function (e2) { BUSY = false; draw("A page was not added: " + (e2.message || e2)); });
     });
+    /* tonight first while tonight has no pages (Levi, 16 Dec 2026: the 15th's pages went to the 16th) */
     var tm = new Date(Date.now() + 864e5);
-    row(iso(tm)).then(function (d) { load(d && d.prompt ? iso(tm) : iso(new Date())); });
+    row(iso(new Date())).then(function (t) { TONIGHT_N = ((t && t.pages) || []).length; return TONIGHT_N ? row(iso(tm)) : null; })
+      .then(function (d) { load(d && d.prompt ? iso(tm) : iso(new Date())); });
   }
   window.LSTColoringOwner = { mount: mount };
 })();
