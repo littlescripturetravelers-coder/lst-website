@@ -87,9 +87,8 @@
     var tiles = tile("t-gold", "book", "The Story", n.title || "The picture book", "story") +
       tile("t-teal", "music", "The Song", "Sing along", "song") +
       tile("t-lilac", "moon", "The Lantern Lullaby", "For sleepy time", "lullaby") +
-      (h.tale ? tile("t-peach", "paw", "Animal Story", h.tale.title || "", "tale") : "") +
+      (h.tale ? tile("t-peach", "paw", "Animal Story", h.tale.title || "", "talebook") : "") +
       /* TONIGHT'S ANIMAL PICTURE BOOK (Levi, 15 Dec 2026, as the app's) */
-      (h.tale ? tile("t-gold", "book", "Animal Picture Book", "Read along, word by word", "talebook") : "") +
       (h.words && h.words.length ? tile("t-mint", "books", "Words", h.words.map(function (w) { return w.word; }).slice(0, 3).join(" · "), "words") : "") +
       (h.coloring ? tile("t-pink", "pencil", "Coloring", h.coloring.length + " page" + (h.coloring.length === 1 ? "" : "s"), "coloring") : "") +
       (h.cards ? tile("t-green", "cards", "Character Cards", h.cards.cards.length + " card" + (h.cards.cards.length === 1 ? "" : "s"), "cards") : "") +
