@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <title>Book Studio &mdash; Little Scripture Travelers</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+  <script src="js/lst-theme.js"></script>
+  <script src="js/line-icons.js" defer></script>
+  <script src="js/lst-icons.js" defer></script>
+  <style>
+    /* THE BOOK STUDIO ON ITS OWN PAGE (Levi, 16 Dec 2026: "Is there any way that it can have the links for them? And I open up
+       the links and the pictures are always saved there"): the owner's books, each at its own link (?book=<key>), an original
+       HTML at ?file=<id>; the screen is the app's js/book-studio.js, signed in with the owner account. */
+    body{margin:0;background:#FBF8F1;color:#1B2D5F;font-family:Nunito,system-ui,sans-serif}
+    .st-top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1B2D5F;color:#fff}
+    .st-top img{width:44px;height:44px}
+    .st-top b{font:700 20px Fredoka,sans-serif;flex:1}
+    .st-top a{color:#F5C518;font-weight:800;text-decoration:none}
+    main{max-width:1100px;margin:0 auto;padding:16px}
+    .st-note{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 12px rgba(27,45,95,.12)}
+    .st-note a{display:inline-block;margin-top:10px;background:#F5C518;color:#1B2D5F;border-radius:999px;padding:10px 18px;font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header class="st-top"><img src="images/logo-badge.webp" alt="" /><b>Book Studio</b><a href="account.html">My Account</a></header>
+  <main><div id="studio"><p>Opening&hellip;</p></div></main>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/lst-auth.js"></script>
+  <script>
+  (function () {
+    var host = document.getElementById("studio"), APP = "https://app.littlescripturetravelers.com/";
+    function note(h) { host.innerHTML = '<div class="st-note">' + h + '</div>'; }
+    var c = window.LSTAuth && window.LSTAuth.client && window.LSTAuth.client();
+    if (!c) { note("<b>Not connected.</b> Check the connection and open this link again."); return; }
+    c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) { note("<b>Sign in with your owner account first.</b><br>Then open this link again; your books and pictures are kept here.<br><a href=\"account.html\">Sign in</a>"); return; }
+      return c.from("profiles").select("is_admin").eq("id", s.user.id).limit(1).then(function (a) {
+        if (!(a && a.data && a.data[0] && a.data[0].is_admin)) { note("<b>This page is for the owner&rsquo;s account.</b>"); return; }
+        window.BS_API = { client: function () { return c; } };
+        var q = new URLSearchParams(location.search), sc = document.createElement("script");
+        sc.src = APP + "js/book-studio.js";
+        sc.onload = function () { window.LSTBookStudio.mount(host, { page: true, book: q.get("book") || "", file: q.get("file") || "" }); };
+        sc.onerror = function () { note("The Book Studio could not open. Check the connection."); };
+        document.head.appendChild(sc);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
