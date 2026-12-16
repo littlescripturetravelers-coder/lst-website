@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-16T17:03:06.004Z",
+ "updated": "2026-12-16T19:22:29.194Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-i-have-loved-you",
+   "type": "story",
+   "title": "I Have Loved You",
+   "nightLabel": "Week 3 · Night 1",
+   "download": "OldTestament_Story_IHaveLovedYou_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 3,
+   "night": 1,
+   "date": "2026-12-17",
+   "story": "i-have-loved-you",
+   "ref": "Malachi 1:2, 11",
+   "storyId": "ot-b12-w3n1",
+   "files": {
+    "lds": {
+     "url": "/lantern/i-have-loved-you/printables/story.pdf?v=fa2c6da17b",
+     "pages": 5,
+     "bytes": 1123086
+    },
+    "christian": {
+     "url": "/lantern/i-have-loved-you/printables/story-christian.pdf?v=fa2c6da17b",
+     "pages": 5,
+     "bytes": 1123126
+    }
+   },
+   "thumb": "/lantern/i-have-loved-you/printables/story.jpg?v=fa2c6da17b",
+   "src": "fa2c6da17b610bdcfccf11557be960ef3fcb3cddd83389b43e812d2482b3f64f",
+   "updated": "2026-12-16",
+   "created": "2026-12-16",
+   "stored": "fa2c6da17b610bdcfccf11557be960ef3fcb3cddd83389b43e812d2482b3f64f"
+  },
+  {
+   "id": "song-i-have-loved-you",
+   "type": "song",
+   "title": "From Sunrise to Sunset",
+   "storyTitle": "I Have Loved You",
+   "download": "OldTestament_Song_FromSunriseToSunset_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 3,
+   "night": 1,
+   "date": "2026-12-17",
+   "story": "i-have-loved-you",
+   "ref": "Malachi 1:2, 11",
+   "storyId": "ot-b12-w3n1",
+   "files": {
+    "lds": {
+     "url": "/lantern/i-have-loved-you/printables/song.pdf?v=e669347704",
+     "pages": 1,
+     "bytes": 35610
+    }
+   },
+   "thumb": "/lantern/i-have-loved-you/printables/song.jpg?v=e669347704",
+   "src": "e6693477044469ae7532462da56a6759e1b4c539edb6175565f2e35b9e5890ba",
+   "updated": "2026-12-16",
+   "created": "2026-12-16",
+   "stored": "e6693477044469ae7532462da56a6759e1b4c539edb6175565f2e35b9e5890ba"
+  },
   {
    "id": "story-holiness-unto-the-lord",
    "type": "story",
