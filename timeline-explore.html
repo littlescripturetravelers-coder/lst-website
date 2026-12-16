@@ -1770,6 +1770,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#F5C518">The Road to Bethlehem</b>
         <em>From the first promises of a Savior to the night He was born, stop by stop, with each night's story</em></span>
       <span class="sm-arr">&#8250;</span></div>
+    <div class="sm-item" onclick="smGo('holy')">
+      <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
+      <span class="sm-txt"><b style="color:#F5C518">Holy Week, Day by Day</b>
+        <em>From Palm Sunday to Easter morning, a day at a time, with each day's verse, its nights' stories and the map</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('star')">
       <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
       <span class="sm-txt"><b style="color:#F5C518">The Star of His Birth</b>
@@ -5710,7 +5715,7 @@ function openGenMod(item,type){
   document.getElementById("dmod").classList.add("open");
 }
 
-function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else if(b==="star") openStar(); else openRoad(); }}
+function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else if(b==="star") openStar(); else if(b==="holy") openHoly(); else openRoad(); }}
 
 // ── FAMOUS PEOPLE MODAL ─────────────────────────────────────
 function openFamousMod(fp){
@@ -12213,6 +12218,7 @@ function smGo(which){
       else if(which==="signs")  openSigns();
       else if(which==="new")    openNewWeek();
       else if(which==="road")   openRoad();
+      else if(which==="holy")   openHoly();
       else if(which==="star")   openStar();
       else if(which==="walk")   openWalk("nt");
       else if(which==="prophets") openWalk("ot");
@@ -12880,6 +12886,64 @@ function roadHtml(){
   return h;
 }
 function roadStory(id,back){ var hit=roadNight(id); if(!hit) return; closeTechGuide(); RD_BACK=back||"road"; openStoryMod(hit.n,hit.bk); }
+/* HOLY WEEK, DAY BY DAY (Levi, 16 Dec 2026, chosen from the morning list): the last week of the Savior's life on earth, from
+   the supper at Bethany to Easter morning, a day at a time. Each day has the King James verse that names it (word for word
+   from www/scriptures, checked by tests/timeline-holy.js), a line in our words, and the nights of our own books that tell
+   it (the New Testament March, May and June books), with the Old Testament April book's promises where a day fulfils one;
+   Read the story opens the night and closing it comes back (RD_BACK "holy"), See it on the map opens the day's place. The
+   dates of the coming Holy Week are worked out on the device (`easterOn()`, the Gregorian Easter). Nothing is fetched,
+   so it costs nothing. Both editions read it; the Christian edition in its own words. */
+var HOLY=[
+  {d:-8,day:"The Saturday before",ref:"John 12:1",q:"Then Jesus six days before the passover came to Bethany, where Lazarus was which had been dead, whom he raised from the dead.",
+   what:"Jesus comes to His friends in Bethany. At supper Mary pours sweet oil on His feet and wipes them with her hair.",nights:["b17-w3-n6"]},
+  {d:-7,day:"Palm Sunday",ref:"John 12:12–13",q:"On the next day much people that were come to the feast, when they heard that Jesus was coming to Jerusalem, Took branches of palm trees, and went forth to meet him, and cried, Hosanna: Blessed is the King of Israel that cometh in the name of the Lord.",
+   what:"Jesus rides into Jerusalem on a little donkey. The people wave palm branches and shout, Hosanna!",nights:["b15-w4-n1"],promise:["b4-w1-n1"]},
+  {d:-6,day:"Monday",ref:"Mark 11:12, 15",q:"And on the morrow, when they were come from Bethany, he was hungry ... And they come to Jerusalem: and Jesus went into the temple, and began to cast out them that sold and bought in the temple",
+   what:"Jesus clears His Father's house of the people buying and selling, and the children in the temple sing Hosanna to Him.",nights:["b17-w3-n1"]},
+  {d:-5,day:"Tuesday",ref:"Mark 11:20",q:"And in the morning, as they passed by, they saw the fig tree dried up from the roots.",
+   what:"A long day of teaching in the temple and on the Mount of Olives: have faith, love God and your neighbor, keep your lamp ready, and serve the least of these.",
+   nights:["b17-w3-n4","b17-w3-n2","b17-w3-n3","b17-w4-n5","b17-w4-n2","b17-w4-n3","b17-w4-n4"],promise:["b4-w1-n4"]},
+  {d:-4,day:"Wednesday",ref:"Mark 14:1",q:"After two days was the feast of the passover, and of unleavened bread: and the chief priests and the scribes sought how they might take him by craft, and put him to death.",
+   what:"The Gospels say little about this day. The leaders plan how to take Jesus, and Judas goes to them. Mark tells of the sweet oil here; John says it was at the supper six days before the Passover.",nights:["b17-w5-n1"]},
+  {d:-3,day:"Thursday",ref:"Luke 22:7",q:"Then came the day of unleavened bread, when the passover must be killed.",
+   what:"Jesus eats the Passover with His Apostles. He washes their feet, gives them the bread and the cup, teaches them to love one another, and prays in Gethsemane.",
+   nights:["b18-w2-n1","b17-w5-n6","b17-w5-n2","b17-w5-n7","b18-w1-n1","b18-w1-n7","b15-w4-n3","b18-w2-n3","b17-w5-n4"],promise:["b4-w1-n2"]},
+  {d:-2,day:"Friday",ref:"Mark 15:1",q:"And straightway in the morning the chief priests held a consultation with the elders and scribes and the whole council, and bound Jesus, and carried him away, and delivered him to Pilate.",
+   what:"Jesus is judged, carries His cross, and gives His life for us. Before the sabbath, Joseph and Nicodemus lay Him in a new tomb.",
+   nights:["b18-w2-n4","b18-w2-n7","b18-w3-n1","b18-w3-n2","b15-w4-n4","b18-w3-n4","b18-w3-n6","b18-w3-n3","b18-w3-n7"],promise:["b4-w1-n3","b4-w1-n5","b4-w1-n6"]},
+  {d:-1,day:"Saturday",ref:"Luke 23:56",q:"And they returned, and prepared spices and ointments; and rested the sabbath day according to the commandment.",
+   what:"The sabbath. His body rests in the tomb, and His friends wait.",nights:["b18-w3-n5","b15-w4-n5"]},
+  {d:0,day:"Easter Sunday",ref:"Matthew 28:1",q:"In the end of the sabbath, as it began to dawn toward the first day of the week, came Mary Magdalene and the other Mary to see the sepulchre.",
+   what:"Early in the morning the tomb is empty. He is risen! He walks with two friends to Emmaus, and that evening He comes to His disciples.",
+   nights:["b18-w4-n1","b18-w4-n2","b15-w4-n6","b18-w4-n3","b15-w4-n7"],promise:["b4-w1-n7"]}
+];
+function easterOn(y){ var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
+  h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  return new Date(y,mo-1,da); }
+function holyEaster(now){ now=now||new Date(); var t=new Date(now.getFullYear(),now.getMonth(),now.getDate()), e=easterOn(t.getFullYear()); if(e<t) e=easterOn(t.getFullYear()+1); return e; }
+function holyHtml(){
+  var chr=(typeof tlChristian==="function"&&tlChristian());
+  var T=function(x){ x=decodeT(String(x==null?"":x)); try{ if(chr&&typeof tlCleanText==="function") x=tlCleanText(x); }catch(e){} return tgEsc(x); };
+  var first=function(t){ var ss=String(t||"").match(/[^.!?]+[.!?]+["'’”]?/g)||[String(t||"")]; return ss.slice(0,1).join(" ").trim(); };
+  var E=holyEaster(), MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var on=function(d){ var x=new Date(E.getFullYear(),E.getMonth(),E.getDate()+d); return x.getDate()+" "+MO[x.getMonth()]+" "+x.getFullYear(); };
+  var h=roadHtml().match(/^<style>[\s\S]*?<\/style>/)[0]+"<style>.hw-day{font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;color:#F5C518;margin:0}.hw-on{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#5BD3DC}.hw-q{font-size:12.5px;line-height:1.45;font-style:italic;color:rgba(255,255,255,.85);background:rgba(245,197,24,.08);border-left:3px solid #F5C518;border-radius:8px;padding:7px 10px;margin:6px 0}.hw-q b{font-style:normal;color:#F5C518}.hw-n{border-top:1px solid rgba(255,255,255,.08);margin-top:8px;padding-top:8px}.hw-pr{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#D9A227;margin-top:10px}</style>";
+  var nights=0; HOLY.forEach(function(x){ nights+=x.nights.length; });
+  h+="<div class='tg-fresh'>9 days &#183; "+nights+" nights from our New Testament books &#183; this year Palm Sunday is "+on(-7)+" and Easter "+on(0)+"</div>";
+  var row=function(id,i){ var hit=roadNight(id); if(!hit) return ""; var n=hit.n;
+    return "<div class='hw-n'><div class='rd-k'>"+T(hit.bk.t)+" &#183; Week "+n.wk+", Night "+n.nt+"</div><div class='rd-t'>"+T(n.t)+"</div><div class='rd-r'>"+T(n.ref)+"</div>"
+      +(n.de?"<div class='rd-p'>"+T(first(n.de))+"</div>":"")+"<div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(id)+"','holy')\">Read the story</button></div></div>"; };
+  HOLY.forEach(function(x,i){
+    h+="<div class='rd-stop hw-stop' id='hw-"+i+"'><div class='hw-on'>"+on(x.d)+"</div><div class='hw-day'>"+tgEsc(x.day)+"</div>"
+      +"<div class='rd-p'>"+T(x.what)+"</div><div class='hw-q'><b>"+tgEsc(x.ref)+"</b><br>"+tgEsc(x.q)+"</div>";
+    x.nights.forEach(function(id){ h+=row(id); });
+    if(x.promise&&x.promise.length){ h+="<div class='hw-pr'>Promised long before</div>"; x.promise.forEach(function(id){ h+=row(id); }); }
+    h+="<div class='rd-btns'><button type='button' class='rd-btn alt' onclick=\"holyMap("+i+")\"><i data-lli=pin></i> See it on the map</button></div></div>";
+  });
+  return h;
+}
+function holyMap(i){ var x=HOLY[i], hit=x&&roadNight(x.nights[0]); if(!hit) return; try{ openMapFor(slWhere({night:hit.n})); }catch(e){} }
+function openHoly(){ TG.tab="holy"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 /* THE STAR OF HIS BIRTH (Levi, 14 Dec 2026: "research on all nations and countries and if they have any records of a new star
    around the time Christ was born and create a thing on the timeline of all we know about the sign of Christ birth"): one page,
    in the Studies menu and from the gospel lane's event (g18): what the scriptures say (KJV words, the Book of Mormon's only in the
@@ -13121,11 +13185,13 @@ function tgFindCard(it){
 function tgRender(){
   ["parents","tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
-  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star");
+  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star"||TG.tab==="holy");
   if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML=walkOt()?"&#10022; Walk with the Prophets":"&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow "+(walkOt()?"an Old":"a New")+" Testament book\u2019s nights place by place. Pick a month, then tap See it on the map, or Read the story.";
     document.getElementById("tg-body").innerHTML=walkHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="star"){ document.getElementById("tg-title").innerHTML="&#11088; The Star of His Birth"; document.getElementById("tg-intro").textContent="All we know about the sign of His birth, from the scriptures and from the sky records of the nations, each with an honest label and its sources.";
     document.getElementById("tg-body").innerHTML=roadHtml().split("</style>")[0]+"</style>"+starHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
+  if(TG.tab==="holy"){ document.getElementById("tg-title").innerHTML="&#10022; Holy Week, Day by Day"; document.getElementById("tg-intro").textContent="The last week of the Savior\u2019s life on earth, from Palm Sunday to Easter morning. Each day has its verse and its stories; tap Read the story.";
+    document.getElementById("tg-body").innerHTML=holyHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="road"){ document.getElementById("tg-title").innerHTML="&#10022; The Road to Bethlehem"; document.getElementById("tg-intro").textContent="The promises of a Savior, then the nights they came true. Each stop has its story; tap Read the story.";
     document.getElementById("tg-body").innerHTML=roadHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="new"){ document.getElementById("tg-title").innerHTML="&#10024; New This Week"; document.getElementById("tg-intro").textContent="Everything the timeline learned in the last seven days, newest first, each with its source. Tap one to open it.";
