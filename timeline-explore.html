@@ -1765,6 +1765,11 @@ html.lst-from-story #tl-back-study{top:calc(var(--safet) + 112px)}</style>
       <span class="sm-txt"><b style="color:#5BD3DC">Walk with the Prophets</b>
         <em>Every Old Testament month's nights place by place on the map, from Eden to the prophets, with each night's story</em></span>
       <span class="sm-arr">&#8250;</span></div>
+    <div class="sm-item" onclick="smGo('paul')">
+      <span class="sm-ico" style="color:#5BD3DC"><i data-lli=pin></i></span>
+      <span class="sm-txt"><b style="color:#5BD3DC">Walk with Paul</b>
+        <em>Paul's journeys stop by stop on the map, from the road to Damascus to Rome, with each stop's verse and its stories</em></span>
+      <span class="sm-arr">&#8250;</span></div>
     <div class="sm-item" onclick="smGo('road')">
       <span class="sm-ico" style="color:#F5C518"><i data-lli=star></i></span>
       <span class="sm-txt"><b style="color:#F5C518">The Road to Bethlehem</b>
@@ -5715,7 +5720,7 @@ function openGenMod(item,type){
   document.getElementById("dmod").classList.add("open");
 }
 
-function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else if(b==="star") openStar(); else if(b==="holy") openHoly(); else openRoad(); }}
+function closeDmod(){document.getElementById("dmod").classList.remove("open"); if(window.RD_BACK){ var b=RD_BACK; RD_BACK=false; if(b==="walk") openWalk(); else if(b==="star") openStar(); else if(b==="holy") openHoly(); else if(b==="paul") openPaul(); else openRoad(); }}
 
 // ── FAMOUS PEOPLE MODAL ─────────────────────────────────────
 function openFamousMod(fp){
@@ -12219,6 +12224,7 @@ function smGo(which){
       else if(which==="new")    openNewWeek();
       else if(which==="road")   openRoad();
       else if(which==="holy")   openHoly();
+      else if(which==="paul")   openPaul();
       else if(which==="star")   openStar();
       else if(which==="walk")   openWalk("nt");
       else if(which==="prophets") openWalk("ot");
@@ -12944,6 +12950,86 @@ function holyHtml(){
 }
 function holyMap(i){ var x=HOLY[i], hit=x&&roadNight(x.nights[0]); if(!hit) return; try{ openMapFor(slWhere({night:hit.n})); }catch(e){} }
 function openHoly(){ TG.tab="holy"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
+/* WALK WITH PAUL (Levi, 17 Dec 2026, chosen from the morning list: "Walk with Paul"): the Apostle Paul's journeys stop by stop,
+   from the light on the road to Damascus to his two years in Rome: each journey (Acts 13-14, 15:36-18:22, 18:23-21:17, 21-28)
+   with its years, each stop with its place on the map, the King James verse that tells it (word for word from
+   www/scriptures/nt.json, checked by tests/timeline-paul.js), a line in our words, and the nights of our New Testament July and
+   August books that tell it (with the letters he wrote from there). Read the story opens the night and closing it comes back
+   (RD_BACK "paul"); See it on the map opens the stop's own place. Nothing is fetched, so it costs nothing. */
+var PAUL=[
+  {k:"Before the journeys",yrs:"about AD 35-46",refs:"Acts 9; 11",stops:[
+    {p:"Damascus, Syria",lat:33.51,lng:36.29,y:35,ref:"Acts 9:3",q:"And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven:",
+     what:"Saul was hurting the followers of Jesus. On the road a bright light shone, Jesus spoke to him, and Saul changed his whole life.",nights:["b19-w2-n4","b19-w2-n5","b19-w2-n6"]},
+    {p:"Antioch, Syria",lat:36.20,lng:36.16,y:43,ref:"Acts 11:26",q:"And the disciples were called Christians first in Antioch.",
+     what:"Barnabas brought Saul to Antioch. They taught there a whole year, and the followers of Jesus were first called Christians.",nights:["b19-w3-n4"]}]},
+  {k:"The first journey",yrs:"about AD 46-48",refs:"Acts 13-14",stops:[
+    {p:"Antioch, Syria",lat:36.20,lng:36.16,y:46,ref:"Acts 13:2",q:"As they ministered to the Lord, and fasted, the Holy Ghost said, Separate me Barnabas and Saul for the work whereunto I have called them.",
+     what:"The church in Antioch fasted and prayed, and sent Barnabas and Saul out to teach.",nights:["b19-w3-n7"]},
+    {p:"Cyprus",lat:35.12,lng:33.94,y:46,ref:"Acts 13:4",q:"So they, being sent forth by the Holy Ghost, departed unto Seleucia; and from thence they sailed to Cyprus.",
+     what:"They sailed to the island of Cyprus, where Barnabas was from, and taught from town to town.",nights:[]},
+    {p:"Antioch in Pisidia",lat:38.31,lng:31.19,y:47,ref:"Acts 13:14",q:"But when they departed from Perga, they came to Antioch in Pisidia, and went into the synagogue on the sabbath day, and sat down.",
+     what:"In the hills they taught on the sabbath. Many were glad to hear about Jesus, and some sent them away.",nights:[]},
+    {p:"Lystra, Lycaonia",lat:37.58,lng:32.45,y:47,ref:"Acts 14:10",q:"Said with a loud voice, Stand upright on thy feet. And he leaped and walked.",
+     what:"A man who had never walked stood up and leaped. The people wanted to call Paul and Barnabas gods, and they said, We are people like you.",nights:["b19-w3-n6"]},
+    {p:"Back to Antioch, Syria",lat:36.20,lng:36.16,y:48,ref:"Acts 14:27",q:"they rehearsed all that God had done with them, and how he had opened the door of faith unto the Gentiles.",
+     what:"They came home and told the church everything God had done, and how the door was open to every people.",nights:[]}]},
+  {k:"The second journey",yrs:"about AD 49-52",refs:"Acts 15:36-18:22",stops:[
+    {p:"Troas, Asia Minor",lat:39.75,lng:26.16,y:50,ref:"Acts 16:9",q:"And a vision appeared to Paul in the night; There stood a man of Macedonia, and prayed him, saying, Come over into Macedonia, and help us.",
+     what:"Paul and Silas tried to go one way and then another. In the night Paul saw a man asking, Come over and help us.",nights:["b19-w4-n1"]},
+    {p:"Philippi, Macedonia",lat:41.01,lng:24.29,y:50,ref:"Acts 16:25",q:"And at midnight Paul and Silas prayed, and sang praises unto God: and the prisoners heard them.",
+     what:"Lydia believed and was baptized. Paul and Silas were put in prison, and they sang at midnight until the doors flew open.",nights:["b19-w4-n2"]},
+    {p:"Berea, Macedonia",lat:40.52,lng:22.20,y:50,ref:"Acts 17:11",q:"and searched the scriptures daily, whether those things were so.",
+     what:"The people of Berea listened gladly and looked in the scriptures every day to see if it was true.",nights:["b19-w4-n3"]},
+    {p:"Athens, Greece",lat:37.97,lng:23.72,y:50,ref:"Acts 17:23",q:"I found an altar with this inscription, TO THE UNKNOWN GOD. Whom therefore ye ignorantly worship, him declare I unto you.",
+     what:"On a hill in Athens Paul told the wise men about the God they did not know, who is not far from any of us.",nights:["b19-w4-n4"]},
+    {p:"Corinth, Greece",lat:37.91,lng:22.88,y:51,ref:"Acts 18:9",q:"Then spake the Lord to Paul in the night by a vision, Be not afraid, but speak, and hold not thy peace:",
+     what:"Paul made tents with Aquila and Priscilla and taught for a year and a half. The Lord told him, Be not afraid.",nights:["b19-w4-n5"]}]},
+  {k:"The third journey",yrs:"about AD 53-57",refs:"Acts 18:23-21:17",stops:[
+    {p:"Ephesus, Asia Minor",lat:37.94,lng:27.34,y:54,ref:"Acts 19:10",q:"And this continued by the space of two years; so that all they which dwelt in Asia heard the word of the Lord Jesus, both Jews and Greeks.",
+     what:"Paul taught in Ephesus for more than two years, and from here he wrote his first letter to the Corinthians.",nights:[],letters:["b20-w4-n1"]},
+    {p:"Corinth, Greece",lat:37.91,lng:22.88,y:57,ref:"Acts 20:2",q:"And when he had gone over those parts, and had given them much exhortation, he came into Greece,",
+     what:"Paul stayed three months in Greece. Many think he wrote his letter to the Romans here, from Corinth.",nights:[],letters:["b20-w2-n1"]},
+    {p:"Troas, Asia Minor",lat:39.75,lng:26.16,y:57,ref:"Acts 20:9",q:"And there sat in a window a certain young man named Eutychus, being fallen into a deep sleep:",
+     what:"Paul taught until midnight. A boy named Eutychus fell from a window, and Paul brought him back to life.",nights:["b19-w4-n6"]},
+    {p:"Miletus, Asia Minor",lat:37.53,lng:27.28,y:57,ref:"Acts 20:35",q:"remember the words of the Lord Jesus, how he said, It is more blessed to give than to receive.",
+     what:"Paul said goodbye to his friends from Ephesus. They prayed together and cried, and walked him to the ship.",nights:["b19-w4-n7"]},
+    {p:"Jerusalem, Judea",lat:31.78,lng:35.23,y:57,ref:"Acts 21:13",q:"for I am ready not to be bound only, but also to die at Jerusalem for the name of the Lord Jesus.",
+     what:"Friends begged Paul not to go to Jerusalem. He went anyway, ready for whatever came, for the name of Jesus.",nights:[]}]},
+  {k:"The journey to Rome",yrs:"about AD 57-62",refs:"Acts 21-28",stops:[
+    {p:"Jerusalem, Judea",lat:31.78,lng:35.23,y:57,ref:"Acts 23:11",q:"And the night following the Lord stood by him, and said, Be of good cheer, Paul: for as thou hast testified of me in Jerusalem, so must thou bear witness also at Rome.",
+     what:"A crowd grabbed Paul at the temple and soldiers took him. That night the Lord stood by him and said, Be of good cheer.",nights:["b20-w1-n1","b20-w1-n2","b20-w1-n3"]},
+    {p:"Caesarea, Judea",lat:32.50,lng:34.89,y:59,ref:"Acts 26:28",q:"Then Agrippa said unto Paul, Almost thou persuadest me to be a Christian.",
+     what:"Paul was a prisoner for two years. He told the governor and King Agrippa about the light on the road and about Jesus.",nights:["b20-w1-n4","b20-w1-n5"]},
+    {p:"Melita (Malta)",lat:35.95,lng:14.40,y:59,ref:"Acts 28:2",q:"And the barbarous people shewed us no little kindness: for they kindled a fire, and received us every one, because of the present rain, and because of the cold.",
+     what:"A great storm broke the ship, but every one of the 276 people reached the island safely, and the island people were kind.",nights:["b20-w1-n6","b20-w1-n7"]},
+    {p:"Rome, Italy",lat:41.90,lng:12.50,y:60,ref:"Acts 28:31",q:"Preaching the kingdom of God, and teaching those things which concern the Lord Jesus Christ, with all confidence, no man forbidding him.",
+     what:"In Rome Paul lived two years in a house he rented, with a soldier beside him, and taught everyone who came to him about Jesus.",nights:[]}]}
+];
+function paulHtml(){
+  var chr=(typeof tlChristian==="function"&&tlChristian());
+  var T=function(x){ x=decodeT(String(x==null?"":x)); try{ if(chr&&typeof tlCleanText==="function") x=tlCleanText(x); }catch(e){} return tgEsc(x); };
+  var first=function(t){ var ss=String(t||"").match(/[^.!?]+[.!?]+["'’”]?/g)||[String(t||"")]; return ss.slice(0,1).join(" ").trim(); };
+  var h=roadHtml().match(/^<style>[\s\S]*?<\/style>/)[0]+"<style>.pw-j{font-family:Fredoka,sans-serif;font-weight:700;font-size:19px;color:#5BD3DC;margin:18px 2px 2px}.pw-y{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.6);margin:0 2px 6px}.pw-p{font-family:Fredoka,sans-serif;font-weight:700;font-size:16px;color:#F5C518;margin:0}.pw-no{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#5BD3DC}.hw-q{font-size:12.5px;line-height:1.45;font-style:italic;color:rgba(255,255,255,.85);background:rgba(245,197,24,.08);border-left:3px solid #F5C518;border-radius:8px;padding:7px 10px;margin:6px 0}.hw-q b{font-style:normal;color:#F5C518}.hw-n{border-top:1px solid rgba(255,255,255,.08);margin-top:8px;padding-top:8px}.hw-pr{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#D9A227;margin-top:10px}</style>";
+  var stops=0, nights=0; PAUL.forEach(function(j){ j.stops.forEach(function(s){ stops++; nights+=s.nights.length+(s.letters||[]).length; }); });
+  h+="<div class='tg-fresh'>"+(PAUL.length-1)+" journeys &#183; "+stops+" stops &#183; "+nights+" nights from our New Testament books</div>";
+  var row=function(id){ var hit=roadNight(id); if(!hit) return ""; var n=hit.n;
+    return "<div class='hw-n'><div class='rd-k'>"+T(hit.bk.t)+" &#183; Week "+n.wk+", Night "+n.nt+"</div><div class='rd-t'>"+T(n.t)+"</div><div class='rd-r'>"+T(n.ref)+"</div>"
+      +(n.de?"<div class='rd-p'>"+T(first(n.de))+"</div>":"")+"<div class='rd-btns'><button type='button' class='rd-btn' onclick=\"roadStory('"+tgEsc(id)+"','paul')\">Read the story</button></div></div>"; };
+  var num=0;
+  PAUL.forEach(function(j,ji){
+    h+="<div class='pw-j'>"+tgEsc(j.k)+"</div><div class='pw-y'>"+tgEsc(j.yrs)+" &#183; "+tgEsc(j.refs)+"</div>";
+    j.stops.forEach(function(s,si){ num++;
+      h+="<div class='rd-stop pw-stop' id='pw-"+ji+"-"+si+"'><div class='pw-no'>Stop "+num+"</div><div class='pw-p'>"+tgEsc(s.p)+"</div>"
+        +"<div class='rd-p'>"+T(s.what)+"</div><div class='hw-q'><b>"+tgEsc(s.ref)+"</b><br>"+tgEsc(s.q)+"</div>";
+      s.nights.forEach(function(id){ h+=row(id); });
+      if(s.letters&&s.letters.length){ h+="<div class='hw-pr'>The letter he wrote from here</div>"; s.letters.forEach(function(id){ h+=row(id); }); }
+      h+="<div class='rd-btns'><button type='button' class='rd-btn alt' onclick=\"paulMap("+ji+","+si+")\"><i data-lli=pin></i> See it on the map</button></div></div>";
+    });
+  });
+  return h;
+}
+function paulMap(ji,si){ var s=PAUL[ji]&&PAUL[ji].stops[si]; if(!s) return; try{ openMapFor({t:s.p,loc:s.p,lat:s.lat,lng:s.lng,y:s.y,l:"lstbook",color:"#F5C518"}); }catch(e){} }
+function openPaul(){ TG.tab="paul"; document.getElementById("tech-panel").classList.add("open"); tgRender(); document.getElementById("tg-body").scrollTop=0; }
 /* THE STAR OF HIS BIRTH (Levi, 14 Dec 2026: "research on all nations and countries and if they have any records of a new star
    around the time Christ was born and create a thing on the timeline of all we know about the sign of Christ birth"): one page,
    in the Studies menu and from the gospel lane's event (g18): what the scriptures say (KJV words, the Book of Mormon's only in the
@@ -13185,11 +13271,13 @@ function tgFindCard(it){
 function tgRender(){
   ["parents","tech","ages","learn","finds"].forEach(function(t){ var b=document.getElementById("tg-tab-"+t); if(b) b.classList.toggle("on",TG.tab===t); });
   var finds=(TG.tab==="finds"), panel=document.getElementById("tech-panel"); panel.classList.toggle("finds",finds);
-  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star"||TG.tab==="holy");
+  var signs=(TG.tab==="signs"); panel.classList.toggle("signs",signs||TG.tab==="new"||TG.tab==="road"||TG.tab==="walk"||TG.tab==="star"||TG.tab==="holy"||TG.tab==="paul");
   if(TG.tab==="walk"){ document.getElementById("tg-title").innerHTML=walkOt()?"&#10022; Walk with the Prophets":"&#10022; Walk with Jesus"; document.getElementById("tg-intro").textContent="Follow "+(walkOt()?"an Old":"a New")+" Testament book\u2019s nights place by place. Pick a month, then tap See it on the map, or Read the story.";
     document.getElementById("tg-body").innerHTML=walkHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="star"){ document.getElementById("tg-title").innerHTML="&#11088; The Star of His Birth"; document.getElementById("tg-intro").textContent="All we know about the sign of His birth, from the scriptures and from the sky records of the nations, each with an honest label and its sources.";
     document.getElementById("tg-body").innerHTML=roadHtml().split("</style>")[0]+"</style>"+starHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
+  if(TG.tab==="paul"){ document.getElementById("tg-title").innerHTML="&#10022; Walk with Paul"; document.getElementById("tg-intro").textContent="The Apostle Paul\u2019s journeys, stop by stop, from the road to Damascus to Rome. Each stop has its verse and its stories; tap See it on the map, or Read the story.";
+    document.getElementById("tg-body").innerHTML=paulHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="holy"){ document.getElementById("tg-title").innerHTML="&#10022; Holy Week, Day by Day"; document.getElementById("tg-intro").textContent="The last week of the Savior\u2019s life on earth, from Palm Sunday to Easter morning. Each day has its verse and its stories; tap Read the story.";
     document.getElementById("tg-body").innerHTML=holyHtml(); try{ if(window.lstLineFill) lstLineFill(document.getElementById("tg-body")); }catch(e){} return; }
   if(TG.tab==="road"){ document.getElementById("tg-title").innerHTML="&#10022; The Road to Bethlehem"; document.getElementById("tg-intro").textContent="The promises of a Savior, then the nights they came true. Each stop has its story; tap Read the story.";
