@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-20T17:12:35.346Z",
+ "updated": "2026-12-20T19:22:33.259Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-the-lords-jewels",
+   "type": "story",
+   "title": "The Lord’s Jewels",
+   "nightLabel": "Week 3 · Night 5",
+   "download": "OldTestament_Story_TheLordsJewels_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 3,
+   "night": 5,
+   "date": "2026-12-21",
+   "story": "the-lords-jewels",
+   "ref": "Malachi 3:16–17",
+   "storyId": "ot-b12-w3n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-lords-jewels/printables/story.pdf?v=2001f3d73e",
+     "pages": 5,
+     "bytes": 1098574
+    },
+    "christian": {
+     "url": "/lantern/the-lords-jewels/printables/story-christian.pdf?v=2001f3d73e",
+     "pages": 5,
+     "bytes": 1098577
+    }
+   },
+   "thumb": "/lantern/the-lords-jewels/printables/story.jpg?v=2001f3d73e",
+   "src": "2001f3d73e7db1205ff8157f1cec20f3f56fbf3030c5660e79d8b23f5d0ddc28",
+   "updated": "2026-12-20",
+   "created": "2026-12-20",
+   "stored": "2001f3d73e7db1205ff8157f1cec20f3f56fbf3030c5660e79d8b23f5d0ddc28"
+  },
+  {
+   "id": "song-the-lords-jewels",
+   "type": "song",
+   "title": "A Jewel in His Hand",
+   "storyTitle": "The Lord’s Jewels",
+   "download": "OldTestament_Song_AJewelInHisHand_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 3,
+   "night": 5,
+   "date": "2026-12-21",
+   "story": "the-lords-jewels",
+   "ref": "Malachi 3:16–17",
+   "storyId": "ot-b12-w3n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-lords-jewels/printables/song.pdf?v=c468435555",
+     "pages": 1,
+     "bytes": 36021
+    }
+   },
+   "thumb": "/lantern/the-lords-jewels/printables/song.jpg?v=c468435555",
+   "src": "c468435555ccea99e6cef2a9b3f5709e8c97e99ba558b393713ddf8ba9947ffb",
+   "updated": "2026-12-20",
+   "created": "2026-12-20",
+   "stored": "c468435555ccea99e6cef2a9b3f5709e8c97e99ba558b393713ddf8ba9947ffb"
+  },
   {
    "id": "story-the-windows-of-heaven",
    "type": "story",
