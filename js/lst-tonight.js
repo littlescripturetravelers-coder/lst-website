@@ -269,7 +269,7 @@
     var d = document.createElement("textarea"); d.innerHTML = m[1]; return d.value.trim();
   }
 
-  function resourcesView(n) {
+  function resourcesView(n, threeOnly) {
     var d = n.date ? "?date=" + encodeURIComponent(n.date) : "";
     var items = [];
     /* The phone's order (Levi, 1 Dec 2026: "mirror the phone's different resources for the night"):
@@ -298,7 +298,7 @@
           (/^https?:/i.test(it.href) ? ' target="_blank" rel="noopener"' : "") + ">" +
           '<span class="tl-ri">' + it.ico + "</span>" +
           "<span><b>" + it.title + "</b>" + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span></a>";
-      }).join("") + '<div class="tl-extras" data-date="' + esc(n.date || "") + '"></div>' + "</section>";
+      }).join("") + (threeOnly ? "" : '<div class="tl-extras" data-date="' + esc(n.date || "") + '"></div>') + "</section>";
   }
 
   /* THE NIGHT'S EXTRAS, AS IN THE APP (Levi, 4 Dec 2026: "the website should mirror the app and have everything the app
@@ -392,7 +392,7 @@
 
   /* The night, drawn the way the home page's sample draws it (Levi, 1 Dec 2026: "I want it to look
      like the sample"): a navy top with the date, the title, tonight's scripture and the three reads,
-     then every card in order on a soft page, A Parent's Heart first (Tonight's Resources moved to the Kids page, 6 Dec 2026). */
+     then Tonight's Resources (back since 20 Dec 2026), then every card in order on a soft page. */
   function nightView(n) {
     var told = window.LSTRead ? window.LSTRead.story(n.html, n.text) : { ok: false, html: "", editions: [] };
     var eds = told.editions || [];
@@ -418,10 +418,12 @@
         depthsView(eds) + narrationView(n) +
       "</div>" +
       '<div class="tl-cards rd-body">' +
-        /* THE PARENT'S QUESTIONS FIRST (Levi, 6 Dec 2026: "just move them all to the kids page ... remove them from the parent's
-           so the parent's questions are the first thing you see"): no Tonight's Resources here; they are on kids.html */
+        /* TONIGHT'S RESOURCES BACK IN THE MORNING LANTERN (Levi, 20 Dec 2026: "start to have tonight's resources in the morning
+           lantern again ... the link to the scripture story as well as the lullaby for that night and the lantern lullaby"): the
+           three buttons only, above the parent's questions as in the Lantern itself. The animal story, the character cards, the
+           coloring pages, the words and the story chart stay on the Kids page, where they moved on 6 Dec 2026. */
         '<div id="lst-admin"></div>' + toolsView() +
-        body + keepView() +
+        resourcesView(n, true) + body + keepView() +
       "</div>" +
       '<div class="tl-foot">The same Morning Lantern the app sends each morning.</div>' +
     "</div>";
