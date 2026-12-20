@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-20T05:50:19.816Z",
+ "updated": "2026-12-20T11:59:10.776Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-the-windows-of-heaven",
+   "type": "story",
+   "title": "The Windows of Heaven",
+   "nightLabel": "Week 3 · Night 4",
+   "download": "OldTestament_Story_TheWindowsOfHeaven_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 3,
+   "night": 4,
+   "date": "2026-12-20",
+   "story": "the-windows-of-heaven",
+   "ref": "Malachi 3:10",
+   "storyId": "ot-b12-w3n4",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-windows-of-heaven/printables/story.pdf?v=d59082729f",
+     "pages": 5,
+     "bytes": 1047936
+    },
+    "christian": {
+     "url": "/lantern/the-windows-of-heaven/printables/story-christian.pdf?v=d59082729f",
+     "pages": 5,
+     "bytes": 1047824
+    }
+   },
+   "thumb": "/lantern/the-windows-of-heaven/printables/story.jpg?v=d59082729f",
+   "src": "d59082729f2b737bf7334c0b0414c3ef00232876d7ce54ef2d500be7c2e3bf0a",
+   "updated": "2026-12-20",
+   "created": "2026-12-20",
+   "stored": "d59082729f2b737bf7334c0b0414c3ef00232876d7ce54ef2d500be7c2e3bf0a"
+  },
+  {
+   "id": "song-the-windows-of-heaven",
+   "type": "song",
+   "title": "Open Wide the Windows",
+   "storyTitle": "The Windows of Heaven",
+   "download": "OldTestament_Song_OpenWideTheWindows_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 3,
+   "night": 4,
+   "date": "2026-12-20",
+   "story": "the-windows-of-heaven",
+   "ref": "Malachi 3:10",
+   "storyId": "ot-b12-w3n4",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-windows-of-heaven/printables/song.pdf?v=012b1cf682",
+     "pages": 1,
+     "bytes": 35851
+    }
+   },
+   "thumb": "/lantern/the-windows-of-heaven/printables/song.jpg?v=012b1cf682",
+   "src": "012b1cf68288e3c079ae896ea8c0a9f5d51288a6d2b45bd753f0ef5a40edf9bf",
+   "updated": "2026-12-20",
+   "created": "2026-12-20",
+   "stored": "012b1cf68288e3c079ae896ea8c0a9f5d51288a6d2b45bd753f0ef5a40edf9bf"
+  },
   {
    "id": "story-like-a-refiners-fire",
    "type": "story",
