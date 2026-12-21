@@ -286,7 +286,7 @@
         sub: esc(songName(n) || n.title || "The song for this night") });
     }
     if (n.bookHtml) {
-      items.push({ ico: "&#128214;", href: "story.html" + d,
+      items.push({ ico: "&#128214;", primary: true, href: "story.html" + d,
         title: "Tonight&rsquo;s Story",
         sub: [n.book ? "Book " + n.book : "", n.week ? "Week " + n.week : "",
               n.night ? "Night " + n.night : "", n.title]
@@ -294,11 +294,11 @@
     }
     return '<section class="rd-card tl-res"><h3 class="rd-label">Tonight&rsquo;s Resources</h3>' +
       items.map(function (it) {
-        return '<a class="tl-resbtn" href="' + esc(it.href) + '"' +
+        return '<a class="tl-resbtn' + (it.primary ? " tl-resprim" : "") + '" href="' + esc(it.href) + '"' +
           (/^https?:/i.test(it.href) ? ' target="_blank" rel="noopener"' : "") + ">" +
           '<span class="tl-ri">' + it.ico + "</span>" +
           "<span><b>" + it.title + "</b>" + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span></a>";
-      }).join("") + (threeOnly ? "" : '<div class="tl-extras" data-date="' + esc(n.date || "") + '"></div>') + "</section>";
+      }).join("") + '<div class="tl-extras" data-date="' + esc(n.date || "") + '"' + (threeOnly ? ' data-only="tale"' : "") + "></div>" + "</section>";
   }
 
   /* THE NIGHT'S EXTRAS, AS IN THE APP (Levi, 4 Dec 2026: "the website should mirror the app and have everything the app
@@ -307,11 +307,14 @@
      for the owner, Tonight's Picture: the ChatGPT prompt night-tale wrote and the picture made from it. Asked for only when
      a night is drawn, one small row each. */
   var EXTRAS = {};
-  function extrasFor(date) {
-    if (EXTRAS[date]) return EXTRAS[date];
+  function extrasFor(date, only) {
+    var key = date + (only ? "|tale" : "");
+    if (EXTRAS[key]) return EXTRAS[key];
     var sb = auth() && auth().client && auth().client();
     var tale = (sb && date) ? sb.from("night_tales").select("publish_date,title,animal,hero,audio_url,times_url,seconds,status,voice_name,image_url")
       .eq("publish_date", date).eq("status", "ready").maybeSingle().then(function (r) { return r && r.data && r.data.audio_url ? r.data : null; }, function () { return null; }) : Promise.resolve(null);
+    /* the Lantern asks only for the animal story: nothing else is fetched for it (21 Dec 2026) */
+    if (only) return (EXTRAS[key] = Promise.all([tale, null, null, null]));
     var cards = fetch("data/cards.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return ((j && j.nights) || []).filter(function (x) { return x.date === date; })[0] || null; }, function () { return null; });
     /* this week's story chart (Levi, 4 Dec 2026: "the story chart for the week should also be included in the tonight's
@@ -321,7 +324,7 @@
     /* tonight's coloring pages and words (Levi, 4 Dec 2026), night_coloring */
     var col = (sb && date) ? sb.from("night_coloring").select("pages,words,title").eq("publish_date", date).maybeSingle()
       .then(function (r) { return (r && r.data) || null; }, function () { return null; }) : Promise.resolve(null);
-    return (EXTRAS[date] = Promise.all([tale, cards, chart, col]));
+    return (EXTRAS[key] = Promise.all([tale, cards, chart, col]));
   }
   function extraBtn(ico, title, sub, href) {
     return '<a class="tl-resbtn" href="' + esc(href || "#") + '"' + (href ? "" : ' role="button"') + '><span class="tl-ri">' + ico + "</span><span><b>" + title + "</b>" +
@@ -338,22 +341,28 @@
   function fillExtras() {
     var box = root && root.querySelector(".tl-extras"); if (!box) return;
     var date = box.getAttribute("data-date"); if (!date) return;
-    extrasFor(date).then(function (a) {
+    extrasFor(date, box.getAttribute("data-only") === "tale").then(function (a) {
       var tale = a[0], cn = a[1];
       box = root && root.querySelector('.tl-extras[data-date="' + date + '"]'); if (!box) return;
       var html = "";
       if (tale) html += '<span class="tl-tale">' + extraBtn("&#128062;", "Tonight&rsquo;s Animal Story",
         (tale.title || "") + " · read by " + (tale.voice_name || "Levi") + (tale.seconds ? " · about " + Math.max(1, Math.round(tale.seconds / 60)) + " min" : "")) + "</span>";
-      if (cn && cn.cards && cn.cards.length) html += extraBtn("&#127183;", "Tonight&rsquo;s Character Cards",
+      /* ON THE MORNING LANTERN, ONLY THE ANIMAL STORY (Levi, 21 Dec 2026: "Also please add the animal story to tonight's
+         resources"), after the night's three; it opens the night's animal picture book read aloud, as the Kids page does */
+      var only = box.getAttribute("data-only") === "tale";
+      if (only) html = tale ? '<span class="tl-tale">' + extraBtn("&#128062;", "Tonight&rsquo;s Animal Story",
+        (tale.title || "") + " · read by " + (tale.voice_name || "Levi") + (tale.seconds ? " · about " + Math.max(1, Math.round(tale.seconds / 60)) + " min" : ""),
+        "animal-book.html?date=" + encodeURIComponent(date)) + "</span>" : "";
+      if (!only && cn && cn.cards && cn.cards.length) html += extraBtn("&#127183;", "Tonight&rsquo;s Character Cards",
         cn.cards.length + " card" + (cn.cards.length === 1 ? "" : "s") + " from tonight’s story · tap to flip, print", "cards.html?date=" + encodeURIComponent(date));
       /* the owner's picture prompt is not here (Levi, 4 Dec 2026: "I don't want that there"): My Account, Owner (js/lst-tale-art.js) */
-      var col = a[3] || {}, cps = col.pages || [];
+      var col = (only ? null : a[3]) || {}, cps = col.pages || [];
       /* TONIGHT'S COLORING PAGES and TONIGHT'S WORDS (Levi, 4 Dec 2026), as the app's: the pages open on the Kids page (to color and
          to print); the words in the app's own tools, loaded from the web app */
       if (cps.length) html += extraBtn("&#127912;", "Tonight&rsquo;s Coloring Pages", cps.length + " page" + (cps.length === 1 ? "" : "s") + " from tonight’s story · color them or print them", "kids.html?date=" + encodeURIComponent(date) + "&open=coloring");
-      var ws = wordsOf(col.words, col.title || (root && root.querySelector(".tl-title") || {}).textContent);
+      var ws = only ? [] : wordsOf(col.words, col.title || (root && root.querySelector(".tl-title") || {}).textContent);
       if (ws.length) html += '<span class="tl-words">' + extraBtn("&#128292;", "Tonight&rsquo;s Words", ws.map(function (w) { return w.word; }).slice(0, 4).join(" · ") + " · hear, spell and write them") + "</span>";
-      var ch = a[2];
+      var ch = only ? null : a[2];
       if (ch) { var chr = (window.LST_EDITION || document.documentElement.getAttribute("data-edition")) === "christian";
         html += extraBtn("&#128197;", "This Week&rsquo;s Story Chart", "Week " + ch.week + (ch.books ? " · " + ch.books : "") + " · color a star each night",
           (chr ? (ch.pdf_c || ch.pdf) : ch.pdf)); }
@@ -364,7 +373,7 @@
       if (above) { var d0 = box.offsetHeight - oldH; if (d0) window.scrollBy(0, d0); }
       var cl = box.querySelector('a.tl-resbtn[href$=".pdf"]'); if (cl) { cl.target = "_blank"; cl.rel = "noopener"; }
       var wb = box.querySelector(".tl-words a"); if (wb) wb.addEventListener("click", function (e) { e.preventDefault(); wordsOpen(ws, col.title || ""); });
-      var tb = box.querySelector(".tl-tale a"); if (tb) tb.addEventListener("click", function (e) { e.preventDefault(); if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(tale); });
+      var tb = only ? null : box.querySelector(".tl-tale a"); if (tb) tb.addEventListener("click", function (e) { e.preventDefault(); if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(tale); });
     });
   }
   function keepView() {
