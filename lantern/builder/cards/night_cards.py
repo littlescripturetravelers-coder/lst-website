@@ -78,7 +78,7 @@ def make(slug, words_file=None, force=False):
     for i, w in enumerate(cards[:3], 1):
         pi = w.get("picture"); pi = pi if isinstance(pi, int) and 0 <= pi < len(pics) else 0
         s = w.get("stats") or {}
-        c = {"n": i, "numtxt": f"{i} of {len(cards[:3])}", "name": w["name"], "tag": str(w.get("tag") or "").upper(), "kind": w.get("kind") or "hero",
+        c = {"n": i, "pic": pi, "numtxt": f"{i} of {len(cards[:3])}", "name": w["name"], "tag": str(w.get("tag") or "").upper(), "kind": w.get("kind") or "hero",
              "stats": {k.upper(): max(1, min(10, int(s.get(k, 5)))) for k in ("courage", "wisdom", "compassion", "curiosity")},
              "foot": f"WEEK {week} · NIGHT {nt}" if week and nt else night.get("publish_date", ""),
              "quote": w.get("quote", ""), "scripture": w.get("scripture", ""), "travels": w.get("travels", ""),
@@ -100,7 +100,7 @@ def make(slug, words_file=None, force=False):
            "book": night.get("book"), "week": week, "night": nt, "volume": vid, "volumeName": vname, "year": year,
            "month": MONTHS[(int(night.get("book") or 1) - 1) % 12],
            "cards": [{"n": c["n"], "name": c["name"], "kind": c["kind"], "tag": c["tag"], "stats": c["stats"], "quote": c["quote"],
-                      "scripture": c["scripture"], "travels": c["travels"], "lesson": c["lesson"], "ask": c["ask"],
+                      "scripture": c["scripture"], "travels": c["travels"], "lesson": c["lesson"], "ask": c["ask"], "picture": c["pic"],
                       "front": f"lantern/{slug}/cards/{c['n']:02d}-front.jpg", "back": f"lantern/{slug}/cards/{c['n']:02d}-back.jpg"} for c in made]}
     json.dump(rec, open(out / "cards.json", "w"), ensure_ascii=False, indent=1)
     shutil.rmtree(tmp)

@@ -87,7 +87,8 @@ function pageHtml(wk, nights, edition, book) {
   const D = s => new Date(s + 'T12:00:00Z');
   const span = (a, b) => { const x = D(a), y = D(b); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + (x.getUTCMonth() === y.getUTCMonth() ? '' : MON[y.getUTCMonth()] + ' ') + y.getUTCDate(); };
   const img = f => { const p = path.join(ROOT, 'images', f); return fs.existsSync(p) ? 'data:image/jpeg;base64,' + fs.readFileSync(p).toString('base64') : ''; };
-  const logo = img('logo-badge.jpg');
+  /* the newest logo, with no background (Levi, 21 Dec 2026: "whenever it shows the little scripture travelers logo it needs to be the most recent one ... With no background behind the logo") */
+  const logo = img('logo-badge-print.png').replace('data:image/jpeg', 'data:image/png');
   const star = (c = '#F5C518', s = '#1B2D5F') => `<svg viewBox="0 0 24 24" class="st"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z" fill="${c}" stroke="${s}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
   const card = x => {
     const t = TRAV[x.trav] || ['', '#D9A227'], d = D(x.date);
