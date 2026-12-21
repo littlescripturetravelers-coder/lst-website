@@ -13,7 +13,7 @@ For every published night (lantern/<slug>/night.json) from --since on that has n
 and then writes data/cards.json, the list of every night's cards the app and the website read (sorted by Old/New Testament
 year, month, week and night). A night whose words cannot be had waits for the next run; nothing already made is redrawn.
 Spends a little Anthropic credit (about a cent a night) through the function; the picture is the book's own."""
-import argparse, base64, glob, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, base64, glob, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -68,8 +68,11 @@ def make(slug, words_file=None, force=False):
         src = str(b.get("img") or "")
         m = re.match(r"data:image/(\w+);base64,(.*)$", src, re.S)
         if not m or b.get("forParent"): continue
-        f = tmp / f"pic-{len(pics):02d}.{ 'png' if m.group(1) == 'png' else 'jpg'}"
-        f.write_bytes(base64.b64decode(m.group(2)))
+        raw = base64.b64decode(m.group(2))
+        # named by its own bytes: the maker keeps each prepared picture by file name (maker/art_ready), so a plain
+        # pic-00 would hand every night the first night's picture
+        f = tmp / f"pic-{len(pics):02d}-{hashlib.sha1(raw).hexdigest()[:16]}.{ 'png' if m.group(1) == 'png' else 'jpg'}"
+        f.write_bytes(raw)
         pics.append({"file": str(f), "alt": strip(b.get("alt") or b.get("heading") or b.get("type"))})
     if not pics: print(f"  {slug}: no pictures in the book - waits"); shutil.rmtree(tmp); return None
     cards = json.load(open(words_file)) if words_file else ask_words(night, st, pics)
