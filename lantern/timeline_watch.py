@@ -207,6 +207,28 @@ def same_event(a, b):
     except Exception:
         return True
 
+# The same finding twice (21 Dec 2026: this week the Delaware chatbot bill, a preschool routines study, a Michigan State study and
+# the Australian teens' study were each saved twice, from another paper or under another technology): a note is a repeat when its
+# link is already anywhere in the guide, or when, on the same technology within two weeks, it names the same people or places.
+NOTE_ORG = {"americ","academ","pediat","psycho","associ","univer","nation","instit","health","medica","journa","common","sense","media","school","public"}
+NOTE_STOP = {"the","a","an","in","on","at","for","and","but","new","big","large","researchers","scientists","doctors","study","studies","survey",
+             "report","children","kids","teens","parents","families","us","u.s","this","that","these","they","some","most","many","more","one","two",
+             "three","about","after","among","around","as","by","during","each","every","from","if","it","its","nearly","over","since","than","their",
+             "there","those","when","while","with","almost","experts","testers","another","a"}
+def _note_names(t):
+    w = re.findall(r"\b[A-Z][A-Za-z.]{2,}", str(t or ""))
+    return {x.lower().rstrip(".")[:6] for x in w if x.lower().rstrip(".") not in NOTE_STOP} - NOTE_ORG
+def same_note(a, b, same_card):
+    if a.get("url") and a.get("url") == b.get("url"): return True
+    if not same_card: return False
+    try:
+        if abs((datetime.date.fromisoformat(str(a.get("on"))[:10]) - datetime.date.fromisoformat(str(b.get("on"))[:10])).days) > 14: return False
+    except Exception:
+        return False
+    return len(_note_names(a.get("note")) & _note_names(b.get("note"))) >= 2
+def repeated_note(items, it, n):
+    return any(same_note(x, n, o is it) for o in items if isinstance(o, dict) for x in (o.get("learned") or []) if x is not n)
+
 def clean_list(v, n=6, m=220):
     if not isinstance(v, list): return []
     return [clean_str(x, m) for x in v if clean_str(x, m)][:n]
@@ -222,7 +244,9 @@ def run_tech(body):
               "Do two things, using web search:\n"
               "1. NOTES: find what the world has learned in roughly the last 30 days about any of these technologies' effects on "
               "children, families, sleep, learning, safety, mental health or society - new studies, official warnings, new laws, "
-              "notable events. At most 5 notes, each about one technology, each 1-3 sentences, each with a real source name and URL.\n"
+              "notable events. At most 5 notes, each about one technology, each 1-3 sentences, each with a real source name and URL. "
+              "Notes already in the guide from the last 30 days (never give one of these findings again, even told by another paper "
+              "or for another technology): %s.\n"
               "2. NEW: if a genuinely new technology has come into wide family use in the last year that is NOT in the list "
               "(not a new version of one that is), give ONE full card for it. Fields: id (short slug), name, y (year, number), "
               "date (text), loc, lat, lng, em (a single emoji as an HTML numeric entity like &#128241;), what (one line), "
@@ -236,6 +260,8 @@ def run_tech(body):
               "sentences), source, url. If none, milestones is [].\n\n"
               "Answer with JSON only, exactly: {\"notes\":[{\"tech\":\"id\",\"on\":\"YYYY-MM-DD\",\"note\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}],"
               "\"new_items\":[{...}],\"milestones\":[{\"tech\":\"id\",\"on\":\"YYYY-MM-DD\",\"t\":\"...\",\"de\":\"...\",\"source\":\"...\",\"url\":\"https://...\"}]}") % (TODAY, listing,
+              "; ".join("%s: %s" % (x.get("source"), str(x.get("note"))[:70]) for it2 in items for x in (it2.get("learned") or [])
+                        if str(x.get("on", "")) >= (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=30)).isoformat()) or "none",
               "; ".join("%s (%s)" % (x.get("t"), x.get("on")) for it2 in items for x in (it2.get("milestones") or [])[-12:]) or "none yet")
     ans = ask(instructions, prompt)
     added_notes = 0; added_items = 0
@@ -244,8 +270,10 @@ def run_tech(body):
         note = clean_str(n.get("note"), 500); url = clean_str(n.get("url"), 300); src = clean_str(n.get("source"), 120)
         if not it or not note or not re.match(r"^https?://", url): continue
         if poor_source(url, src): print("  note refused, not a trustworthy source:", url[:90]); continue
-        if any(x.get("url") == url or x.get("note") == note for x in it.get("learned", [])): continue
-        it.setdefault("learned", []).append({"on": TODAY, "note": note, "source": src or "source", "url": url}); added_notes += 1
+        cand = {"on": TODAY, "note": note, "source": src or "source", "url": url}
+        if any(x.get("note") == note for x in it.get("learned", [])) or repeated_note(items, it, cand):
+            print("  note left out, already in the guide:", url[:90]); continue
+        it.setdefault("learned", []).append(cand); added_notes += 1
     for ni in [x for x in (ans.get("new_items") or []) if isinstance(x, dict)][:1]:
         nid = slug(ni.get("id") or ni.get("name"))
         if not nid or nid in ids or not clean_str(ni.get("name")): continue
