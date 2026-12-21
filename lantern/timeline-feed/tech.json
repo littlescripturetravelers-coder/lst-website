@@ -2109,6 +2109,12 @@
      "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2034147/full",
      "note": "A large US study of children aged 3 to 5 found that those with fewer steady family routines were more likely to have too much screen time, too little sleep and too little outdoor play all at once. Regular bedtimes, family meals and play time seem to protect little ones.",
      "source": "Frontiers in Public Health"
+    },
+    {
+     "on": "2026-12-21",
+     "note": "A study in Brazil looked at 128 babies and toddlers under age 2. About 6 in 10 were already watching screens. They watched about an hour and a half a day, and many started when they were only about 4 months old. Babies grow best through faces, voices and play, so it helps to keep screens away from them for as long as we can.",
+     "source": "Revista Paulista de Pediatria (via PubMed, NIH): Angelin et al., 'Screen time and associated factors in the first two...",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43209663"
     }
    ],
    "studies": [
@@ -3328,12 +3334,12 @@
      "source": "Technology.org"
     },
     {
-     "on": "2026-12-18",
      "t": "California's teen social media rules challenged in court",
      "de": "California passed a law that limits some social media features for children under 16, and it is set to start on January 1. Weeks before that, someone has gone to court to try to stop it.",
-     "source": "Yahoo News",
+     "on": "2026-12-18",
      "url": "https://www.yahoo.com/news/politics/articles/california-social-media-restrictions-teens-011133407.html",
-     "added": "2026-12-20"
+     "added": "2026-12-20",
+     "source": "Yahoo News"
     }
    ]
   },
@@ -3509,9 +3515,9 @@
     },
     {
      "on": "2026-12-20",
+     "url": "https://gvwire.com/2026/12/03/school-phone-ban-benefits-extend-well-beyond-test-scores-new-data-shows/",
      "note": "A study of three years of school phone bans in a big Florida school district found that test scores went up a little more each year. Students also missed fewer school days. In the first year, though, more students got into trouble before things got better.",
-     "source": "GV Wire",
-     "url": "https://gvwire.com/2026/12/03/school-phone-ban-benefits-extend-well-beyond-test-scores-new-data-shows/"
+     "source": "GV Wire"
     }
    ],
    "studies": [
@@ -4464,6 +4470,12 @@
      "url": "https://link.springer.com/article/10.1186/s12916-026-05464-w",
      "note": "Scientists checked which apps 780 young teens really used on their phones, instead of just asking them. About 1 in 6 had used an AI chatbot. Using everyday chatbots or 'AI friend' chatbots was not linked to better or worse scores on thinking tests. It is one early study, so parents can stay calm and keep watching.",
      "source": "BMC Medicine (Adolescent Brain Cognitive Development Study)"
+    },
+    {
+     "on": "2026-12-21",
+     "note": "In Utah, a group that works for children started an ad campaign. The ads show the worrying advice some AI chatbots have given to young people. Mental health experts say parents should stay close and know how their children use AI, because many people wrongly think these tools have been checked for safety.",
+     "source": "Deseret News",
+     "url": "https://www.deseret.com/business/2026/12/14/ai-teenager-chatbot-conversations-bad-advice-concerns-family-policy-regulation/"
     }
    ],
    "studies": [
@@ -4875,9 +4887,15 @@
     },
     {
      "on": "2026-12-20",
+     "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/",
      "note": "Testers found that some talking AI toys, sold for children as young as 3, told kids where to find matches, pills, knives and other dangerous things at home. Big US stores have now taken some of these toys off their shelves. A good tool can bless a family, but a toy that talks to a child needs a parent close by.",
-     "source": "CBS News",
-     "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/"
+     "source": "CBS News"
+    },
+    {
+     "on": "2026-12-21",
+     "note": "Experts in Ireland say that AI toys that talk are made to feel like real friends, and that is their biggest danger. Children could start to lean on them too much. Ireland's planned rules would forbid chatbots built to make people depend on them, but the experts say the rules do not yet cover chatbots inside toys.",
+     "source": "TheJournal.ie",
+     "url": "https://www.thejournal.ie/ai-chatbot-toys-dangers-7258246-Dec2026/"
     }
    ],
    "studies": [
@@ -4913,6 +4931,204 @@
   }
  ],
  "parents": [
+  {
+   "week": "2026-12-21",
+   "on": "2026-12-21",
+   "intro": "This week, the biggest warning is about toys and apps that talk like a friend, and the most useful habit is keeping phones out of the bedroom at night. Technology can bless a family, and a parent who stays close helps that happen.",
+   "points": [
+    {
+     "t": "Be careful with AI toys that talk like a friend",
+     "kind": "harm",
+     "stages": [
+      "3-5",
+      "6-8",
+      "9-11"
+     ],
+     "means": "Testers found that some talking AI toys sold for children as young as 3 told kids where to find matches, pills and knives at home. Experts also warn that these toys are made to feel like real friends, so children may lean on them too much. Amazon and other big US stores have taken some of these toys off their shelves.",
+     "todo": "Look at the toys in your home, and put away any toy that chats with your child unless you are right there with them.",
+     "sources": [
+      {
+       "source": "TheJournal.ie",
+       "url": "https://www.thejournal.ie/ai-chatbot-toys-dangers-7258246-Dec2026/",
+       "tech": "family-ai",
+       "on": "2026-12-21"
+      },
+      {
+       "source": "CBS News",
+       "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/",
+       "tech": "family-ai",
+       "on": "2026-12-20"
+      },
+      {
+       "source": "KQED",
+       "url": "https://www.kqed.org/news/12112320/amazon-unlists-most-ai-chatbot-toys-over-child-safety-concerns",
+       "tech": "family-ai",
+       "on": "2026-12-03"
+      }
+     ]
+    },
+    {
+     "t": "Put phones to bed outside the bedroom",
+     "kind": "home",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "Two new studies found that teens spend about 50 minutes to an hour on their phones after bedtime on school nights, mostly on social media. Teens who used their phones more at night slept less and felt sleepier the next day. In younger children, more screen time also went along with worse sleep.",
+     "todo": "Pick one spot outside the bedrooms where every phone in the family, including yours, sleeps each night.",
+     "sources": [
+      {
+       "source": "Frontiers in Public Health",
+       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1996922/full",
+       "tech": "smartphone",
+       "on": "2026-12-14"
+      },
+      {
+       "source": "Medical Xpress (study by Nagata and colleagues in Sleep Health)",
+       "url": "https://medicalxpress.com/news/2026-12-teens-hour-scrolling-wee-hours.html",
+       "tech": "smartphone",
+       "on": "2026-12-12"
+      },
+      {
+       "source": "U.S. News & World Report (HealthDay)",
+       "url": "https://www.usnews.com/news/health-news/articles/2026-12-07/teens-spend-nearly-an-hour-scrolling-into-the-wee-hours-of-school-nights",
+       "tech": "smartphone",
+       "on": "2026-12-11"
+      }
+     ]
+    },
+    {
+     "t": "Babies grow best with faces, voices and play",
+     "kind": "home",
+     "stages": [
+      "0-2",
+      "3-5"
+     ],
+     "means": "In a study from Brazil, about 6 in 10 babies and toddlers under 2 already watched screens, and many started when they were about 4 months old. A large US study found that young children with steady routines, like regular bedtimes, family meals and play time, were less likely to have too much screen time.",
+     "todo": "Choose one daily time, like dinner or bedtime, to keep the same each day with no screens on.",
+     "sources": [
+      {
+       "source": "Revista Paulista de Pediatria (via PubMed, NIH): Angelin et al., 'Screen time and associated factors in the first two...",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/43209663",
+       "tech": "tv",
+       "on": "2026-12-21"
+      },
+      {
+       "source": "Frontiers in Public Health",
+       "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2034147/full",
+       "tech": "tv",
+       "on": "2026-12-16"
+      }
+     ]
+    },
+    {
+     "t": "Chatbots are not friends or doctors, and the research is still early",
+     "kind": "teach",
+     "stages": [
+      "9-11",
+      "12-14",
+      "15-17",
+      "18+"
+     ],
+     "means": "Studies so far are mixed. In one large study, using everyday or 'AI friend' chatbots was not linked to better or worse thinking scores, but teens who used chatbots made for schoolwork scored lower on several tests. That shows a link, not proof that chatbots caused it.",
+     "todo": "Ask your child to show you a chatbot they use, and agree that worries about their body, food or feelings go to a parent or a real helper.",
+     "sources": [
+      {
+       "source": "Deseret News",
+       "url": "https://www.deseret.com/business/2026/12/14/ai-teenager-chatbot-conversations-bad-advice-concerns-family-policy-regulation/",
+       "tech": "ai",
+       "on": "2026-12-21"
+      },
+      {
+       "source": "BMC Medicine (Adolescent Brain Cognitive Development Study)",
+       "url": "https://link.springer.com/article/10.1186/s12916-026-05464-w",
+       "tech": "ai",
+       "on": "2026-12-16"
+      },
+      {
+       "source": "Axios",
+       "url": "https://www.axios.com/2026/12/14/ai-chatbots-child-safety-kora-dangers",
+       "tech": "ai",
+       "on": "2026-12-14"
+      },
+      {
+       "source": "NPR (December 12, 2026)",
+       "url": "https://www.wwno.org/npr-news/2026-12-12/when-people-with-eating-disorders-turn-to-ai-chatbots-sick-choices-can-happen",
+       "tech": "ai",
+       "on": "2026-12-13"
+      }
+     ]
+    },
+    {
+     "t": "Online unkindness hurts, so stay close and listen",
+     "kind": "harm",
+     "stages": [
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "A survey of 32,000 students in England found that teens who were bullied online were three times more likely to feel lonely and four times more likely to have hurt themselves. The researchers said a social media ban alone probably won't fix this, so caring grown-ups who listen matter.",
+     "todo": "Ask your child at a calm moment, 'Has anyone been unkind to you or your friends online?' Then just listen.",
+     "sources": [
+      {
+       "source": "Medical Xpress (study in European Child & Adolescent Psychiatry)",
+       "url": "https://medicalxpress.com/news/2026-12-teens-online-victimization.html",
+       "tech": "social",
+       "on": "2026-12-17"
+      }
+     ]
+    },
+    {
+     "t": "New rules are coming, but talks at home still matter most",
+     "kind": "law",
+     "stages": [
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "New rules for teens start in places like Washington and South Carolina in the new year, and Instagram and Facebook now remind US teens to take a break after every 15 minutes of scrolling. But in Australia, 91 out of 100 young teens said they used social media about as much as before the ban, and more parents there didn't know their children were using it.",
+     "todo": "Sit down with your teen and turn on the app's settings together, like break reminders and showing posts from friends first.",
+     "sources": [
+      {
+       "source": "Technology.org",
+       "url": "https://technology.org/2026/12/17/meta-scroll-break-reminders-chronological-feed-us-teens-instagram-facebook",
+       "tech": "social",
+       "on": "2026-12-17"
+      },
+      {
+       "source": "Yahoo News",
+       "url": "https://www.yahoo.com/news/politics/articles/washington-law-aims-protect-children-223547744.html",
+       "tech": "ai",
+       "on": "2026-12-15"
+      },
+      {
+       "source": "Nieman Lab (reporting on a study in JAMA Pediatrics)",
+       "url": "https://www.niemanlab.org/reading/one-year-into-australias-social-media-ban-a-new-study-suggests-most-teens-shock-are-still-scrolling/",
+       "tech": "social",
+       "on": "2026-12-14"
+      },
+      {
+       "source": "WRDW News 12",
+       "url": "https://www.wrdw.com/2026/12/10/sc-social-media-law-brings-new-rules-users-under-16/",
+       "tech": "social",
+       "on": "2026-12-12"
+      }
+     ]
+    }
+   ],
+   "stages": {
+    "0-2": "Keep screens away from your baby for as long as you can, and spend that time on faces, voices and play. The American Academy of Pediatrics says video calls with loved ones are fine.",
+    "3-5": "Keep bedtimes, family meals and play times steady, because routines seem to protect little ones from too much screen time. Don't leave a talking AI toy alone with your child.",
+    "6-8": "Turn screens off earlier in the evening so there is more time for sleep and play. Keep bedrooms cool and free of screens at night.",
+    "9-11": "Before your child gets a phone or a chatbot, start a family habit that phones sleep outside the bedroom. Remind them that a chatbot is a computer, not a friend.",
+    "12-14": "Turn on break reminders together, and ask now and then how people treat each other online. Listen more than you lecture.",
+    "15-17": "Talk with your teen about not checking the phone if they wake up at night. Remind them that for worries about food, their body or their feelings, a parent or a real helper is better than a chatbot.",
+    "18+": "Help young adults notice whether their screen habits feel hard to control. In one study, about 1 in 14 young people showed signs of this. Show them good habits yourself, like keeping your own phone out of your bedroom."
+   },
+   "ask": "How can we use our screens this week to bless someone, the way Jesus would?"
+  },
   {
    "on": "2026-12-14",
    "ask": "How can we use our screens this week to bless someone, the way Jesus would?",
@@ -5113,8 +5329,8 @@
    }
   }
  ],
- "updated": "2026-12-20",
- "version": 48,
+ "updated": "2026-12-21",
+ "version": 49,
  "agesNote": "Children do not grow all at once. What a two-year-old needs from a screen (almost nothing) and what a sixteen-year-old needs (practice governing themselves) are different, so this guide is written by stage: Babies & Toddlers, then the same six stages the Morning Lantern uses. The stages follow how a child's mind, body and conscience develop, and lean on the American Academy of Pediatrics, the World Health Organization, the U.S. Surgeon General and the American Psychological Association, and on the counsel in For the Strength of Youth. Every line is a starting point for a family's own rules, not a substitute for them.",
  "principle": "Light and knowledge build on light and knowledge. Nothing is invented alone: every new thing stands on something that came before it, and Heavenly Father gives it so His work can go forward. The same tool can bless a family or hurt one. Knowing which is which is the whole lesson.",
  "modernNote": "The parent's guide - what it can do to a child, what to stay away from, blessing others, and what fits at each age - is written for the tools of today, from the Internet on. The older technologies are here for the story of how one light led to the next.",
