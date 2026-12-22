@@ -4006,7 +4006,7 @@ html[data-theme="light"] .member-bar { background: transparent; }
 .tl .tl-atone{--k:#1E8E98;background:#EAF9FA;border-left-color:#5BD3DC}
 /* TONIGHT'S RESOURCES IN SCRIPTURE GOLD (Levi, 21 Dec 2026, the same as the app's Lantern): the box gold in every look, its label
    navy, the buttons cream with navy words and Tonight's Story navy with gold words, so every word and icon reads. */
-.tl .tl-res{--k:#D9A227;background:#F5C518;border:0;border-left:0;box-shadow:0 8px 24px rgba(27,45,95,.22),0 2px 6px rgba(27,45,95,.12)}
+.tl .tl-res{--k:#D9A227;background:#F5C518;border:0;border-left:5px solid #1B2D5F;box-shadow:0 8px 24px rgba(27,45,95,.22),0 2px 6px rgba(27,45,95,.12)}
 .tl .tl-res .rd-label{color:#1B2D5F;font-weight:400}
 .tl .tl-res .tl-resbtn{background:#FFFBEA;color:#1B2D5F;border:1px solid rgba(27,45,95,.18);box-shadow:0 2px 8px rgba(27,45,95,.14)}
 .tl .tl-res .tl-resbtn:hover{background:#FFFFFF}

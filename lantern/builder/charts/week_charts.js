@@ -3,7 +3,14 @@
    Joel that is in the character card section of the app and the story chart for the week should also be included in the
    tonight's resources for every night. These should automatically be made every week", with his LST_Story_Chart_november_Week4.pdf).
 
-   One US Letter page per week of a month's book, drawn like his Week 4 chart: the logo, WEEK N · <dates>, "Our Story Week",
+   MONDAY TO SUNDAY, ON THE COME, FOLLOW ME WEEKS (Levi, 22 Dec 2026: "I want the scripture stories to cover from Monday to
+   Sunday and line up with the come, follow me weeks. Please make that edit to the Story Week printouts"): a chart is one
+   calendar week, Monday to Sunday, the week of Come, Follow Me for Home and Church (come-follow-me.json, the Church's
+   schedule for 2026 and 2027, read from churchofjesuschrist.org), holding the nights published that week from whichever
+   book they come (a week can end one book and start the next). The Latter-day Saint edition names the week's Come, Follow Me
+   reading; the Christian edition's copy (-c) names the week by its dates only. Files are lantern/charts/weeks/week-<monday>.*;
+   the old charts by a book's own weeks (lantern/charts/<book>/week-N.*) were taken out.
+   Once, one US Letter page per week of a month's book, drawn like his Week 4 chart: the logo, WEEK N · <dates>, "Our Story Week",
    the week's books and the book's name; a card for every night (its picture, NIGHT n, the day and date, the title, the
    scripture, the child's own "Remember This" line from the book, and the Traveler of the Night with a star to color), and
    "Color a star each night!" with a star for every day. Everything comes from the book itself (the app's stories/<month>.html
@@ -71,6 +78,13 @@ async function readBook(key) {
   }
   return { title, weeks };
 }
+/* the June books' Remember This is a whole paragraph: a card keeps its first sentences, about 130 letters */
+function shortLine(t) {
+  if (t.length <= 150) return t;
+  const ss = t.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [t]; let out = '';
+  for (const x of ss) { if (out && (out + x).length > 130) break; out += x; }
+  return out.trim() || t.slice(0, 130).replace(/\s+\S*$/, '') + '…';
+}
 async function readNight(href) {
   const html = await get('stories/' + href); const m = html.match(/const STORY = (\{.*?\});\n/s); if (!m) return null;
   const st = JSON.parse(m[1]), beats = st.beats || [];
@@ -78,12 +92,12 @@ async function readNight(href) {
   const rem = beats.find(b => /Remember This/i.test(b.heading || ''));
   const trav = beats.find(b => /Traveler of the Night/i.test(b.eyebrow || ''));
   const tk = trav && Object.keys(TRAV).find(k => new RegExp('^' + k, 'i').test(strip(trav.heading)));
-  return { title: st.title || '', ref: st.reference || '', bookTitle: st.bookTitle || '', pic, line: rem ? strip((rem.text || [])[0]) : '', trav: tk || '' };
+  return { title: st.title || '', ref: st.reference || '', bookTitle: st.bookTitle || '', pic, line: rem ? shortLine(strip((rem.text || [])[0])) : '', trav: tk || '' };
 }
 
-function pageHtml(wk, nights, edition, book) {
+function pageHtml(wk, nights, edition) {
   const fx = s => edition === 'c' ? String(s).replace(/Heavenly Father/g, 'God') : s;
-  const d0 = nights[0].date, d1 = nights[nights.length - 1].date;
+  const d0 = wk.from, d1 = wk.to;
   const D = s => new Date(s + 'T12:00:00Z');
   const span = (a, b) => { const x = D(a), y = D(b); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + (x.getUTCMonth() === y.getUTCMonth() ? '' : MON[y.getUTCMonth()] + ' ') + y.getUTCDate(); };
   const img = f => { const p = path.join(ROOT, 'images', f); return fs.existsSync(p) ? 'data:image/jpeg;base64,' + fs.readFileSync(p).toString('base64') : ''; };
@@ -107,9 +121,9 @@ function pageHtml(wk, nights, edition, book) {
 @font-face{font-family:Nunito;font-weight:800;src:url(../printables/fonts/nunito-latin-800-normal.woff2)}
 @page{size:612px 792px;margin:0}*{box-sizing:border-box}html,body{margin:0;width:612px;height:792px;background:#FFF9EA;font-family:Nunito,sans-serif;color:#1B2D5F;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pg{position:absolute;inset:10px;border:2.5px solid #E3A82B;border-radius:18px;padding:12px 18px 0}
-.top{display:flex;align-items:center;gap:12px;height:84px}.logo{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.top{display:flex;align-items:center;gap:12px;min-height:84px}.logo{width:84px;height:84px;border-radius:50%;object-fit:cover}
 .pill{display:inline-block;background:#F5C518;border-radius:8px;padding:2px 9px;font:700 11px Fredoka;letter-spacing:.06em}
-h1{font:700 30px/1.05 Fredoka;margin:3px 0 2px}.sub{font:800 7.5px Nunito;letter-spacing:.1em;color:#D9A227;text-transform:uppercase}
+h1{font:700 30px/1.05 Fredoka;margin:3px 0 2px}.tx{min-width:0;flex:1}.sub{font:800 7.2px/1.3 Nunito;letter-spacing:.08em;color:#D9A227;text-transform:uppercase}.sub.cfm{color:#1B2D5F}
 .deco{margin-left:auto;align-self:flex-start;margin-top:12px}.deco .st{width:18px;height:18px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .nc{background:#fff;border:1.5px solid #1B2D5F;border-radius:12px;height:318px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 0 rgba(27,45,95,.08)}
@@ -127,70 +141,93 @@ h3{font:700 14px/1.12 Fredoka;margin:7px 8px 4px}.ref{margin:0 8px;align-self:fl
 .foot{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:800 6px Nunito;letter-spacing:.28em;color:#D9A227}
 .foot i{display:inline-block;width:5px;height:5px;border-radius:50%;margin:0 1.5px;vertical-align:1px}
 </style></head><body><div class="pg">
-<div class="top">${logo ? `<img class="logo" src="${logo}" alt="">` : ''}<div><span class="pill">WEEK ${wk.week} · ${span(d0, d1)}</span><h1>Our Story Week</h1>
-<div class="sub">${esc(bookNames(wk.ref) || wk.title)} · From the book “${esc(book)}”</div></div><div class="deco">${star()}${star('#5BD3DC', '#5BD3DC')}</div></div>
+<div class="top">${logo ? `<img class="logo" src="${logo}" alt="">` : ''}<div class="tx"><span class="pill">${edition === 'c' ? 'WEEK OF ' + span(d0, d1) : 'COME, FOLLOW ME · ' + span(d0, d1)}</span><h1>Our Story Week</h1>
+${edition !== 'c' && wk.cfm ? `<div class="sub cfm">Come, Follow Me: ${esc(wk.cfm.ref)}${wk.cfm.title ? ' · “' + esc(wk.cfm.title) + '”' : ''}</div>` : ''}<div class="sub">Our stories: ${esc(wk.storyBooks)} · From ${wk.ourBooks.length > 1 ? 'the books ' : 'the book '}${wk.ourBooks.map(b => '“' + esc(b) + '”').join(' and ')}</div></div><div class="deco">${star()}${star('#5BD3DC', '#5BD3DC')}</div></div>
 <div class="grid">${nights.map(card).join('')}<div class="sc"><h4>Color a star each night!</h4><p>When you read the story, color the star on its card and the star for that day below.</p><div class="stars">${stars}</div><div class="avs">${avs}</div></div></div>
 <div class="foot"><i style="background:#8B5A2B"></i><i style="background:#2E9E52"></i><i style="background:#8E5BC9"></i><i style="background:#E0604F"></i> &nbsp;LITTLE SCRIPTURE TRAVELERS · BEDTIME STORIES&nbsp; <i style="background:#8B5A2B"></i><i style="background:#2E9E52"></i><i style="background:#8E5BC9"></i><i style="background:#E0604F"></i></div>
 </div><script>
 /* the book's pictures are large: each is redrawn at the size it is printed, so the page stays small */
-window.__ready=Promise.all([...document.querySelectorAll('.pic img,img.av')].map(im=>new Promise(r=>{const go=()=>{try{const w=im.classList.contains('av')?96:520,h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);const u=c.toDataURL('image/jpeg',.82);im.onload=()=>r();im.src=u;}catch(e){r();}};im.complete?go():im.onload=go;}))).then(()=>document.fonts.ready);
+/* a card whose words would spill is fitted: its words a little smaller, then its title (so the Traveler always shows) */
+function fitCards(){ document.querySelectorAll('.nc').forEach(c=>{ const p=c.querySelector('p'), h=c.querySelector('h3'); let ps=9, hs=14;
+  while(c.scrollHeight>c.clientHeight+1 && ps>7){ ps-=.25; p.style.fontSize=ps+'px'; }
+  while(c.scrollHeight>c.clientHeight+1 && hs>11){ hs-=.5; h.style.fontSize=hs+'px'; } }); }
+window.__ready=Promise.all([...document.querySelectorAll('.pic img,img.av')].map(im=>new Promise(r=>{const go=()=>{try{const w=im.classList.contains('av')?96:520,h=Math.round(w*im.naturalHeight/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);const u=c.toDataURL('image/jpeg',.82);im.onload=()=>r();im.src=u;}catch(e){r();}};im.complete?go():im.onload=go;}))).then(()=>document.fonts.ready).then(fitCards);
 </script></body></html>`;
 }
 
 (async () => {
   const st = starts(), today = iso(new Date());
-  let books = arg('book') && arg('book') !== true ? String(arg('book')).split(',') : null;
-  if (!books) books = Object.keys(st).filter(k => { const s = st[k]; return addDays(s, 1) <= addDays(today, 10) && addDays(s, 36) >= addDays(today, -45); });
-  const force = !!arg('force');
-  let index = { updated: today, charts: [] }; try { index = JSON.parse(fs.readFileSync(INDEX, 'utf8')); } catch (e) {}
-  const pw = playwright(); let browser = null, made = 0;
+  const CFM = JSON.parse(fs.readFileSync(path.join(__dirname, 'come-follow-me.json'), 'utf8')).weeks;
+  const monday = s => { const d = new Date(s + 'T12:00:00Z'); return addDays(s, -((d.getUTCDay() + 6) % 7)); };
+  let books = arg('book') && arg('book') !== true ? String(arg('book')).split(',') : Object.keys(st);
+  const all = !!arg('all') || (arg('book') && arg('book') !== true), force = !!arg('force');
+  /* every night of every book with a calendar: its date, its book and its page */
+  const byDate = {}, bookTitles = {};
   for (const key of books) {
     if (!st[key]) { console.log(key + ': no calendar for this book yet (lantern/NIGHTLY-RUN.md), skipped'); continue; }
     const bk = await readBook(key); if (!bk || !bk.weeks.length) { console.log(key + ': no book contents page yet'); continue; }
-    for (const wk of bk.weeks) {
-      const dir = path.join(OUT, key), base = 'week-' + wk.week;
-      const old = index.charts.find(c => c.book === key && c.week === wk.week);
-      /* a week drawn before its book had pictures is drawn again once they come */
-      let have = fs.existsSync(path.join(dir, base + '.pdf')) && !!old && fs.existsSync(path.join(ROOT, old.pdf_c));
-      const nights = [];
-      if (!have || force || (old && old.pics === false)) {
-        for (const n of wk.nights) { const x = await readNight(n.href); if (x) nights.push(Object.assign(x, { n: n.n, date: addDays(st[key], n.n) })); }
-        if (have && old && old.pics === false && nights.some(x => x.pic)) have = false;
-      }
-      if (!nights.length && have) continue;
-      if (!nights.length) { console.log(key + ' week ' + wk.week + ': no nights read'); continue; }
-      const bookTitle = nights[0].bookTitle || bk.title;
-      const entry = { book: key, bookNum: bookNum(key), bookTitle, week: wk.week, title: wk.title, books: bookNames(wk.ref), from: nights[0].date, to: nights[nights.length - 1].date,
-        dates: nights.map(x => x.date), pdf: `lantern/charts/${key}/${base}.pdf`, img: `lantern/charts/${key}/${base}.jpg`, thumb: `lantern/charts/${key}/${base}-thumb.jpg`,
-        pics: nights.every(x => !!x.pic) };
-      /* the Christian edition's own copy only when the words differ ("God" for "Heavenly Father") */
-      const differs = nights.some(x => /Heavenly Father/.test(x.line));
-      const C = differs ? '-c' : '';
-      Object.assign(entry, { pdf_c: `lantern/charts/${key}/${base}${C}.pdf`, img_c: `lantern/charts/${key}/${base}${C}.jpg`, thumb_c: `lantern/charts/${key}/${base}${C}-thumb.jpg` });
-      if (!have || force) {
-        fs.mkdirSync(dir, { recursive: true });
-        if (!browser) browser = await pw.chromium.launch();
-        for (const f of fs.readdirSync(dir).filter(f => f.startsWith(base + '-c'))) fs.unlinkSync(path.join(dir, f));
-        for (const ed of differs ? ['', 'c'] : ['']) {
-          const tmp = path.join(__dirname, '.chart-' + key + '-' + base + (ed ? '-c' : '') + '.html');
-          fs.writeFileSync(tmp, pageHtml(wk, nights, ed, bookTitle));
-          const pg = await browser.newPage({ viewport: { width: 612, height: 792 }, deviceScaleFactor: 2 });
-          await pg.goto('file://' + tmp, { waitUntil: 'load' }); await pg.evaluate(() => window.__ready);
-          const over = await pg.evaluate(() => [...document.querySelectorAll('.nc')].filter(c => c.scrollHeight > c.clientHeight + 1).length);
-          if (over) console.log(`${key} week ${wk.week}${ed ? ' (Christian)' : ''}: ${over} card(s) too full`);
-          const sfx = ed ? '-c' : '';
-          await pg.pdf({ path: path.join(dir, base + sfx + '.pdf'), width: '612px', height: '792px', printBackground: true });
-          await pg.screenshot({ path: path.join(dir, base + sfx + '.jpg'), type: 'jpeg', quality: 82 });
-          await pg.setViewportSize({ width: 612, height: 792 });
-          const tp = await browser.newPage({ viewport: { width: 612, height: 792 }, deviceScaleFactor: 0.5 });
-          await tp.goto('file://' + tmp, { waitUntil: 'load' }); await tp.evaluate(() => window.__ready);
-          await tp.screenshot({ path: path.join(dir, base + sfx + '-thumb.jpg'), type: 'jpeg', quality: 78 }); await tp.close();
-          await pg.close(); fs.unlinkSync(tmp);
-        }
-        made++; console.log(`${key} week ${wk.week}: made (${entry.from} to ${entry.to})`);
-      }
-      index.charts = index.charts.filter(c => !(c.book === key && c.week === wk.week)).concat([entry]);
+    bookTitles[key] = bk.title;
+    for (const wk of bk.weeks) for (const n of wk.nights) { const d = addDays(st[key], n.n); if (!byDate[d]) byDate[d] = { key, href: n.href, n: n.n, date: d }; }
+  }
+  /* the weeks to draw: the nightly job's from 45 days ago to 10 days ahead, --all or --book every week with a night */
+  let mondays = [...new Set(Object.keys(byDate).map(monday))].sort();
+  if (!all) mondays = mondays.filter(m => addDays(m, 6) >= addDays(today, -45) && m <= addDays(today, 10));
+  let index = { updated: today, charts: [] }; try { index = JSON.parse(fs.readFileSync(INDEX, 'utf8')); } catch (e) {}
+  /* the charts by a book's own weeks are gone (Levi, 22 Dec 2026): their list entries and files */
+  const oldOnes = index.charts.filter(c => !c.id);
+  if (oldOnes.length) {
+    for (const c of oldOnes) for (const f of [c.pdf, c.img, c.thumb, c.pdf_c, c.img_c, c.thumb_c]) { if (f && fs.existsSync(path.join(ROOT, f))) fs.unlinkSync(path.join(ROOT, f)); }
+    for (const d of fs.readdirSync(OUT)) { const p = path.join(OUT, d); if (d !== 'weeks' && fs.statSync(p).isDirectory() && !fs.readdirSync(p).length) fs.rmdirSync(p); }
+    index.charts = index.charts.filter(c => c.id); console.log(`took out ${oldOnes.length} chart(s) made by a book's own weeks`);
+  }
+  const pw = playwright(); let browser = null, made = 0;
+  const dir = path.join(OUT, 'weeks');
+  for (const mon of mondays) {
+    const sun = addDays(mon, 6), base = 'week-' + mon, id = 'w-' + mon;
+    const days = [0, 1, 2, 3, 4, 5, 6].map(i => byDate[addDays(mon, i)]).filter(Boolean);
+    if (!days.length) continue;
+    const cfm = CFM.find(w => w.from === mon) || null;
+    const manual = cfm ? cfm.manual : (mon >= '2026-12-28' ? 'nt-2027' : 'ot-2026');
+    const old = index.charts.find(c => c.id === id);
+    const sameNights = old && JSON.stringify(old.dates) === JSON.stringify(days.map(x => x.date));
+    let have = !!old && sameNights && fs.existsSync(path.join(ROOT, old.pdf)) && fs.existsSync(path.join(ROOT, old.pdf_c));
+    if (have && !force && old.pics !== false) continue;
+    const nights = [];
+    for (const x of days) { const r = await readNight(x.href); if (r) nights.push(Object.assign(r, { n: x.n, date: x.date, key: x.key, bookTitle: r.bookTitle || bookTitles[x.key] })); }
+    if (!nights.length) { console.log('week of ' + mon + ': no nights read'); continue; }
+    /* a week drawn before its book had pictures is drawn again once they come */
+    if (have && !force && !nights.some(x => x.pic)) continue;
+    const ntYear = manual === 'nt-2027';
+    const ourBooks = [...new Set(nights.map(x => x.bookTitle).filter(Boolean))];
+    const storyBooks = bookNames(nights.map(x => x.ref).join('; '));
+    const entry = { id, book: 'cfm-' + manual, bookNum: ntYear ? 2027 : 2026,
+      bookTitle: ntYear ? 'Come, Follow Me 2027 · New Testament' : 'Come, Follow Me 2026 · Old Testament',
+      bookTitle_c: ntYear ? '2027 · New Testament stories' : '2026 · Old Testament stories',
+      week: cfm ? CFM.filter(w => w.manual === manual).indexOf(cfm) + 1 : 0,
+      title: cfm ? cfm.title : '', cfm: cfm ? cfm.ref : '', books: cfm ? cfm.ref : storyBooks, books_c: storyBooks, ourBooks,
+      from: mon, to: sun, dates: nights.map(x => x.date),
+      pdf: `lantern/charts/weeks/${base}.pdf`, img: `lantern/charts/weeks/${base}.jpg`, thumb: `lantern/charts/weeks/${base}-thumb.jpg`,
+      pdf_c: `lantern/charts/weeks/${base}-c.pdf`, img_c: `lantern/charts/weeks/${base}-c.jpg`, thumb_c: `lantern/charts/weeks/${base}-c-thumb.jpg`,
+      pics: nights.every(x => !!x.pic) };
+    fs.mkdirSync(dir, { recursive: true });
+    if (!browser) browser = await pw.chromium.launch();
+    for (const ed of ['', 'c']) {
+      const tmp = path.join(__dirname, '.chart-' + base + (ed ? '-c' : '') + '.html');
+      fs.writeFileSync(tmp, pageHtml({ from: mon, to: sun, cfm, storyBooks, ourBooks }, nights, ed));
+      const pg = await browser.newPage({ viewport: { width: 612, height: 792 }, deviceScaleFactor: 2 });
+      await pg.goto('file://' + tmp, { waitUntil: 'load' }); await pg.evaluate(() => window.__ready);
+      const over = await pg.evaluate(() => [...document.querySelectorAll('.nc')].filter(c => c.scrollHeight > c.clientHeight + 1).length + (document.querySelector('.grid').getBoundingClientRect().bottom > document.querySelector('.foot').getBoundingClientRect().top + 1 ? 1 : 0));
+      if (over) console.log(`week of ${mon}${ed ? ' (Christian)' : ''}: ${over} part(s) too full`);
+      const sfx = ed ? '-c' : '';
+      await pg.pdf({ path: path.join(dir, base + sfx + '.pdf'), width: '612px', height: '792px', printBackground: true });
+      await pg.screenshot({ path: path.join(dir, base + sfx + '.jpg'), type: 'jpeg', quality: 82 });
+      const tp = await browser.newPage({ viewport: { width: 612, height: 792 }, deviceScaleFactor: 0.5 });
+      await tp.goto('file://' + tmp, { waitUntil: 'load' }); await tp.evaluate(() => window.__ready);
+      await tp.screenshot({ path: path.join(dir, base + sfx + '-thumb.jpg'), type: 'jpeg', quality: 78 }); await tp.close();
+      await pg.close(); fs.unlinkSync(tmp);
     }
+    made++; console.log(`week of ${mon}: made (${nights.length} night(s)${cfm ? ', Come, Follow Me: ' + cfm.ref : ''})`);
+    index.charts = index.charts.filter(c => c.id !== id).concat([entry]);
   }
   if (browser) await browser.close();
   index.charts.sort((a, b) => a.from < b.from ? -1 : a.from > b.from ? 1 : 0); index.updated = today;

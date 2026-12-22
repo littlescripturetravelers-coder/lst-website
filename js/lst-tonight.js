@@ -364,7 +364,7 @@
       if (ws.length) html += '<span class="tl-words">' + extraBtn("&#128292;", "Tonight&rsquo;s Words", ws.map(function (w) { return w.word; }).slice(0, 4).join(" · ") + " · hear, spell and write them") + "</span>";
       var ch = only ? null : a[2];
       if (ch) { var chr = (window.LST_EDITION || document.documentElement.getAttribute("data-edition")) === "christian";
-        html += extraBtn("&#128197;", "This Week&rsquo;s Story Chart", "Week " + ch.week + (ch.books ? " · " + ch.books : "") + " · color a star each night",
+        html += extraBtn("&#128197;", "This Week&rsquo;s Story Chart", "Week " + ch.week + ((chr ? (ch.books_c || ch.books) : ch.books) ? " · " + (chr ? (ch.books_c || ch.books) : ch.books) : "") + " · color a star each night",
           (chr ? (ch.pdf_c || ch.pdf) : ch.pdf)); }
       /* the buttons arrive after the page is laid out (and after a family coming back is returned to their spot): when they are
          above what is being read, the page is moved by the same amount, so the words stay still */
