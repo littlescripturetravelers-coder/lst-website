@@ -42,7 +42,12 @@
         say("");
         var fab = document.getElementById("tb-fab"); fab.style.display = "";
         fab.onclick = function () { if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(t); };
-        window.LSTTaleBook = { tale: t, story: function () { return f.contentWindow.eval("STORY"); } };
+        // the book's own script runs a moment after it is written, so it is "ready" only once its STORY is there
+        (function ready(n) {
+          var ok = false; try { ok = !!f.contentWindow.eval("typeof STORY !== 'undefined' && STORY"); } catch (e) {}
+          if (ok || n > 200) window.LSTTaleBook = { tale: t, story: function () { return f.contentWindow.eval("STORY"); } };
+          else setTimeout(function () { ready(n + 1); }, 50);
+        })(0);
       }).catch(function () { say("The picture book could not open. Check the connection."); });
     });
   }
