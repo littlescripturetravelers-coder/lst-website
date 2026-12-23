@@ -32,7 +32,7 @@ const APP_DIR = process.env.APP_DIR || '';
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 /* the nights' calendar (lantern/NIGHTLY-RUN.md): Night N of a book publishes on start + N days. A book not here takes its
    start from a published night of it (lantern/<slug>/night.json: book, night, publish_date). */
-const START = { november: '2026-10-28', december: '2026-12-02', 'nt-january': '2026-12-30' };
+const START = { november: '2026-10-28', december: '2026-12-02', 'nt-january': '2026-12-30', 'nt-february': '2027-02-03' };
 const TRAV = { beau: ['Beau the Brave', '#8B5A2B'], scout: ['Scout the Seeker', '#2E9E52'], willow: ['Willow the Warm', '#8E5BC9'], wren: ['Wren the Wonderer', '#E0604F'] };
 const DAY = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const STAR2 = { SUN: 'SU', MON: 'MO', TUE: 'TU', WED: 'WE', THU: 'TH', FRI: 'FR', SAT: 'SA' };
