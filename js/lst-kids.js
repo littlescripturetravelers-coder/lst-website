@@ -59,7 +59,8 @@
     var c = sb();
     var jobs = [
       c ? c.from("night_tales").select("publish_date,title,audio_url,times_url,seconds,status,voice_name,image_url").eq("publish_date", d).eq("status", "ready").maybeSingle()
-        .then(function (r) { p.tale = r && r.data && r.data.audio_url ? r.data : null; }, function () {}) : null,
+        .then(function (r) { p.tale = r && r.data && r.data.audio_url ? r.data : null;
+          if (p.tale && c.rpc) return c.rpc("lst_tale_source", { d: d }).then(function (s) { s = s && s.data; if (s && s.title && p.tale) p.tale.source = { title: s.title, scripture: s.scripture || "" }; }, function () {}); }, function () {}) : null,
       c ? c.from("night_coloring").select("pages,words,title").eq("publish_date", d).maybeSingle()
         .then(function (r) { var ps = r && r.data && r.data.pages; p.coloring = ps && ps.length ? ps : null;
           var n = NIGHTS.filter(function (x) { return x.date === d; })[0] || {}; p.words = wordsOf(r && r.data && r.data.words, (r && r.data && r.data.title) || n.title); }, function () {}) : null,

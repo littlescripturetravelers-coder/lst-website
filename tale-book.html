@@ -533,7 +533,7 @@ function renderBody(b){
   if (b.type === 'cover'){
     return (STORY.storyNumber ? '<p class="eyebrow">~ Story ' + STORY.storyNumber + ' ~</p>' : '') +
            '<h1>' + STORY.title + '</h1><div class="rule"></div>' +
-           '<p class="ref">' + STORY.reference + '</p>';
+           '<p class="ref">' + (STORY.reference || STORY.sub || '') + '</p>';
   }
   if (b.type === 'end'){
     return '<div class="endplate"><div class="moon">&#127769;</div>' +

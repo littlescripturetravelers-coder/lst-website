@@ -17,8 +17,11 @@
     var beats = [{ type: "cover", img: pics.cover || t.image_url || null, alt: "Cover picture for “" + title + "”", audio: null }];
     pages.forEach(function (txt, i) { beats.push({ type: "story", img: pics[String(i + 1)] || null, alt: pics[String(i + 1)] ? "Picture " + (i + 1) + " of " + title : "", text: txt.map(esc), audio: null }); });
     beats.push({ type: "end", audio: null });
-    return { id: "tale-" + t.publish_date, night: "Tonight’s Animal Story", title: esc(title), reference: "", sig: "Animal Stories &middot; read by " + esc(t.voice_name || "Levi"), beats: beats };
+    return { id: "tale-" + t.publish_date, night: "Tonight’s Animal Story", title: esc(title), reference: "", sub: subOf(t), sig: "Animal Stories &middot; read by " + esc(t.voice_name || "Levi"), beats: beats };
   }
+  /* AN ANIMAL STORY OF ... (Levi, 23 Dec 2026, chosen "An animal story of…"): under the cover's title, the night's scripture
+     story and its verses (lst_tale_source); not read along, since the recording does not say it */
+  function subOf(t) { var s = t && t.source; return s && s.title ? "An animal story of <i>" + esc(s.title) + "</i>" + (s.scripture ? " &middot; " + esc(s.scripture) : "") : ""; }
   function backUrl() { return /^[a-z0-9-]+\.html(\?[^"'<>]*)?$/i.test(BACK) ? BACK : "kids.html" + (DATE ? "?date=" + encodeURIComponent(DATE) : ""); }
   function goBack() { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: "lst:kids-back" }, location.origin); return; } catch (e) {} } location.href = backUrl(); }
   function client() { var a = window.LSTAuth; return a && a.client && a.client(); }
@@ -30,9 +33,11 @@
       Promise.all([
         c.from("night_tales").select("publish_date,title,paragraphs,audio_url,times_url,voice_name,image_url").eq("publish_date", DATE).eq("status", "ready").maybeSingle().then(function (r) { return r && r.data; }),
         c.rpc("lst_tale_pages", { d: DATE }).then(function (r) { return r && r.data; }, function () { return null; }),
-        fetch("tale-book.html").then(function (r) { if (!r.ok) throw new Error("page"); return r.text(); })
+        fetch("tale-book.html").then(function (r) { if (!r.ok) throw new Error("page"); return r.text(); }),
+        c.rpc("lst_tale_source", { d: DATE }).then(function (r) { return r && r.data; }, function () { return null; })
       ]).then(function (got) {
-        var t = got[0], bk = got[1], tpl = got[2];
+        var t = got[0], bk = got[1], tpl = got[2], src = got[3];
+        if (t && src && src.title) t.source = { title: src.title, scripture: src.scripture || "" };
         if (!t) { say("That night’s animal story is not here yet. Sign in, or try another night."); return; }
         var json = JSON.stringify(storyOf(t, bk)).replace(/</g, "\\u003c");
         var f = document.getElementById("lst-book"), d = f.contentDocument || f.contentWindow.document;
