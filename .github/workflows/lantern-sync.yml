@@ -571,6 +571,11 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           python3 -m pip install --quiet --disable-pip-version-check numpy scipy opencv-python-headless Pillow >/dev/null 2>&1 || echo "the card maker's tools did not install - cards wait for the next run"
+          # rembg + onnxruntime cut a Traveler or an angel out of its backdrop (a "guide" or "angel" card, THE CARDS RULE);
+          # without them any night with such a card waited forever ("No module named 'rembg'", 24 Dec 2026, Night 23).
+          # Installed on its own so that, if it ever fails, every other card is still made. The model itself (about 180 MB)
+          # downloads on first use in a few seconds.
+          python3 -m pip install --quiet --disable-pip-version-check rembg onnxruntime >/dev/null 2>&1 || echo "rembg did not install - cards with a cut-out portrait wait for the next run"
           [ -d node_modules/playwright ] || npm install --no-save --silent playwright@1.56.1 >/dev/null 2>&1
           npx playwright install --with-deps chromium >/dev/null 2>&1 || true
           python3 lantern/builder/cards/night_cards.py
