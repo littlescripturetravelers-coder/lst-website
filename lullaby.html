@@ -521,7 +521,9 @@
        people away rather than locking them out. -->
   <script src="js/lst-members-only.js"></script>
   <script>
-    LSTMembers.guard({
+    /* OUR CHRISTMAS GIFT (Levi, 24 Dec 2026): the Christmas lullaby
+       (?which=christmas) is free for everyone, no sign-in, like its story. */
+    if (!/christmas/i.test(location.search)) LSTMembers.guard({
       what: "The lullabies",
       eyebrow: "Comes with The Lantern",
       blurb: "The words and the music to sing your little one to sleep — " +

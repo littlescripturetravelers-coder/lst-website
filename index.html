@@ -542,6 +542,13 @@
 .sa .btn-ghost:hover{background:rgba(255,255,255,.08)}
 .sa .band-cream .btn-ghost{border-color:var(--sa-navy);color:var(--sa-navy)}
 .sa .btn-row{display:flex;flex-wrap:wrap;gap:14px}
+.sa .xmas-gift{background:linear-gradient(135deg,#F5C518,#D9A227);color:#1B2D5F;padding:34px 0 36px;text-align:center}
+.sa .xmas-gift .xg-eyebrow{display:block;font-family:Anton,Fredoka,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:14px;margin-bottom:8px}
+.sa .xmas-gift h2{font-family:Fredoka,sans-serif;font-size:34px;margin:0 0 8px;color:#1B2D5F}
+.sa .xmas-gift p{max-width:640px;margin:0 auto 18px;font-size:17px;line-height:1.55;color:#1B2D5F}
+.sa .xmas-gift .btn-row{justify-content:center}
+.sa .xmas-gift .btn-gold{background:#1B2D5F;color:#F5C518;border-color:#1B2D5F}
+.sa .xmas-gift .btn-ghost{color:#1B2D5F;border:2px solid #1B2D5F;background:transparent}
 .sa .hero{padding:88px 0 110px}
 .sa .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
 .sa .hero h1 .gold{display:block}
@@ -1090,6 +1097,22 @@
   <main>
 
 <div class="sa">
+<!-- OUR CHRISTMAS GIFT (Levi, 24 Dec 2026: "visible right as you open up the app and
+     the website. I'm giving it away for Christmas"): the Christmas special and its
+     lullaby, free for everyone, no sign-in, first on the page from Nov 15 to Jan 10
+     (the same season as the app's SPECIALS); the little script below hides it outside. -->
+<section class="xmas-gift" id="christmas-gift" data-from="11-15" data-to="01-10">
+  <div class="wrap">
+    <span class="xg-eyebrow">&#10022; Our Christmas gift to your family &#10022;</span>
+    <h2>The Greatest Gift of All</h2>
+    <p>A Christmas picture book read aloud with the Travelers and Grandma, each word lighting up as it is read, and its own lullaby to sing. <strong>Free for everyone. No sign-in needed.</strong></p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="animal-book.html?special=greatest-gift">Listen and read the story</a>
+      <a class="btn btn-ghost" href="lullaby.html?which=christmas">Sing the lullaby</a>
+    </div>
+  </div>
+</section>
+<script>(function(){var s=document.getElementById('christmas-gift');if(!s)return;var d=new Date(),md=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),a=s.getAttribute('data-from'),b=s.getAttribute('data-to');var on=a>b?(md>=a||md<=b):(md>=a&&md<=b);if(!on)s.remove();})();</script>
 <!-- HERO -->
 <section class="sky hero" id="home">
   <div class="stars" aria-hidden="true">
