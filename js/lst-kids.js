@@ -89,6 +89,8 @@
       tile("t-teal", "music", "The Song", "Sing along", "song") +
       tile("t-lilac", "moon", "The Lantern Lullaby", "For sleepy time", "lullaby") +
       (h.tale ? tile("t-peach", "paw", "Animal Story", h.tale.title || "", "talebook") : "") +
+      /* SPECIAL STORIES (Levi, 24 Dec 2026): the Christmas Special in its season, as the app's Kids page */
+      specialsNow(d).map(function (sp) { return tile("t-gold", "gift", sp.title, sp.kind, "special:" + sp.id) + tile("t-lilac", "music", "The Christmas Lullaby", "The Greatest Gift Lullaby", "xmaslullaby"); }).join("") +
       /* TONIGHT'S ANIMAL PICTURE BOOK (Levi, 15 Dec 2026, as the app's) */
       (h.words && h.words.length ? tile("t-mint", "books", "Words", h.words.map(function (w) { return w.word; }).slice(0, 3).join(" · "), "words") : "") +
       (h.coloring ? tile("t-pink", "pencil", "Coloring", h.coloring.length + " page" + (h.coloring.length === 1 ? "" : "s"), "coloring") : "") +
@@ -135,13 +137,17 @@
   }
   window.addEventListener("message", function (e) { var m = e && e.data; if (m && m.type === "lst:kids-back" && e.origin === location.origin) closeSheet(); });
   function closeSheet() { var s = document.getElementById("kd-sheet"); if (!s) return; s.classList.remove("on"); document.getElementById("kd-frame").src = "about:blank"; document.body.style.overflow = ""; }
+  var SPECIALS = [{ id: "greatest-gift", title: "The Greatest Gift of All", kind: "A Christmas Special", from: "11-15", to: "01-10" }];
+  function specialsNow(d) { var md = String(d || tonight()).slice(5); return SPECIALS.filter(function (s) { return s.from > s.to ? (md >= s.from || md <= s.to) : (md >= s.from && md <= s.to); }); }
   function act(kind) {
     var d = DATE || tonight(), h = have(d), q = "?date=" + encodeURIComponent(d);
-    if (kind !== "coloring") kidStar(kind === "talebook" ? "tale" : kind, d, d);
+    if (kind.indexOf("special:") === 0) { kidStar("tale", kind, d); return sheet("animal-book.html?special=" + encodeURIComponent(kind.slice(8)), "A Christmas Special"); }
+    if (kind !== "coloring") kidStar(kind === "talebook" ? "tale" : kind === "xmaslullaby" ? "lullaby" : kind, d, d);
     if (kind === "words") window.onLSTWordSpelled = function (w) { kidStar("spell", d + "#" + String(w).toLowerCase(), d); };
     if (kind === "story") return sheet("story.html" + q, "The Story");
     if (kind === "song") return sheet("lullaby.html" + q, "The Song");
     if (kind === "lullaby") return sheet("lullaby.html?which=lantern", "The Lantern Lullaby");
+    if (kind === "xmaslullaby") return sheet("lullaby.html?which=christmas", "The Christmas Lullaby");
     if (kind === "talebook" && h.tale) return sheet("animal-book.html" + q, "Animal Picture Book");
     if (kind === "tale" && h.tale) { if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(h.tale); return; }
     if (kind === "coloring" && h.coloring) { if (h.coloring.length === 1) return color(0); COLOR_OPEN = !COLOR_OPEN; draw(); return; }

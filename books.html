@@ -1458,6 +1458,35 @@
   </div>
 </section>
 
+<!-- ===== THE CHRISTMAS SPECIAL (Levi, 24 Dec 2026) =====
+     "The Greatest Gift of All": read aloud in the app's picture-book reader (animal-book.html?special=greatest-gift, Aerisita
+     performing every voice). The Amazon buttons are filled by js/lst-special-links.js from the app's
+     specials/greatest-gift/story.json `amazon` once Levi sends the links; until then they read Coming soon. -->
+<section class="featured-book on-dark" id="christmas-special" data-special="greatest-gift" style="background: linear-gradient(135deg, #1E6B3C 0%, #0f3a22 100%); border-top: 2px solid var(--gold);">
+  <div class="featured-book-inner">
+    <div class="featured-book-cover">
+      <img src="https://app.littlescripturetravelers.com/specials/greatest-gift/cover.jpg" alt="The Greatest Gift of All — A Little Scripture Travelers Christmas" loading="lazy" />
+      <span class="featured-book-badge" style="background:var(--gold); color:#07112e;">✦ Christmas Special</span>
+    </div>
+    <div class="featured-book-info">
+      <span class="featured-tag">✦ A LITTLE SCRIPTURE TRAVELERS CHRISTMAS</span>
+      <h2>The Greatest Gift <em>of All</em></h2>
+      <div class="featured-meta">
+        <span class="featured-meta-pill">One story for Christmas Eve</span>
+        <span class="featured-meta-pill">Ages 3&ndash;8</span>
+        <span class="featured-meta-pill">Read aloud by Aerisita</span>
+        <span class="featured-meta-pill">Luke 2:11 &middot; John 3:16</span>
+      </div>
+      <p>Why do we have a Christmas tree? It&rsquo;s Christmas Eve in the attic playroom, and Beau, Scout, Willow, and Wren are too excited to sleep. A note from Santa, a glowing Travel Chest, and one little green tree lead the Travelers to a wonderful discovery: every piece of the Christmas tree tells a true story about Jesus &mdash; the greatest gift Heavenly Father ever gave. Santa stays magical. Jesus stays at the center.</p>
+      <div class="featured-actions">
+        <a href="animal-book.html?special=greatest-gift&back=books.html" class="btn-featured-primary">Listen and read it now</a>
+        <span class="btn-featured-secondary" data-special-link="paperback" aria-disabled="true" style="opacity:.75">Paperback &mdash; coming soon</span>
+        <span class="btn-featured-secondary" data-special-link="kindle" aria-disabled="true" style="opacity:.75">Kindle &mdash; coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FEATURED BOOK — DECEMBER =====
      The newest book in print. When the next one lands, change the cover, the
      badge, the tag, the heading, the four pills, the paragraph and the button
@@ -2558,5 +2587,6 @@ if (mobileBtn) {
 <script>(function(){function go(){try{var c=window.LSTAuth&&LSTAuth.client&&LSTAuth.client();if(!c||!window.LSTAnimalShelf)return;LSTAnimalShelf.mount(document.getElementById('lstAnimalShelf'),{client:c}).then(function(n){document.getElementById('animal-books').hidden=!n;});}catch(e){}}if(document.readyState==='complete')go();else addEventListener('load',go);})();</script>
 <script src="js/lst-signup.js"></script>
   <script src="js/lst-signed-in.js"></script>
+<script src="js/lst-special-links.js" defer></script>
 </body>
 </html>

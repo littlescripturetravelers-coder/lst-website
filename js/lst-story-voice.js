@@ -630,7 +630,7 @@
       if (!t || !t.audio_url) return;
       if (key && key.tale === t.publish_date && audio) { bar().classList.add("on"); toggle(); return; }
       if (!setKey({ tale: t.publish_date, url: t.audio_url, times: t.times_url || "", title: t.title || "Tonight’s Animal Story",
-        art: t.image_url || "", kind: (t.source && t.source.title ? "An animal story of " + t.source.title : "Tonight’s Animal Story") + " · read by " + (t.voice_name || "Levi") })) return;
+        art: t.image_url || "", kind: (t.special ? (t.kind || "A Special Story") : t.source && t.source.title ? "An animal story of " + t.source.title : "Tonight’s Animal Story") + " · read by " + (t.voice_name || (t.special ? "Aerisita" : "Levi")) })) return;
       play(0);
     },
     /* a "Listen" button for a page's own markup */

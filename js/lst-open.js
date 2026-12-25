@@ -31,7 +31,10 @@
   function param(k) {
     try { return new URLSearchParams(location.search).get(k) || ""; } catch (e) { return ""; }
   }
-  function wantsLantern() { return /lantern/i.test(param("which")); }
+  /* THE CHRISTMAS LULLABY (Levi, 24 Dec 2026): lullaby.html?which=christmas is The Greatest Gift Lullaby (data/greatest-gift-lullaby.js) */
+  function wantsChristmas() { return /christmas/i.test(param("which")); }
+  function wantsLantern() { return wantsChristmas() || /lantern/i.test(param("which")); }
+  function lanternData() { return wantsChristmas() ? window.LST_CHRISTMAS_LULLABY : window.LST_LANTERN_LULLABY; }
 
   var MONTHS = ["January","February","March","April","May","June",
                 "July","August","September","October","November","December"];
@@ -114,7 +117,7 @@
   }
 
   function lanternView() {
-    var data = window.LST_LANTERN_LULLABY;
+    var data = lanternData();
     if (!data) return '<p class="mp-note">The lullaby didn&rsquo;t load. Please refresh.</p>';
     /* The reader takes a page and finds the object in it; here the object is
        already to hand, so it is handed over as the same shape a page would
@@ -443,7 +446,7 @@
     if (!host || !window.LSTPlayer) return;
 
     if (wantsLantern()) {
-      var d = window.LST_LANTERN_LULLABY || {};
+      var d = lanternData() || {};
       var url = (d.song && d.song.url) || "";
       if (url) window.LSTPlayer.mount(host, { src: url, title: d.title || "A Little Travelers' Lullaby" });
       return;

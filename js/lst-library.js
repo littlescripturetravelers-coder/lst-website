@@ -124,6 +124,9 @@
       tile(null, "lullaby.html?which=lantern", "images/lullaby-sheet.jpg",
         "The Signature Lantern Lullaby",
         "A Little Travelers&rsquo; Lullaby &middot; always here") +
+      tile(null, "lullaby.html?which=christmas", "images/lullaby-sheet.jpg",
+        "The Greatest Gift Lullaby",
+        "The Christmas Special&rsquo;s song &middot; sing it by the tree") +
       tile("lullabies", null, "images/sky-star.jpg",
         "Lullabies",
         signedIn()
