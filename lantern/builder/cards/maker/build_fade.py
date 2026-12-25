@@ -115,19 +115,25 @@ TONE = {
 
 def front(c):
     a = jpg64(c["art"]); k = kind(c)
-    portrait = k in ("guide", "angel")
+    # a nightly card's picture is a whole scene from the night's picture book, never a lone portrait: c["whole"] keeps it
+    # whole (the card keeps its colours) instead of cutting "the character" out and losing the rest (Gabriel, 25 Dec 2026)
+    portrait = k in ("guide", "angel") and not c.get("whole")
     if portrait:
         cut = prepare(c["art"], "portrait"); pw, ph = fit(cut, 640, 560)
         picimg = (f'<div class="glow" style="top:{750-ph-40}px"></div>'
                   f'<img class="pic hem" style="width:{pw}px;height:{ph}px;left:{(822-pw)//2}px;top:{750-ph}px" src="data:image/png;base64,{b64(cut)}">')
     else:
         clean = prepare(c["art"], "scene"); pw, ph = fit(clean, 660, 560); PAD = 110
-        ext = extended_png(clean, pw, ph, PAD)
-        picimg = f'<img class="pic" style="width:{pw+2*PAD}px;height:{ph+2*PAD}px;left:{(822-pw)//2-PAD}px;top:{190+(560-ph)//2-PAD}px" src="data:image/png;base64,{ext}">'
+        if k == "angel":   # a light card: the whole picture, framed, with no dark halo grown around it
+            picimg = (f'<img class="pic" style="width:{pw}px;height:{ph}px;left:{(822-pw)//2}px;top:{190+(560-ph)//2}px;border-radius:30px;'
+                      f'box-shadow:0 8px 30px rgba(70,50,10,.30)" src="data:image/png;base64,{b64(clean)}">')
+        else:
+            ext = extended_png(clean, pw, ph, PAD)
+            picimg = f'<img class="pic" style="width:{pw+2*PAD}px;height:{ph+2*PAD}px;left:{(822-pw)//2-PAD}px;top:{190+(560-ph)//2-PAD}px" src="data:image/png;base64,{ext}">'
     rows = "".join(f'<div class="row"><div class="lab">{v}</div><div class="track"><div class="fill" style="width:{c["stats"][v]*10}%;background:{VCOL[v]}"></div></div><div class="val">{c["stats"][v]}</div></div>'
                    for v in ("COURAGE", "WISDOM", "COMPASSION", "CURIOSITY"))
     return f"""<div class="card{' light' if k=='angel' else ''}" style="--tag:{TAGCOL[k]};--frame:{FRAME[k]};{TONE[k]}"><div class="win">
-      {'' if k in ('guide','angel') else f'<div class="blur" style="background-image:url(data:image/jpeg;base64,{a})"></div>'}
+      {'' if (portrait or k == 'angel') else f'<div class="blur" style="background-image:url(data:image/jpeg;base64,{a})"></div>'}
       <div class="vig"></div><div class="topscrim"></div><div class="sheet"></div>{picimg}</div><div class="edge"></div>
       <div class="safe"><div class="head"><div class="name fit">{esc(c['name'])}</div><div class="num">{c.get('numtxt') or str(c['n'])+'/54'}</div></div>
         <div class="low"><div class="tag">★ {esc(c['tag'])}</div>{rows}<div class="foot">{esc(c['foot'])}</div></div></div></div>"""
@@ -135,16 +141,21 @@ def front(c):
 def back(c):
     k = kind(c)
     a = jpg64(c["art"])
-    if k in ("guide", "angel"):
+    portrait = k in ("guide", "angel") and not c.get("whole")
+    if portrait:
         cut = prepare(c["art"], "portrait"); tw, th = fit(cut, 520, 290)
         thumbimg = (f'<div class="glow sm" style="top:{390-th-20}px"></div>'
                     f'<img class="thumb hem" style="width:{tw}px;height:{th}px;left:{(822-tw)//2}px;top:{390-th}px" src="data:image/png;base64,{b64(cut)}">')
     else:
         clean = prepare(c["art"], "scene"); tw, th = fit(clean, 560, 270); TP = 80
-        text = extended_png(clean, tw, th, TP)
-        thumbimg = f'<img class="thumb" style="width:{tw+2*TP}px;height:{th+2*TP}px;left:{(822-tw)//2-TP}px;top:{100+(270-th)//2-TP}px" src="data:image/png;base64,{text}">'
+        if k == "angel":
+            thumbimg = (f'<img class="thumb" style="width:{tw}px;height:{th}px;left:{(822-tw)//2}px;top:{100+(270-th)//2}px;border-radius:24px;'
+                        f'box-shadow:0 6px 24px rgba(70,50,10,.28)" src="data:image/png;base64,{b64(clean)}">')
+        else:
+            text = extended_png(clean, tw, th, TP)
+            thumbimg = f'<img class="thumb" style="width:{tw+2*TP}px;height:{th+2*TP}px;left:{(822-tw)//2-TP}px;top:{100+(270-th)//2-TP}px" src="data:image/png;base64,{text}">'
     return f"""<div class="card{' light' if k=='angel' else ''}" style="--frame:{FRAME[k]};{TONE[k]}"><div class="win">
-      {'' if k in ('guide','angel') else f'<div class="blur bblur" style="background-image:url(data:image/jpeg;base64,{a})"></div>'}<div class="wash"></div>
+      {'' if (portrait or k == 'angel') else f'<div class="blur bblur" style="background-image:url(data:image/jpeg;base64,{a})"></div>'}<div class="wash"></div>
       {thumbimg}</div><div class="edge"></div>
       <div class="bsafe"><div class="bname">{esc(c['name'])}</div>
         <div class="q">{esc(c['quote'])}</div>

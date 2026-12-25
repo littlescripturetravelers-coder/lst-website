@@ -85,7 +85,7 @@ def make(slug, words_file=None, force=False):
              "stats": {k.upper(): max(1, min(10, int(s.get(k, 5)))) for k in ("courage", "wisdom", "compassion", "curiosity")},
              "foot": f"WEEK {week} · NIGHT {nt}" if week and nt else night.get("publish_date", ""),
              "quote": w.get("quote", ""), "scripture": w.get("scripture", ""), "travels": w.get("travels", ""),
-             "lesson": w.get("lesson", ""), "ask": w.get("ask", ""), "guide": False, "art": pics[pi]["file"]}
+             "lesson": w.get("lesson", ""), "ask": w.get("ask", ""), "guide": False, "whole": True, "art": pics[pi]["file"]}
         for side, html in (("front", BF.front(c)), ("back", BF.back(c))):
             (tmp / f"{i:02d}-{side}.html").write_text(f"<!doctype html><meta charset=utf-8><style>{BF.FONT_CSS}{BF.CSS}</style>{html}", encoding="utf-8")
         made.append(c)
