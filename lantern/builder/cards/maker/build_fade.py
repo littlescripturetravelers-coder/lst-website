@@ -119,7 +119,7 @@ def front(c):
     # whole (the card keeps its colours) instead of cutting "the character" out and losing the rest (Gabriel, 25 Dec 2026)
     portrait = k in ("guide", "angel") and not c.get("whole")
     if portrait:
-        cut = prepare(c["art"], "portrait"); pw, ph = fit(cut, 640, 560)
+        cut = c.get("art_cut") or prepare(c["art"], "portrait"); pw, ph = fit(cut, 640, 560)   # art_cut: a ready cut-out from raw/library.json
         picimg = (f'<div class="glow" style="top:{750-ph-40}px"></div>'
                   f'<img class="pic hem" style="width:{pw}px;height:{ph}px;left:{(822-pw)//2}px;top:{750-ph}px" src="data:image/png;base64,{b64(cut)}">')
     else:
@@ -143,7 +143,7 @@ def back(c):
     a = jpg64(c["art"])
     portrait = k in ("guide", "angel") and not c.get("whole")
     if portrait:
-        cut = prepare(c["art"], "portrait"); tw, th = fit(cut, 520, 290)
+        cut = c.get("art_cut_back") or c.get("art_cut") or prepare(c["art"], "portrait"); tw, th = fit(cut, 520, 290)
         thumbimg = (f'<div class="glow sm" style="top:{390-th-20}px"></div>'
                     f'<img class="thumb hem" style="width:{tw}px;height:{th}px;left:{(822-tw)//2}px;top:{390-th}px" src="data:image/png;base64,{b64(cut)}">')
     else:

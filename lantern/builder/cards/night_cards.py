@@ -86,6 +86,8 @@ def make(slug, words_file=None, force=False):
              "foot": f"WEEK {week} · NIGHT {nt}" if week and nt else night.get("publish_date", ""),
              "quote": w.get("quote", ""), "scripture": w.get("scripture", ""), "travels": w.get("travels", ""),
              "lesson": w.get("lesson", ""), "ask": w.get("ask", ""), "guide": False, "whole": True, "art": pics[pi]["file"]}
+        la = library_art(w["name"]) if c["kind"] in ("angel", "guide") else None
+        if la: c.update(art=la["sheet"], art_cut=la["front"], art_cut_back=la["back"], whole=False)   # kept art, cut out, never one of the night's pictures
         for side, html in (("front", BF.front(c)), ("back", BF.back(c))):
             (tmp / f"{i:02d}-{side}.html").write_text(f"<!doctype html><meta charset=utf-8><style>{BF.FONT_CSS}{BF.CSS}</style>{html}", encoding="utf-8")
         made.append(c)
@@ -109,6 +111,17 @@ def make(slug, words_file=None, force=False):
     shutil.rmtree(tmp)
     print(f"  {slug}: {len(made)} card(s): " + ", ".join(c["name"] for c in made))
     return rec
+
+LIBRARY = HERE / "maker" / "raw" / "library.json"
+def library_art(name):
+    """Art kept for a character the picture books rarely show (maker/raw/library.json): the sheet, a ready cut-out, a head for the back."""
+    try: lib = json.load(open(LIBRARY, encoding="utf-8"))
+    except Exception: return None
+    n = str(name or "").lower()
+    for e in lib:
+        if any(m in n for m in e.get("match", [])):
+            return {k: str(LIBRARY.parent / e[k]) for k in ("sheet", "front", "back")}
+    return None
 
 def index():
     nights = []
