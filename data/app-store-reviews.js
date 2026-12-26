@@ -5,9 +5,9 @@ window.LST_APP_STORE = {
  "url": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173",
  "reviewsUrl": "https://apps.apple.com/us/app/little-scripture-travelers/id6793999173?see-all=reviews",
  "rating": 5.0,
- "count": 9,
+ "count": 10,
  "byCountry": {
-  "us": 9
+  "us": 10
  },
  "reviews": [
   {
@@ -59,5 +59,5 @@ window.LST_APP_STORE = {
    "version": "1.0.2"
   }
  ],
- "updated": "2026-12-14"
+ "updated": "2026-12-26"
 };
