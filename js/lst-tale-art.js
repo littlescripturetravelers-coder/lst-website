@@ -29,6 +29,13 @@
         bt.addEventListener("click", function () { [].forEach.call(host.querySelectorAll(".tl-artpick button"), function (x) { x.classList.toggle("mp-btn-gold", x === bt); }); show(have[i]); });
       });
       show(have[0]);
+      /* another night: the stories are written a month ahead (27 Dec 2026), so any night up to then can be picked */
+      var pick = document.createElement("label"); pick.style.cssText = "display:block;margin:10px 4px 0;font-size:.9rem";
+      pick.innerHTML = 'Another night (the stories are written a month ahead): <input type="date" class="tl-artday" style="font:inherit;border-radius:8px;padding:3px 6px">';
+      host.appendChild(pick);
+      pick.querySelector("input").addEventListener("change", function (e) { var v = e.target.value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+        tale(v).then(function (t) { if (!t) { box.innerHTML = "<p style=\"margin:.4rem 4px\">That night&rsquo;s animal story is not written yet.</p>"; return; }
+          [].forEach.call(host.querySelectorAll(".tl-artpick button"), function (x) { x.classList.remove("mp-btn-gold"); }); show(t); }); });
     });
   }
   function artPanel(p, t) {

@@ -9,6 +9,7 @@ on:
       date: { description: "Night (YYYY-MM-DD); empty = today in Denver", required: false, default: "" }
       force: { description: "Write and record it again even if it is there", type: boolean, default: false }
       record_again: { description: "Keep the words; record them again (the storyteller performer)", type: boolean, default: false }
+      ahead: { description: "Write every animal story a month ahead (no date needed; a few a run)", type: boolean, default: false }
 jobs:
   tale:
     runs-on: ubuntu-latest
@@ -21,7 +22,9 @@ jobs:
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force }}
           AGAIN: ${{ inputs.record_again }}
+          AHEAD: ${{ inputs.ahead }}
         run: |
+          if [ "$AHEAD" = "true" ]; then curl -sS -X POST "$SUPABASE_URL/functions/v1/night-tale" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{"ahead":31,"max":12}'; echo; exit 0; fi
           D="${DATE:-$(TZ=America/Denver date +%F)}"
           echo "night $D"
           Q="$SUPABASE_URL/rest/v1/night_tales?publish_date=eq.$D&select=status,title,animal,hero,score,chars,seconds,voice_model,updated_at,error"
