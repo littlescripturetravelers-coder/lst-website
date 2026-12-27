@@ -2213,3 +2213,11 @@ Levi: "place the story into the app and on the website and have it act like all 
 - kids.html: a gold "The Greatest Gift of All" tile from Nov 15 to Jan 10 (js/lst-kids.js `SPECIALS`, `specialsNow()`, act "special:<id>").
 - books.html: the Christmas Special panel (`#christmas-special`, green) above December; js/lst-special-links.js swaps its "coming soon" buttons for Amazon links once story.json's `amazon` holds them (amazon.*, amzn.to, a.co only).
 - A new special: a folder in the app's www/specials/, a line in SPECIALS here and in the app, a panel on books.html.
+
+## 53. Readable words, links, page labels and search titles (27 Dec 2026)
+Levi: "fix the four problems on my live website now." All of it is in tools/seo_build.py, so the daily job keeps it.
+- **Readable words** (`put_block()`, `<!-- SEO:WORDS -->`): sample.html, bedtime-stories.html and lullaby.html are drawn by scripts, so a reader without scripts found them empty. sample.html now carries the free night's own words (`#story-words`, read from lantern/children-are-a-gift/; the full-screen book still covers it, so visitors see no change). bedtime-stories.html lists every story's title and scripture inside `#lst-bedtime`, and lullaby.html says what it is and names the newest songs inside `#lst-open`; the page's script replaces both when it draws.
+  Never put a member's story text or lyrics in these blocks. If the free night changes, change `FREE_NIGHT` too.
+- **Links**: the "For Families" footer column now also links bible-bedtime-stories.html, bedtime-stories.html and spiritual-tracker.html (nothing linked to them before).
+- **Page labels** (`PLAIN_LD`, `plain_ld()`): the 16 public pages without structured data now have it. books.html lists only the books marked `available` in its own list; subscribe.html carries the same Product and prices as the home page (`subscription_ld()`).
+- **Titles and descriptions**: descriptions are 160 characters or fewer, and titles fit Google's width (about 580 px at 20 px Arial, which matters more than a 60-character count). Keep both limits for new pages.

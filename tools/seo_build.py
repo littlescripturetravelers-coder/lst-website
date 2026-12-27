@@ -19,6 +19,7 @@ What it does
   4. Adds a visible "Questions parents ask" block to the three home-page files.
   5. Adds a "For Families" link column to every page footer (internal links).
   6. Writes sitemap.xml, robots.txt and llms.txt.
+  7. Puts readable words in the three pages that scripts draw (sample, bedtime-stories, lullaby).
 
 Rules it keeps (see HANDOFF.md):
   * index.html, index-default.html, index-july.html get identical changes (they are swapped).
@@ -65,7 +66,7 @@ FAQ_HOME = [
 HUBS = {
  "come-follow-me-for-kids.html": dict(
    title="Come, Follow Me for Kids — Nightly Bedtime Scripture Stories",
-   desc="Come, Follow Me for kids made simple: a short scripture bedtime story every night, matched to this year's reading, with a lullaby and three questions for parents. Free for 7 days.",
+   desc="Come, Follow Me for kids made simple: a short scripture bedtime story every night from this year's reading, with a lullaby and parent questions.",
    eyebrow="COME, FOLLOW ME FOR KIDS",
    h1="Come, Follow Me for Kids, one bedtime story at a time",
    lede="This year's Come, Follow Me reading, told as a short bedtime story your little one can follow. A new night is waiting every morning by 5 AM, so the family's study becomes the last thing your child hears before sleep.",
@@ -88,7 +89,7 @@ HUBS = {
    kw="Come, Follow Me for kids"),
  "bible-stories-for-kids.html": dict(
    title="Bible Stories for Kids — A New Bedtime Bible Story Every Night",
-   desc="Short Bible stories for kids ages 3–8, told gently for bedtime: Psalms, Isaiah, Esther, Daniel, Ruth and more. A new story, lullaby and parent guide every night. Try 7 days free.",
+   desc="Short Bible stories for kids ages 3–8, told gently for bedtime: Esther, Daniel, Ruth and more. A new story and lullaby every night. Try 7 days free.",
    eyebrow="BIBLE STORIES FOR KIDS",
    h1="Bible stories for kids, told softly enough for bedtime",
    lede="One short Bible story every night, in the smallest words that still carry the meaning. Written for children ages three to eight, with a lullaby to sing and a few questions to talk about.",
@@ -110,7 +111,7 @@ HUBS = {
    kw="Bible stories for kids"),
  "lds-parenting.html": dict(
    title="LDS Parenting — Teaching Kids the Gospel at Bedtime",
-   desc="Gentle LDS parenting help for Latter-day Saint families: a nightly Come, Follow Me bedtime story, family testimony questions, and articles on teaching little ones to feel the Spirit.",
+   desc="Gentle LDS parenting help: a nightly Come, Follow Me bedtime story, family testimony questions, and articles on teaching little ones to feel the Spirit.",
    eyebrow="LATTER-DAY SAINT PARENTING",
    h1="LDS parenting help for the hardest, holiest ten minutes of the day",
    lede="Teaching little children the gospel does not need a lesson plan. It needs a story, a quiet moment, and a parent willing to share what they know is true.",
@@ -131,7 +132,7 @@ HUBS = {
    kw="LDS parenting", blog=True),
  "christian-parenting.html": dict(
    title="Christian Parenting — Raising Kids Who Love God's Word",
-   desc="Christian parenting help for busy families: a ten-minute Bible bedtime story every night, a short parent devotional, and articles on raising children with deep roots of faith.",
+   desc="Christian parenting help for busy families: a ten-minute Bible bedtime story every night, a short parent devotional, and articles on raising kids in faith.",
    eyebrow="CHRISTIAN PARENTING",
    h1="Christian parenting that starts with a story at bedtime",
    lede="You do not have to be a Bible scholar to raise a child who loves God's Word. You need a few quiet minutes, a good story, and your own heart in the room.",
@@ -152,7 +153,7 @@ HUBS = {
    kw="Christian parenting", blog=True),
  "homeschool-bible-stories.html": dict(
    title="Homeschool Bible & Scripture Stories for Kids — Daily & Gentle",
-   desc="A gentle daily Bible and scripture time for homeschool families with little ones: a short story, a lullaby, printables and study pages, plus a parent devotional. LDS and Christian editions.",
+   desc="Gentle daily Bible and scripture time for homeschool families: a short story, a lullaby, printables and a parent devotional. LDS and Christian editions.",
    eyebrow="FOR HOMESCHOOL FAMILIES",
    h1="A daily scripture story your homeschool can build on",
    lede="Homeschool families already know the best lessons start with a story. Little Scripture Travelers gives you one every day, ready by 5 AM, for morning time, quiet time or bedtime.",
@@ -173,8 +174,8 @@ HUBS = {
    list_title="Every daily scripture story so far",
    kw="Homeschool Bible stories"),
  "scripture-study-for-parents.html": dict(
-   title="Daily Scripture Study & Devotional for Parents — The Morning Lantern",
-   desc="A daily scripture study and devotional for busy moms and dads: Quick, Medium or Deep, ready by 5 AM, with three questions to ponder. Come, Follow Me (LDS) and Christian editions.",
+   title="Daily Scripture Study for Parents — The Morning Lantern",
+   desc="Daily scripture study for busy moms and dads: Quick, Medium or Deep, ready by 5 AM, with three questions to ponder. LDS and Christian editions.",
    eyebrow="FOR MOMS & DADS",
    h1="A daily scripture study for grown-ups, in five minutes or fifty",
    lede="The Morning Lantern is a daily devotional and scripture study for parents. It is waiting by 5 AM on the same scripture your child hears at bedtime, so your study and theirs meet at the end of the day.",
@@ -201,7 +202,7 @@ HUBS = {
    kw="Scripture study for parents", blog=True),
  "kids-technology-by-age.html": dict(
    title="Kids & Screen Time by Age: A Faith-Filled Parent Guide",
-   desc="How to use technology with your kids at every age, from babies to teens: what pediatricians recommend now (the AAP's 5 Cs and WHO limits), plus simple ways to keep faith and family at the center.",
+   desc="How to use technology with your kids at every age, babies to teens: what pediatricians recommend now, and simple ways to keep faith and family first.",
    eyebrow="TECHNOLOGY & YOUR CHILD",
    h1="Kids and technology, age by age",
    lede="Phones, tablets, TV and AI tools are part of family life now. Here is what pediatricians actually recommend at each age, in plain words, and a few simple ways to keep screens serving your family instead of the other way around.",
@@ -249,8 +250,8 @@ HUBS = {
    ],
    list_title="", kw="Kids and technology by age"),
  "family-history-for-kids.html": dict(
-   title="Family History for Kids — Family Stories, Journals & Activities That Build Faith",
-   desc="Family history for kids, made simple: tell your family's stories at bedtime, record grandparents, keep a child's journal, place ancestors on a Bible timeline, and save it all beside the scriptures. For LDS and Christian families.",
+   title="Family History for Kids — Stories, Journals & Activities",
+   desc="Family history for kids, made simple: tell family stories at bedtime, record grandparents, keep a child's journal, and place ancestors on a timeline.",
    eyebrow="FAMILY HISTORY & FAMILY STORIES FOR KIDS",
    h1="Family history for kids starts with the stories you tell tonight",
    lede="Your child does not need a pedigree chart to love family history. They need to hear the stories: how Grandma kept going, how a prayer was answered, how you came to know the Savior. Write them down, and they last.",
@@ -290,8 +291,8 @@ HUBS = {
    list_title="Recent scripture stories to pair with a family story",
    kw="Family history for kids"),
  "questions-to-ask-grandparents.html": dict(
-   title="60 Questions Kids Can Ask Grandparents — Family Story Interview (Printable)",
-   desc="Sixty simple questions children ages 3 and up can ask grandparents, grouped by childhood, growing up, family, faith and advice, with tips to record the answers and keep them as family history.",
+   title="60 Questions Kids Can Ask Grandparents (Printable)",
+   desc="Sixty simple questions kids can ask grandparents about childhood, family and faith, with tips to record the answers and keep them as family history.",
    eyebrow="FAMILY STORY QUESTIONS",
    h1="60 questions kids can ask Grandma and Grandpa",
    lede="The best family history interview is a child on a grandparent's lap asking one question. Pick two or three, press record on your phone, and let the stories come.",
@@ -323,8 +324,8 @@ HUBS = {
    ],
    list_title="", kw="Questions to ask grandparents"),
  "teaching-kids-virtues.html": dict(
-   title="Teaching Kids Virtues: Scripture Stories for Kindness, Courage & More",
-   desc="How to teach kids honesty, kindness, courage, patience and 32 more virtues with short scripture stories. Find the story that fits what your child needs today, from the Virtue Library.",
+   title="Teaching Kids Virtues Through Short Scripture Stories",
+   desc="Teach kids honesty, kindness, courage, patience and 32 more virtues with short scripture stories. Find the story that fits what your child needs today.",
    eyebrow="TEACHING KIDS VIRTUES",
    h1="Teaching kids virtues, one scripture story at a time",
    lede="When your child is struggling to share, to tell the truth or to be brave, a story teaches what a lecture can't. The Virtue Library sorts every Little Scripture Travelers story by the virtue it teaches, so you can find the right one tonight.",
@@ -348,7 +349,7 @@ HUBS = {
    list_title="", kw="Teaching kids virtues"),
  "bible-coloring-pages-for-kids.html": dict(
    title="Bible Coloring Pages for Kids — Color Online or Print the Book",
-   desc="Scripture and Bible coloring pages for kids: every night's story picture as a coloring page. Color online with a bucket, pencil, brush and crayons, or print the month's coloring book.",
+   desc="Scripture and Bible coloring pages for kids: every night's story picture as a coloring page. Color online, or print the month's coloring book.",
    eyebrow="BIBLE COLORING PAGES",
    h1="Bible coloring pages for kids, a new picture every night",
    lede="Every night's Little Scripture Travelers story comes with its picture as a coloring page. Color it right on the screen, or print the whole month's coloring book and color at the kitchen table.",
@@ -369,8 +370,8 @@ HUBS = {
    list_title="Every night's coloring page so far",
    kw="Bible coloring pages"),
  "come-follow-me-printables.html": dict(
-   title="Come Follow Me & Bible Printables for Kids — Crosswords, Quizzes, Tests",
-   desc="Printable Come, Follow Me and Bible activities for kids: story book pages, crossword puzzles, multiple choice quizzes, history tests, weekly charts, song words and coloring books, all as Letter PDFs.",
+   title="Come, Follow Me & Bible Printables for Kids",
+   desc="Printable Come, Follow Me and Bible activities for kids: story pages, crossword puzzles, quizzes, history tests, weekly charts, songs and coloring books.",
    eyebrow="PRINTABLES",
    h1="Come, Follow Me and Bible printables for kids and families",
    lede="Every night's scripture story comes with things to print: the story book pages, the song words, crossword puzzles, quizzes and tests, ready on Letter paper with the answers on the last page.",
@@ -399,7 +400,7 @@ HUBS = {
    list_title="", kw="Come, Follow Me printables"),
  "bible-quiz-and-flashcards.html": dict(
    title="Bible Quiz & Flashcards for Kids — Like Quizlet, for Scripture",
-   desc="Bible and scripture flashcards, quizzes and tests for kids and homeschool families: Flashcards, Learn, Match and a graded Test for each story month and history period. Make your own sets and print.",
+   desc="Bible and scripture flashcards, quizzes and tests for kids and homeschool families. Learn, match and test by story month, or make your own sets.",
    eyebrow="BIBLE QUIZZES & FLASHCARDS",
    h1="Bible quizzes and flashcards, like Quizlet for your family's scripture study",
    lede="Study & Tests turns the month's scripture stories and every period of the Sacred World Timeline into flashcards, games and tests, and keeps track of each person's progress.",
@@ -423,8 +424,8 @@ HUBS = {
    ],
    list_title="", kw="Bible quiz and flashcards"),
  "emotional-regulation-for-kids.html": dict(
-   title="Emotional Regulation for Kids — The Five Stones, Taught Through Scripture",
-   desc="Help young children name big feelings and calm down with the Five Stones (Spot, Name, Find, Fork, Calm), practiced every night inside a short scripture bedtime story.",
+   title="Emotional Regulation for Kids — The Five Stones",
+   desc="Help young children name big feelings and calm down with the Five Stones (Spot, Name, Find, Fork, Calm), practiced every night in a scripture story.",
    eyebrow="FEELINGS & EMOTIONAL REGULATION",
    h1="Teaching little kids to handle big feelings, one bedtime story at a time",
    lede="Every Little Scripture Travelers story has a Feeling Moment. Inside it, your child walks the same five small steps every night, the Five Stones, until handling a big feeling becomes a habit.",
@@ -448,8 +449,8 @@ HUBS = {
    ],
    list_title="", kw="Emotional regulation for kids"),
  "read-along-bible-stories.html": dict(
-   title="Read-Along Bible Stories for Kids — Hear Every Word, See Every Word",
-   desc="Scripture bedtime stories read aloud in a warm voice while each word lights up as it is spoken, so young children hear the word and see the word. Slow it to half speed for beginning readers.",
+   title="Read-Along Bible Stories for Kids — Every Word Lights Up",
+   desc="Scripture bedtime stories read aloud while each word lights up, so young children hear it and see it. Slow it to half speed for beginning readers.",
    eyebrow="READ-ALONG STORIES",
    h1="Hear the word, see the word: read-along scripture stories",
    lede="Tap the headphones on any Little Scripture Travelers story and a warm voice reads it to your child, one page at a time. As each word is said, that one word lights up gold and is underlined, so little eyes follow the words, not only the pictures.",
@@ -485,7 +486,7 @@ HUBS = {
    list_title="", kw="Read-along Bible stories for kids"),
  "bible-apps-for-kids.html": dict(
    title="Bible & Scripture Apps for Kids — An Honest Comparison (2026)",
-   desc="A fair side-by-side look at Bible and scripture apps for young children: Bible App for Kids, Superbook, Gospel for Kids, Gospel Library, We Believe, RHH Lifted, Abide, Hallow and Little Scripture Travelers. Price, faith and what kids get, in each maker's own words.",
+   desc="A fair side-by-side look at Bible and scripture apps for young children: price, faith and what kids get, in each maker's own words.",
    eyebrow="BIBLE APPS FOR KIDS, COMPARED",
    h1="Bible and scripture apps for kids: an honest comparison",
    lede="There are good apps for teaching children the scriptures, and the best one depends on your family. Here is what each one offers, in its maker's own words, so you can choose.",
@@ -494,8 +495,8 @@ HUBS = {
    faq=[('What is the best free Bible app for kids?', "Several strong apps are completely free. Bible App for Kids (Life.Church and OneHope) and Superbook Kids Bible (CBN) are free for any Christian family; Gospel for Kids and Gospel Library are free from The Church of Jesus Christ of Latter-day Saints. The best one depends on your child's age and your faith tradition."), ('What is a good scripture app for Latter-day Saint (LDS) kids?', "The Church's own Gospel for Kids and Gospel Library apps are free. Independent options include We Believe (free daily devotionals), RHH Lifted (a paid weekly Come, Follow Me plan) and Little Scripture Travelers (a nightly Come, Follow Me bedtime story, read aloud, with a parent devotional)."), ('What makes Little Scripture Travelers different?', "Four consistent little characters, the Travelers, show children how to live each scripture lesson in their own day; every story names a feeling and shows how to make a good choice with it; parent prompts help parents tell their own stories, testimony and ancestors' stories; and parents get a morning study on the same scripture their children hear that night. It also comes as paperback books and printables."), ('Is there a Bible app that reads stories aloud at bedtime?', 'Bible App for Kids narrates its stories; Abide and Hallow have bedtime stories for children; Little Scripture Travelers reads a new scripture picture book aloud every night with each word lit as it is read, and ends with a lullaby.'), ('How did you decide what to say about each app?', "Every fact comes from the app's own App Store listing or its maker's website, read on 20 November 2026, and each is linked. We make Little Scripture Travelers, so please write to us if anything is wrong and we will correct it.")],
    list_title="", kw="Bible apps for kids"),
  "family-scrapbook.html": dict(
-   title="Digital Family Scrapbook — Turn Handwriting Into a Font & Print Family Books",
-   desc="A digital family scrapbook for faith-filled families: make memories from your photos, turn a loved one's handwriting into a font with Handwriting Twin, and gather it into real printed family books.",
+   title="Digital Family Scrapbook — Turn Handwriting Into a Font",
+   desc="A digital scrapbook for families of faith: make memories from photos, turn a loved one's handwriting into a font, and print real family books.",
    eyebrow="SCRAPBOOK & FAMILY BOOKS",
    h1="A family scrapbook in your own handwriting",
    lede="Make a memory from your photos, write it in a loved one's own handwriting, and gather it all into a family book you can hold. It lives right beside your family's stories and journal.",
@@ -520,13 +521,14 @@ HUBS = {
 META = {
  "index.html": ("Scripture Bedtime Stories for Kids | Little Scripture Travelers",
    "A new scripture bedtime story, lullaby and parent study every night. Come, Follow Me (LDS) and Christian editions, for kids ages 3–8. Try 7 days free."),
- "subscribe.html": ("Plans & Free Trial — $6.99/mo or $49/yr | Little Scripture Travelers",
+ "subscribe.html": ("Plans & 7-Day Free Trial | Little Scripture Travelers",
    "Start with 7 days free. Then $6.99 a month or $49 a year for a new scripture bedtime story, lullaby and Morning Lantern every night. Cancel anytime."),
  "bible-bedtime-stories.html": ("Bedtime Bible Stories for Little Children (Ages 3–8)",
+   "One short Bible story every night for children three to eight, in the smallest words that still carry the meaning. Ten quiet minutes. Read one free."),
+ "bedtime-stories.html": ("Every Scripture Bedtime Story for Kids, Book by Book",
    None),
- "bedtime-stories.html": ("Every Scripture Bedtime Story, Book by Book | Little Scripture Travelers", None),
- "books.html": ("Illustrated Scripture Story Books for Kids | Little Scripture Travelers",
-   "Illustrated scripture story books for little children: Old and New Testament, Book of Mormon and Church History volumes, in Kindle and paperback on Amazon."),
+ "books.html": ("Illustrated Scripture Story Books for Kids Ages 3–8",
+   "Illustrated scripture story books for little children, in Kindle and paperback on Amazon. Old Testament books are out now, with more volumes coming."),
  "travelers.html": ("Meet Beau, Scout, Willow & Wren | Little Scripture Travelers",
    "Meet the four Little Scripture Travelers (Beau the Brave, Scout the Seeker, Willow the Warm and Wren the Wonderer) who guide every bedtime scripture story."),
  "travelers-lullaby.html": (None,
@@ -534,9 +536,26 @@ META = {
  "our-story.html": ("Our Story — How a Utah Dad Started Little Scripture Travelers", None),
  "watch.html": ("Watch Scripture Stories for Kids | Little Scripture Travelers", None),
  "blog.html": ("LDS & Christian Parenting Blog | Little Scripture Travelers", None),
- "sample.html": (None, None),
- "timeline.html": ("Bible Timeline for Kids & Families — Free Interactive Map of History",
-   "A free interactive Bible and world history timeline: see when and where every scripture story happened on a map, how it points to Christ, and add your own family history. No account needed."),
+ "sample.html": (None,
+   "One whole bedtime scripture story, free to read with no sign-up: the pictures, the words, and something to do together afterwards."),
+ "timeline.html": ("Free Interactive Bible Timeline for Kids & Families",
+   "A free interactive Bible and world history timeline: see when and where each scripture story happened, and add your family history. No account needed."),
+ "spiritual-tracker.html": (None,
+   "A free 28-night checklist for LDS and Christian families. Track your scripture bedtime routine: story, lullaby, parent testimony and prayer together."),
+ "timeline-explore.html": (None,
+   "An interactive Sacred World Timeline for families: the gospel story, world history, prophecy and your own family history, from Adam and Eve to today."),
+ "tonight.html": (None,
+   "The Morning Lantern: tonight's scripture devotional for parents, in Quick, Medium or Deep, with questions to ponder before bedtime."),
+ "virtue-library.html": (None,
+   "A searchable catalog of the virtues taught in our scripture stories. Look up what your child needs today and find the stories that teach it."),
+ "blog-feeling-path.html": (None,
+   "Helping your child name a feeling, then keep walking home. A look at the emotional heart of every story: what it is, why I built it, and the research."),
+ "blog-gospel-library-companion.html": ("The One Thing the Gospel Library Can't Do for Your Kids",
+   "The Gospel Library and The Friend are extraordinary, but there is one thing they were never built to do for our children. Here is the gap we made this to fill."),
+ "blog-holy-ghost.html": ("Teaching Your Child to Recognize the Spirit", None),
+ "blog-quietest-revolution.html": ("The Quietest Revolution Starts at Bedtime", None),
+ "blog-scripture-last-thing.html": ("When Scripture Is the Last Thing Kids Hear at Night", None),
+ "blog-scripture-routine.html": ("How to Start a Scripture Bedtime Routine on Busy Nights", None),
 }
 META["index-default.html"] = META["index.html"]
 META["index-july.html"] = META["index.html"]
@@ -636,6 +655,15 @@ def faq_ld(faq):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
 
+def subscription_ld():
+    return {"@type": "Product", "name": "Little Scripture Travelers subscription",
+            "description": "A new scripture bedtime story, lullaby and Morning Lantern parent study every night. First 7 days free.",
+            "brand": {"@id": SITE + "/#org"}, "image": OG_IMG,
+            "offers": [
+              {"@type": "Offer", "name": "Monthly", "price": "6.99", "priceCurrency": "USD", "url": SITE + "/subscribe.html#plans", "availability": "https://schema.org/InStock"},
+              {"@type": "Offer", "name": "Yearly", "price": "49.00", "priceCurrency": "USD", "url": SITE + "/subscribe.html#plans", "availability": "https://schema.org/InStock"}]}
+
+
 def home_ld():
     return jsonld({"@context": "https://schema.org", "@graph": [
         ORG,
@@ -646,12 +674,7 @@ def home_ld():
          "description": "Bedtime scripture stories for families: a new story, lullaby and parent study every night.",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
          "publisher": {"@id": SITE + "/#org"}},
-        {"@type": "Product", "name": "Little Scripture Travelers subscription",
-         "description": "A new scripture bedtime story, lullaby and Morning Lantern parent study every night. First 7 days free.",
-         "brand": {"@id": SITE + "/#org"}, "image": OG_IMG,
-         "offers": [
-           {"@type": "Offer", "name": "Monthly", "price": "6.99", "priceCurrency": "USD", "url": SITE + "/subscribe.html#plans", "availability": "https://schema.org/InStock"},
-           {"@type": "Offer", "name": "Yearly", "price": "49.00", "priceCurrency": "USD", "url": SITE + "/subscribe.html#plans", "availability": "https://schema.org/InStock"}]},
+        subscription_ld(),
         faq_ld(FAQ_HOME),
     ]})
 
@@ -723,7 +746,149 @@ def page_ld(page, title, desc):
             {"@type": "CollectionPage", "name": h["title"], "description": h["desc"], "url": SITE + "/" + page,
              "isPartOf": {"@id": SITE + "/#site"}, "publisher": {"@id": SITE + "/#org"}},
             crumbs, faq_ld(h["faq"])]})
+    if page in PLAIN_LD:
+        return plain_ld(page, title, desc)
     return ""
+
+
+# Public pages that are not home, topic or blog posts: (schema.org type, breadcrumb name)
+PLAIN_LD = {
+ "bedtime-stories.html": ("CollectionPage", "All bedtime stories"),
+ "bible-bedtime-stories.html": ("WebPage", "Bedtime Bible stories"),
+ "blog.html": ("Blog", "Blog"),
+ "books.html": ("CollectionPage", "Books"),
+ "lullaby.html": ("WebPage", "Tonight's lullaby"),
+ "our-story.html": ("AboutPage", "Our story"),
+ "sample.html": ("WebPage", "Free sample story"),
+ "spiritual-tracker.html": ("WebPage", "28-night family tracker"),
+ "subscribe.html": ("WebPage", "Plans and free trial"),
+ "timeline-explore.html": ("WebPage", "Explore the timeline"),
+ "timeline.html": ("WebPage", "Bible timeline"),
+ "tonight.html": ("WebPage", "The Morning Lantern"),
+ "travelers-lullaby.html": ("WebPage", "A Little Travelers' Lullaby"),
+ "travelers.html": ("AboutPage", "Meet the Travelers"),
+ "virtue-library.html": ("CollectionPage", "Virtue Library"),
+ "watch.html": ("CollectionPage", "Watch"),
+}
+
+
+def amazon_books():
+    """The books that are really for sale, read from the list books.html itself draws from."""
+    s = open("books.html", encoding="utf-8").read()
+    out = []
+    for m in re.finditer(r"\{\s*status:\s*'available',\s*title:\s*'((?:[^'\\\\]|\\\\.)*)'([^}]*)\}", s):
+        f = dict(re.findall(r"(\w+):\s*'([^']*)'", m.group(2)))
+        links = [(k, f.get(v)) for k, v in (("Paperback", "amazonHardcover"), ("EBook", "amazonKindle")) if f.get(v)]
+        if links:
+            out.append((m.group(1).replace("\\'", "'"), f.get("coverImage", ""), links))
+    return out
+
+
+def plain_ld(page, title, desc):
+    kind, crumb = PLAIN_LD[page]
+    url = SITE + "/" + page
+    main = {"@type": kind, "@id": url + "#page", "url": url, "name": html.unescape(title), "description": html.unescape(desc or ""),
+            "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Little Scripture Travelers"},
+            "publisher": {"@id": SITE + "/#org"}}
+    graph = [ORG, main]
+    if page == "books.html":
+        items = [{"@type": "ListItem", "position": i, "item": {
+                    "@type": "Book", "name": name, "author": {"@type": "Person", "name": "Levi Lewis"}, "inLanguage": "en",
+                    **({"image": SITE + "/" + img} if img else {}),
+                    "workExample": [{"@type": "Book", "name": name, "bookFormat": "https://schema.org/" + fmt, "url": u} for fmt, u in links]}}
+                 for i, (name, img, links) in enumerate(amazon_books(), 1)]
+        if items:
+            main["mainEntity"] = {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}
+    if page == "subscribe.html":
+        graph.append(subscription_ld())
+    if page == "blog.html":
+        main["blogPost"] = [{"@type": "BlogPosting", "headline": t[:110], "url": SITE + "/" + f,
+                             "author": {"@type": "Person", "name": "Levi Lewis"}} for f, t, d in blog_posts()]
+    if page == "sample.html":
+        main["isAccessibleForFree"] = True
+    graph.append({"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": crumb, "item": url}]})
+    return jsonld({"@context": "https://schema.org", "@graph": graph})
+
+
+# ---------------------------------------------------------------- words a search engine can read
+# Three pages draw their content with scripts, so without a script they were empty. The words below are the
+# SAME ones the page shows a visitor, taken from the same files; never add anything here a visitor cannot get.
+FREE_NIGHT = "children-are-a-gift"   # the night sample.html opens; free for everyone
+
+
+def put_block(s, name, block, where):
+    """Put block at `where` ('in:<div id>' = inside an empty mount div, replaced when the page's script draws; 'before-footer')."""
+    s = re.sub(r"\n?[ \t]*<!-- SEO:%s -->[\s\S]*?<!-- /SEO:%s -->\n?" % (name, name), "", s)
+    block = f"\n<!-- SEO:{name} -->\n{block}\n<!-- /SEO:{name} -->\n"
+    if where.startswith("in:"):
+        mount = f'<div id="{where[3:]}">'
+        if s.count(mount) != 1:
+            print("static words not placed:", where, file=sys.stderr)
+            return s
+        return s.replace(mount, mount + block)
+    i = s.find('<footer class="site-footer"')
+    return s[:i].rstrip() + "\n" + block + "\n  " + s[i:] if i > 0 else s
+
+
+def sample_words():
+    """The free night's own words, from its picture book."""
+    try:
+        s = open(f"lantern/{FREE_NIGHT}/{FREE_NIGHT}.html", encoding="utf-8").read()
+        story = json.JSONDecoder().raw_decode(s, s.index("const STORY = ") + len("const STORY = "))[0]
+    except Exception as e:
+        print("free story not read:", e, file=sys.stderr)
+        return ""
+    out, told = [], False
+    for b in story["beats"]:
+        if b["type"] not in ("story", "moment"):
+            continue
+        if b.get("heading"):
+            out.append(f"<h3>{b['heading']}</h3>")
+        elif b["type"] == "story" and not told:
+            out.append("<h3>The story</h3>")
+            told = True
+        out += [f"<p>{t}</p>" for t in b.get("text") or []]
+        if b.get("stones"):
+            out.append("<ul>" + "".join(f"<li><strong>{k.title()}:</strong> {v}</li>" for k, v in b["stones"]) + "</ul>")
+        if b.get("list"):
+            out.append("<ul>" + "".join(f"<li>{t}</li>" for t in b["list"]) + "</ul>")
+    return (f'<section class="mp-body" id="story-words"><div class="mp-in"><h2>The words of {E(story["title"])}</h2>'
+            f'<p>From {E(story["reference"])}. This is the whole story in the picture book above.</p>' + "\n".join(out) + "</div></section>")
+
+
+def shelf_words(lib):
+    """Every story's title and scripture: the same public list the shelf shows. No story text."""
+    books = {}
+    for x in lib["stories"]:
+        books.setdefault((x.get("book") or 0, x.get("bookTitle") or "", x.get("month") or ""), []).append(x)
+    out = []
+    for (n, name, month), xs in sorted(books.items()):
+        xs.sort(key=lambda x: ((x.get("week") or 0), (x.get("night") or 0)))
+        out.append(f"<h2>{E(name)}</h2><p>{E(month)} &middot; {len(xs)} stories</p><ul>" + "".join(
+            f'<li>{E(x["title"])}' + (f' ({E(x["scripture"])})' if x.get("scripture") else "") + "</li>" for x in xs) + "</ul>")
+    return "\n".join(out)
+
+
+def lullaby_words(all_nights):
+    """What the page is, and the newest songs by name. The lyrics come with the subscription, so they are not here."""
+    songs = []
+    for n in all_nights:
+        try:
+            t = json.load(open(f"lantern/{n['slug']}/lullaby.json", encoding="utf-8")).get("title")
+        except Exception:
+            continue
+        if t:
+            songs.append(f'<li>{E(t)} (from the story {E(n["title"])}, {E(n.get("scripture", ""))})</li>')
+        if len(songs) == 14:
+            break
+    return ('<h2>A new bedtime lullaby with every story</h2>'
+            '<p>Every night of Little Scripture Travelers comes with its own lullaby, written for that night\'s scripture story, '
+            'with the words to sing. You can play it on repeat with a sleep timer that fades out. '
+            'The lullabies come with the subscription, and the first seven days are free.</p>'
+            + (f"<h2>The newest lullabies</h2><ul>{''.join(songs)}</ul>" if songs else "")
+            + '<p><a href="sample.html">Read a whole night free</a> or <a href="subscribe.html#plans">see the plans</a>.</p>')
 
 
 # ---------------------------------------------------------------- body inserts
@@ -733,6 +898,8 @@ FOOTER_COL = """<!-- SEO:FOOTER -->
         <ul role="list">
           <li><a href="come-follow-me-for-kids.html">Come, Follow Me for Kids</a></li>
           <li><a href="bible-stories-for-kids.html">Bible Stories for Kids</a></li>
+          <li><a href="bible-bedtime-stories.html">Bedtime Bible Stories</a></li>
+          <li><a href="bedtime-stories.html">All Our Bedtime Stories</a></li>
           <li><a href="lds-parenting.html">LDS Parenting</a></li>
           <li><a href="christian-parenting.html">Christian Parenting</a></li>
           <li><a href="homeschool-bible-stories.html">For Homeschool Families</a></li>
@@ -748,6 +915,7 @@ FOOTER_COL = """<!-- SEO:FOOTER -->
           <li><a href="emotional-regulation-for-kids.html">Big Feelings: The Five Stones</a></li>
           <li><a href="family-scrapbook.html">Family Scrapbook</a></li>
           <li><a href="read-along-bible-stories.html">Read-Along Stories</a></li>
+          <li><a href="spiritual-tracker.html">28-Night Family Tracker</a></li>
           <li><a href="bible-apps-for-kids.html">Bible Apps for Kids, Compared</a></li>
           <li><a href="sample.html">Read a Free Story</a></li>
         </ul>
@@ -988,6 +1156,12 @@ def main():
         rest = add_footer(rest)
         if page.startswith("index"):
             rest = home_faq(rest)
+        if page == "sample.html" and sample_words():
+            rest = put_block(rest, "WORDS", sample_words(), "before-footer")
+        if page == "bedtime-stories.html" and LIB:
+            rest = put_block(rest, "WORDS", shelf_words(LIB), "in:lst-bedtime")
+        if page == "lullaby.html":
+            rest = put_block(rest, "WORDS", lullaby_words(all_nights), "in:lst-open")
         new = head + rest
         if new != s:
             open(page, "w", encoding="utf-8").write(new)
@@ -1067,6 +1241,9 @@ Made by Little Scripture Travelers Bedtime Stories, LLC (founder Levi Lewis, Mon
 - [Read-along Bible stories]({SITE}/read-along-bible-stories.html): every story read aloud with each word lit as it is spoken, 0.5x to 2x, and what the research says
 - [Family scrapbook]({SITE}/family-scrapbook.html): photo memories, Handwriting Twin (your handwriting as a font), printed family books
 - [Bible and scripture apps for kids, compared]({SITE}/bible-apps-for-kids.html): an honest comparison of Bible App for Kids, Superbook, Gospel for Kids, Gospel Library, We Believe, RHH Lifted, Abide, Hallow and Little Scripture Travelers, in each maker's own words
+- [Bedtime Bible stories]({SITE}/bible-bedtime-stories.html): what a night looks like, for a family new to it
+- [Every bedtime story, book by book]({SITE}/bedtime-stories.html): the whole list of stories with their scriptures
+- [28-night family tracker]({SITE}/spiritual-tracker.html): a free checklist for building a scripture bedtime habit
 - [Free sample story]({SITE}/sample.html): a whole night free, nothing to join
 - [Plans and free trial]({SITE}/subscribe.html)
 - [Meet the Travelers]({SITE}/travelers.html): Beau the Brave, Scout the Seeker, Willow the Warm, Wren the Wonderer
