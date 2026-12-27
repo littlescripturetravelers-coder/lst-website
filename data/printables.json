@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-27T13:04:26.325Z",
+ "updated": "2026-12-27T19:25:39.713Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-the-light-of-the-world",
+   "type": "story",
+   "title": "The Light of the World",
+   "nightLabel": "Week 4 · Night 5",
+   "download": "OldTestament_Story_TheLightOfTheWorld_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 4,
+   "night": 26,
+   "date": "2026-12-28",
+   "story": "the-light-of-the-world",
+   "ref": "Isaiah 9:2; Luke 2:9; John 8:12",
+   "storyId": "ot-b12-w4n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-light-of-the-world/printables/story.pdf?v=aa525407f4",
+     "pages": 5,
+     "bytes": 1049614
+    },
+    "christian": {
+     "url": "/lantern/the-light-of-the-world/printables/story-christian.pdf?v=aa525407f4",
+     "pages": 5,
+     "bytes": 1049686
+    }
+   },
+   "thumb": "/lantern/the-light-of-the-world/printables/story.jpg?v=aa525407f4",
+   "src": "aa525407f42659d285342a1292d43f98e6bbb37a15c58fe3d4f73eb469af1b20",
+   "updated": "2026-12-27",
+   "created": "2026-12-27",
+   "stored": "aa525407f42659d285342a1292d43f98e6bbb37a15c58fe3d4f73eb469af1b20"
+  },
+  {
+   "id": "song-the-light-of-the-world",
+   "type": "song",
+   "title": "One Little Light",
+   "storyTitle": "The Light of the World",
+   "download": "OldTestament_Song_OneLittleLight_Letter.pdf",
+   "volume": "ot",
+   "volumeLabel": "Old Testament",
+   "book": 12,
+   "week": 4,
+   "night": 26,
+   "date": "2026-12-28",
+   "story": "the-light-of-the-world",
+   "ref": "Isaiah 9:2; Luke 2:9; John 8:12",
+   "storyId": "ot-b12-w4n5",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-light-of-the-world/printables/song.pdf?v=8be09d5a22",
+     "pages": 1,
+     "bytes": 35822
+    }
+   },
+   "thumb": "/lantern/the-light-of-the-world/printables/song.jpg?v=8be09d5a22",
+   "src": "8be09d5a229004dd22eab9b989bee6181f8e69f8c760f827fc75494d593613fd",
+   "updated": "2026-12-27",
+   "created": "2026-12-27",
+   "stored": "8be09d5a229004dd22eab9b989bee6181f8e69f8c760f827fc75494d593613fd"
+  },
   {
    "id": "story-heavenly-fathers-lamb",
    "type": "story",
