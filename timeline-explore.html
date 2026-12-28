@@ -2289,6 +2289,8 @@ function tonightKey(){
     /* February's book starts on Feb 4 (Levi, 23 Dec 2026): Night N on Feb 3 + N, Night 28 on March 3 */
     else if(d.getFullYear()===2027 && d.getMonth()===1){ M="February"; N=d.getDate()-3; }
     else if(d.getFullYear()===2027 && d.getMonth()===2 && d.getDate()<=3){ M="February"; N=d.getDate()+25; }
+    /* March's book starts on March 4 (Levi, 27 Dec 2026): Night N on March 3 + N, Night 28 on March 31 */
+    else if(d.getFullYear()===2027 && d.getMonth()===2){ M="March"; N=d.getDate()-3; }
     for(var i=0;i<LST_BOOKS.length;i++){ var bk=LST_BOOKS[i]; if(bk&&bk.month===M&&((bk.n>12)===nt)){ var n=bk.nights&&bk.nights[N-1]; return n?nightId(bk,n):null; } }
   }catch(e){}
   return null;
