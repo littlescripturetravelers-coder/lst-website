@@ -17,7 +17,8 @@
     { t: 'Morning by Morning', m: 'November 2026', s: '2026-10-29', e: '2026-12-02' },
     { t: 'We Have Waited for Him', m: 'December 2026', s: '2026-12-03', e: '2026-12-30' },
     { t: 'Come and See!', m: 'January 2027', s: '2026-12-31', e: '2027-02-03' },
-    { t: 'Let Your Light Shine!', m: 'February 2027', s: '2027-02-04', e: '2027-03-03' }
+    { t: 'Let Your Light Shine!', m: 'February 2027', s: '2027-02-04', e: '2027-03-03' },
+    { t: 'Come unto Me', m: 'March 2027', s: '2027-03-04', e: '2027-03-31' }
   ];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function E(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
