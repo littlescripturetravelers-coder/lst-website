@@ -63,7 +63,7 @@
   function client() { var a = window.LSTAuth; return a && a.client && a.client(); }
   function whenReady(fn, n) { var c = client(); if (c || (n || 0) > 40) return fn(c); setTimeout(function () { whenReady(fn, (n || 0) + 1); }, 150); }
   /* TONIGHT'S TRAVELER ADVENTURE (Levi, 27 Dec 2026: "These need to be added to the daily morning lantern and for the kids section as
-     well"): animal-book.html?date=<d>&adventure=1, the same reader as the app's openAdventureBook(): the twelve pages, the pictures, the
+     well"): animal-book.html?date=<d>&adventure=1, the same reader as the app's openAdventureBook(): the ten pictures one a page (two a page only in the printed books), the
      recording when there is one, and the grown-ups' three questions last. lst_adventure_public answers only once Levi turns it on. */
   function adventureRow(a) {
     var R = a.recordings || {}, rec = R.one && R.one.status === "ready" ? R.one : R.cast && R.cast.status === "ready" ? R.cast : null;
