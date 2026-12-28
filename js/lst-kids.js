@@ -55,12 +55,14 @@
   /* what one night has, asked once while the page is open */
   function have(d) {
     if (HAS[d]) return HAS[d];
-    var p = HAS[d] = { done: false, tale: null, coloring: null, words: null, cards: null, chart: null };
+    var p = HAS[d] = { done: false, tale: null, adv: null, coloring: null, words: null, cards: null, chart: null };
     var c = sb();
     var jobs = [
       c ? c.from("night_tales").select("publish_date,title,audio_url,times_url,seconds,status,voice_name,image_url").eq("publish_date", d).eq("status", "ready").maybeSingle()
         .then(function (r) { p.tale = r && r.data && r.data.audio_url ? r.data : null;
           if (p.tale && c.rpc) return c.rpc("lst_tale_source", { d: d }).then(function (s) { s = s && s.data; if (s && s.title && p.tale) p.tale.source = { title: s.title, scripture: s.scripture || "" }; }, function () {}); }, function () {}) : null,
+      /* Tonight's Traveler Adventure: answers only once Levi turns it on for families (lst_settings adventure_public) */
+      c && c.rpc ? c.rpc("lst_adventure_public", { d: d }).then(function (r) { p.adv = r && r.data && r.data.title ? r.data : null; }, function () {}) : null,
       c ? c.from("night_coloring").select("pages,words,title").eq("publish_date", d).maybeSingle()
         .then(function (r) { var ps = r && r.data && r.data.pages; p.coloring = ps && ps.length ? ps : null;
           var n = NIGHTS.filter(function (x) { return x.date === d; })[0] || {}; p.words = wordsOf(r && r.data && r.data.words, (r && r.data && r.data.title) || n.title); }, function () {}) : null,
@@ -89,6 +91,7 @@
       tile("t-teal", "music", "The Song", "Sing along", "song") +
       tile("t-lilac", "moon", "The Lantern Lullaby", "For sleepy time", "lullaby") +
       (h.tale ? tile("t-peach", "paw", "Animal Story", h.tale.title || "", "talebook") : "") +
+      (h.adv ? tile("t-teal", "compass", "Traveler Adventure", h.adv.title || "", "adventure") : "") +
       /* SPECIAL STORIES (Levi, 24 Dec 2026): the Christmas Special in its season, as the app's Kids page */
       specialsNow(d).map(function (sp) { return tile("t-gold", "gift", sp.title, sp.kind, "special:" + sp.id) + tile("t-lilac", "music", "The Christmas Lullaby", "The Greatest Gift Lullaby", "xmaslullaby"); }).join("") +
       /* TONIGHT'S ANIMAL PICTURE BOOK (Levi, 15 Dec 2026, as the app's) */
@@ -142,13 +145,14 @@
   function act(kind) {
     var d = DATE || tonight(), h = have(d), q = "?date=" + encodeURIComponent(d);
     if (kind.indexOf("special:") === 0) { kidStar("tale", kind, d); return sheet("animal-book.html?special=" + encodeURIComponent(kind.slice(8)), "A Christmas Special"); }
-    if (kind !== "coloring") kidStar(kind === "talebook" ? "tale" : kind === "xmaslullaby" ? "lullaby" : kind, d, d);
+    if (kind !== "coloring") kidStar(kind === "talebook" || kind === "adventure" ? "tale" : kind === "xmaslullaby" ? "lullaby" : kind, d, d);
     if (kind === "words") window.onLSTWordSpelled = function (w) { kidStar("spell", d + "#" + String(w).toLowerCase(), d); };
     if (kind === "story") return sheet("story.html" + q, "The Story");
     if (kind === "song") return sheet("lullaby.html" + q, "The Song");
     if (kind === "lullaby") return sheet("lullaby.html?which=lantern", "The Lantern Lullaby");
     if (kind === "xmaslullaby") return sheet("lullaby.html?which=christmas", "The Christmas Lullaby");
     if (kind === "talebook" && h.tale) return sheet("animal-book.html" + q, "Animal Picture Book");
+    if (kind === "adventure" && h.adv) return sheet("animal-book.html" + q + "&adventure=1", "Traveler Adventure");
     if (kind === "tale" && h.tale) { if (window.LSTStoryVoice && window.LSTStoryVoice.tale) window.LSTStoryVoice.tale(h.tale); return; }
     if (kind === "coloring" && h.coloring) { if (h.coloring.length === 1) return color(0); COLOR_OPEN = !COLOR_OPEN; draw(); return; }
     if (kind === "cards" && h.cards) return sheet("cards.html" + q, "Character Cards");

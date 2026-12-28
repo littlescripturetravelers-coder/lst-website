@@ -314,7 +314,9 @@
     var tale = (sb && date) ? sb.from("night_tales").select("publish_date,title,animal,hero,audio_url,times_url,seconds,status,voice_name,image_url")
       .eq("publish_date", date).eq("status", "ready").maybeSingle().then(function (r) { return r && r.data && r.data.audio_url ? r.data : null; }, function () { return null; }) : Promise.resolve(null);
     /* the Lantern asks only for the animal story: nothing else is fetched for it (21 Dec 2026) */
-    if (only) return (EXTRAS[key] = Promise.all([tale, null, null, null]));
+    /* Tonight's Traveler Adventure: answers only once Levi turns it on for families (lst_settings adventure_public) */
+    var adv = (sb && sb.rpc && date) ? sb.rpc("lst_adventure_public", { d: date }).then(function (r) { return r && r.data && r.data.title ? r.data : null; }, function () { return null; }) : Promise.resolve(null);
+    if (only) return (EXTRAS[key] = Promise.all([tale, null, null, null, adv]));
     var cards = fetch("data/cards.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { return ((j && j.nights) || []).filter(function (x) { return x.date === date; })[0] || null; }, function () { return null; });
     /* this week's story chart (Levi, 4 Dec 2026: "the story chart for the week should also be included in the tonight's
@@ -324,7 +326,7 @@
     /* tonight's coloring pages and words (Levi, 4 Dec 2026), night_coloring */
     var col = (sb && date) ? sb.from("night_coloring").select("pages,words,title").eq("publish_date", date).maybeSingle()
       .then(function (r) { return (r && r.data) || null; }, function () { return null; }) : Promise.resolve(null);
-    return (EXTRAS[key] = Promise.all([tale, cards, chart, col]));
+    return (EXTRAS[key] = Promise.all([tale, cards, chart, col, adv]));
   }
   function extraBtn(ico, title, sub, href) {
     return '<a class="tl-resbtn" href="' + esc(href || "#") + '"' + (href ? "" : ' role="button"') + '><span class="tl-ri">' + ico + "</span><span><b>" + title + "</b>" +
@@ -353,6 +355,7 @@
       if (only) html = tale ? '<span class="tl-tale">' + extraBtn("&#128062;", "Tonight&rsquo;s Animal Story",
         (tale.title || "") + " · read by " + (tale.voice_name || "Levi") + (tale.seconds ? " · about " + Math.max(1, Math.round(tale.seconds / 60)) + " min" : ""),
         "animal-book.html?date=" + encodeURIComponent(date)) + "</span>" : "";
+      if (a[4]) html += '<span class="tl-adv">' + extraBtn("&#129517;", "Tonight&rsquo;s Traveler Adventure", (a[4].title || "") + " · a read-aloud adventure", "animal-book.html?date=" + encodeURIComponent(date) + "&adventure=1") + "</span>";
       if (!only && cn && cn.cards && cn.cards.length) html += extraBtn("&#127183;", "Tonight&rsquo;s Character Cards",
         cn.cards.length + " card" + (cn.cards.length === 1 ? "" : "s") + " from tonight’s story · tap to flip, print", "cards.html?date=" + encodeURIComponent(date));
       /* the owner's picture prompt is not here (Levi, 4 Dec 2026: "I don't want that there"): My Account, Owner (js/lst-tale-art.js) */

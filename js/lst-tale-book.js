@@ -5,7 +5,7 @@
    from the night's Animal Story Book (lst_tale_pages), else the story's paragraphs two to a page; the corner headphones play the
    night's own recording (js/lst-story-voice.js tale()), lighting each word on the page and turning it with the voice. */
 (function () {
-  var q = new URLSearchParams(location.search), DATE = q.get("date") || "", BACK = q.get("back") || "", SPECIAL = (q.get("special") || "").toLowerCase();
+  var q = new URLSearchParams(location.search), DATE = q.get("date") || "", BACK = q.get("back") || "", SPECIAL = (q.get("special") || "").toLowerCase(), ADV = q.get("adventure") === "1";
   /* SPECIAL STORIES (Levi, 24 Dec 2026, the Christmas Special "The Greatest Gift of All"): animal-book.html?special=<id> opens
      the app's own special (app specials/<id>/story.json: pages, pictures, Aerisita's recording and word times) in this same
      reader, open to anyone; no night and no sign-in needed. */
@@ -21,6 +21,7 @@
     var beats = [{ type: "cover", img: pics.cover || t.image_url || null, alt: "Cover picture for “" + title + "”", audio: null }];
     pages.forEach(function (txt, i) { beats.push({ type: "story", img: pics[String(i + 1)] || null, alt: pics[String(i + 1)] ? "Picture " + (i + 1) + " of " + title : "", text: txt.map(esc), audio: null }); });
     beats.push({ type: "end", audio: null });
+    if (t.adventure) return { id: "adv-" + t.publish_date, night: "Tonight’s Traveler Adventure", title: esc(title), reference: "", sub: "", sig: "Traveler Adventures &middot; read by " + esc(t.voice_name || "Aerisita"), beats: beats };
     if (t.special) return { id: "special-" + t.publish_date, night: esc(t.kind || "A Special Story"), title: esc(title), reference: "", sub: esc(t.sub || ""), sig: "Scripture Travelers Specials &middot; read by " + esc(t.voice_name || "Aerisita"), beats: beats };
     return { id: "tale-" + t.publish_date, night: "Tonight’s Animal Story", title: esc(title), reference: "", sub: subOf(t), sig: "Animal Stories &middot; read by " + esc(t.voice_name || "Levi"), beats: beats };
   }
@@ -61,8 +62,29 @@
   function goBack() { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: "lst:kids-back" }, location.origin); return; } catch (e) {} } location.href = backUrl(); }
   function client() { var a = window.LSTAuth; return a && a.client && a.client(); }
   function whenReady(fn, n) { var c = client(); if (c || (n || 0) > 40) return fn(c); setTimeout(function () { whenReady(fn, (n || 0) + 1); }, 150); }
+  /* TONIGHT'S TRAVELER ADVENTURE (Levi, 27 Dec 2026: "These need to be added to the daily morning lantern and for the kids section as
+     well"): animal-book.html?date=<d>&adventure=1, the same reader as the app's openAdventureBook(): the twelve pages, the pictures, the
+     recording when there is one, and the grown-ups' three questions last. lst_adventure_public answers only once Levi turns it on. */
+  function adventureRow(a) {
+    var R = a.recordings || {}, rec = R.one && R.one.status === "ready" ? R.one : R.cast && R.cast.status === "ready" ? R.cast : null;
+    function wd(p) { return (p.paragraphs || []).map(function (q) { return (q.segments || []).map(function (x) { return P(x.text); }).filter(Boolean).join(" "); }).filter(Boolean); }
+    var pages = (a.pages || []).map(function (p) { return { text: wd(p) }; });
+    if ((a.questions || []).length) pages.push({ text: ["Talk about it with your grown-up:"].concat(a.questions.map(function (q, i) { return (i + 1) + ". " + q; })) });
+    var paras = []; (a.pages || []).forEach(function (p) { paras = paras.concat(wd(p)); });
+    return { t: { publish_date: a.publish_date || DATE, adventure: true, title: a.title, image_url: (a.pics || {}).cover || "", audio_url: rec ? rec.audio_url : "", times_url: rec ? rec.times_url || "" : "", voice_name: rec ? rec.voice_name || "Aerisita" : "Aerisita", paragraphs: paras },
+      bk: { pages: pages, pics: a.pics || {} } };
+  }
+  function openAdventure() {
+    whenReady(function (c) {
+      if (!c) { say("Sign in to read tonight’s Traveler Adventure."); return; }
+      Promise.all([c.rpc("lst_adventure_public", { d: DATE }).then(function (r) { return r && r.data; }), fetch("tale-book.html").then(function (r) { if (!r.ok) throw new Error("page"); return r.text(); })])
+        .then(function (got) { if (!got[0] || !got[0].title) { say("That night’s Traveler Adventure is not here yet."); return; } show.tpl = got[1]; var r = adventureRow(got[0]); show(r.t, r.bk); })
+        .catch(function () { say("The picture book could not open. Check the connection."); });
+    });
+  }
   function open() {
     if (SPECIAL) return openSpecial();
+    if (ADV && /^\d{4}-\d{2}-\d{2}$/.test(DATE)) return openAdventure();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) { say("Pick a night on the Kids page first."); return; }
     whenReady(function (c) {
       if (!c) { say("Sign in to read tonight’s animal story."); return; }

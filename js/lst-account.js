@@ -123,6 +123,7 @@
         (isAdmin ? row("Owner &middot; Tonight&rsquo;s Picture Prompt", '<div id="ac-tale-art"></div>') : "") +
         (isAdmin ? row("Owner &middot; Coloring Page Prompts", '<div id="ac-coloring"></div>') : "") +
         (isAdmin ? row("Owner &middot; Book Studio", '<p style="margin:0 0 8px">Every character, picture, prompt and book file in one place. Type to find anything, copy batch prompts, bring in your old files.</p><div id="ac-studio"><button type="button" class="mp-btn mp-btn-gold" id="ac-bs-open">Open the Book Studio</button> <a class="mp-btn" href="studio.html">My books, each on its own page</a></div>') : "") +
+        (isAdmin ? row("Owner &middot; Traveler Adventure Books", '<p style="margin:0 0 8px">Every month of the New Testament year: each night\'s adventure, its parent questions, the batch picture prompts with a place for each picture, and the Amazon inside and cover PDFs.</p><a class="mp-btn mp-btn-gold" href="adventure-books.html?m=njan">Open the month books</a>') : "") +
         (isAdmin ? row("Owner &middot; Animal Story Books", '<div id="ac-tale-books"><button type="button" class="mp-btn mp-btn-gold" id="ac-tb-open">Open Animal Story Books</button></div>') : "") +
       "</div>" +
 
