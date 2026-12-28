@@ -70,6 +70,8 @@
     function wd(p) { return (p.paragraphs || []).map(function (q) { return (q.segments || []).map(function (x) { return P(x.text); }).filter(Boolean).join(" "); }).filter(Boolean); }
     var pages = (a.pages || []).map(function (p) { return { text: wd(p) }; });
     if ((a.questions || []).length) pages.push({ text: ["Talk about it with your grown-up:"].concat(a.questions.map(function (q, i) { return (i + 1) + ". " + q; })) });
+    /* the grown-up's own two (Levi, 28 Dec 2026): their story or testimony, and an ancestor's */
+    if ((a.grownup || []).length) pages.push({ text: ["For you, the grown-up: tell your child a story of your own."].concat(a.grownup.map(function (q, i) { return (i ? "A family story: " : "Your story: ") + q; })) });
     var paras = []; (a.pages || []).forEach(function (p) { paras = paras.concat(wd(p)); });
     return { t: { publish_date: a.publish_date || DATE, adventure: true, title: a.title, image_url: (a.pics || {}).cover || "", audio_url: rec ? rec.audio_url : "", times_url: rec ? rec.times_url || "" : "", voice_name: rec ? rec.voice_name || "Aerisita" : "Aerisita", paragraphs: paras },
       bk: { pages: pages, pics: a.pics || {} } };
