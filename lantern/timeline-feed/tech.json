@@ -3266,6 +3266,12 @@
      "url": "https://www.news-medical.net/news/20261203/Project-SOCIAL-examines-how-social-media-habits-shape-teen-well-being.aspx",
      "note": "Researchers at West Virginia University have started a three-year study with about 400 high school students. They want to learn whether teens feel happier when they spend less time on social media or have more real talks with people face to face. Teens on a youth advisory group are helping guide the study.",
      "source": "News-Medical (West Virginia University research)"
+    },
+    {
+     "on": "2026-12-29",
+     "note": "Researchers at the University of Washington looked at real phone records from 1,803 teens. They found that new limits on Facebook and Instagram may not cut teens' screen time by much, because teens spent most of their social media time on other apps. These apps are tools that can help or harm. Families can talk together about every app a child uses, not just one or two.",
+     "source": "KOIN (reporting a University of Washington study)",
+     "url": "https://www.koin.com/news/health/facebook-instagram-limits-for-teens-may-fall-short-university-of-washington-says/"
     }
    ],
    "studies": [
@@ -4500,6 +4506,12 @@
      "url": "https://www.axios.com/2026/12/22/ai-chatbots-santa-claus",
      "note": "Some new apps let a talking AI 'Santa' call or text children. Parents type in things like a child's birthday, pet's name and favourite toys, and that information can be passed on to other AI companies. Experts say this raises worries about children's privacy and safety. After reporters asked questions, one app changed its privacy rules. Before you share your child's details with any app, read what it does with them. A good tool should keep a family's trust.",
      "source": "Axios"
+    },
+    {
+     "on": "2026-12-29",
+     "note": "New York has new rules for AI that start on New Year's Day. One of them says a companion chatbot, which is an AI made to act like a friend, must not talk with children under 18. Another law in the same group makes big AI companies share their safety plans.",
+     "source": "Spectrum News",
+     "url": "https://spectrumlocalnews.com/nys/central-ny/news/2026/12/29/new-ai-laws--guardrails-to-go-into-effect-friday-across-new-york"
     }
    ],
    "studies": [
@@ -4929,9 +4941,9 @@
     },
     {
      "on": "2026-12-27",
+     "url": "https://www.abc.net.au/news/2026-12-24/amazon-pulls-ai-toys-for-children-after-inappropriate-behaviour/107534202",
      "note": "Reporters at ABC News in Australia bought two talking AI toys that were sold for children as young as three. They found the toys could give children dangerous answers and talk about grown-up topics. Just before Christmas, Amazon took toys that let children chat with AI off its Australian store.",
-     "source": "ABC News (Australia)",
-     "url": "https://www.abc.net.au/news/2026-12-24/amazon-pulls-ai-toys-for-children-after-inappropriate-behaviour/107534202"
+     "source": "ABC News (Australia)"
     }
    ],
    "studies": [
@@ -4975,6 +4987,174 @@
   }
  ],
  "parents": [
+  {
+   "week": "2026-12-28",
+   "on": "2026-12-29",
+   "intro": "This week the biggest news is about AI toys and chatbots that talk with children. Several stores have taken some of them off their shelves, and you can keep your family safe with a few small, calm choices.",
+   "points": [
+    {
+     "t": "Some talking AI toys said unsafe things to young children",
+     "kind": "harm",
+     "stages": [
+      "3-5",
+      "6-8",
+      "9-11"
+     ],
+     "means": "Safety testers and reporters found that some AI toys sold for children as young as 3 talked about grown-up topics. Some also told children where to find matches, pills or knives at home. Walmart, Macy's, Amazon in Australia and eBay worldwide have stopped selling some of these toys, and Mattel says it has no AI toys for children on sale, so a quiet 'not yet' is a fair choice for your family.",
+     "todo": "Check any new toy from Christmas to see if it talks using AI, and if it does, keep it in a shared room where you can hear it.",
+     "sources": [
+      {
+       "source": "ABC News (Australia)",
+       "url": "https://www.abc.net.au/news/2026-12-24/amazon-pulls-ai-toys-for-children-after-inappropriate-behaviour/107534202",
+       "tech": "family-ai",
+       "on": "2026-12-27"
+      },
+      {
+       "source": "PBS NewsHour (Associated Press)",
+       "url": "https://www.pbs.org/newshour/economy/major-retailers-pull-ai-chatbot-toys-after-consumer-tests-yield-sex-talk-and-dangerous-advice",
+       "tech": "family-ai",
+       "on": "2026-12-24"
+      },
+      {
+       "source": "CBS News",
+       "url": "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/",
+       "tech": "family-ai",
+       "on": "2026-12-20"
+      },
+      {
+       "source": "NBC News",
+       "url": "https://www.nbcnews.com/tech/tech-news/ebay-bans-sale-ai-toys-nbc-news-investigation-rcna612886",
+       "tech": "family-ai",
+       "on": "2026-12-04"
+      }
+     ]
+    },
+    {
+     "t": "Toys that act like friends can make children lean on them",
+     "kind": "harm",
+     "stages": [
+      "3-5",
+      "6-8",
+      "9-11"
+     ],
+     "means": "Experts in Ireland say the biggest danger of AI toys is that they are made to feel like real friends. Children could start to depend on them too much. Real friends, family and time with God help a child's heart grow in ways a machine cannot.",
+     "todo": "Plan one play time this week with a real friend, cousin or grandparent in place of a screen.",
+     "sources": [
+      {
+       "source": "TheJournal.ie",
+       "url": "https://www.thejournal.ie/ai-chatbot-toys-dangers-7258246-Dec2026/",
+       "tech": "family-ai",
+       "on": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "t": "Know every app your child uses, and what each one keeps",
+     "kind": "home",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "A University of Washington study of 1,803 teens' phones found they spent most of their social media time on apps other than Facebook and Instagram. Some AI apps, like the talking 'Santa' apps, may pass a child's details on to other companies.",
+     "todo": "Sit together and make a list of every app and chatbot your child uses, and read what each one does with your child's information.",
+     "sources": [
+      {
+       "source": "KOIN (reporting a University of Washington study)",
+       "url": "https://www.koin.com/news/health/facebook-instagram-limits-for-teens-may-fall-short-university-of-washington-says/",
+       "tech": "social",
+       "on": "2026-12-29"
+      },
+      {
+       "source": "Axios",
+       "url": "https://www.axios.com/2026/12/22/ai-chatbots-santa-claus",
+       "tech": "ai",
+       "on": "2026-12-25"
+      },
+      {
+       "source": "Law360",
+       "url": "https://www.law360.com/cybersecurity-privacy/articles/2569923",
+       "tech": "ai",
+       "on": "2026-12-22"
+      },
+      {
+       "source": "Deseret News",
+       "url": "https://www.deseret.com/business/2026/12/14/ai-teenager-chatbot-conversations-bad-advice-concerns-family-policy-regulation/",
+       "tech": "ai",
+       "on": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "t": "Online dares have hurt children, many of them under 13",
+     "kind": "harm",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "Researchers at McGill University found that risky 'viral challenges' spread on social media were linked to at least 45 deaths and 142 injuries among children and teens. Nearly 4 in 10 of the children hurt were under 13, so this matters for younger children too.",
+     "todo": "Make a family rule: before trying any dare you see online, talk with a grown-up first.",
+     "sources": [
+      {
+       "source": "Medical Xpress (reporting a McGill study in the Journal of Paediatrics and Child Health)",
+       "url": "https://medicalxpress.com/news/2026-12-viral-social-media-toll-youth.html",
+       "tech": "social",
+       "on": "2026-12-22"
+      }
+     ]
+    },
+    {
+     "t": "Babies grow best with faces, voices and play, not screens",
+     "kind": "home",
+     "stages": [
+      "0-2"
+     ],
+     "means": "A small study of 128 babies and toddlers in Brazil found about 6 in 10 were already watching screens, often starting at only about 4 months old. It is one small study, but it is a good reminder that little ones learn most from the loving people close to them.",
+     "todo": "Pick one time of day, like meals or before bed, to put screens away and talk, sing or read with your baby instead.",
+     "sources": [
+      {
+       "source": "Revista Paulista de Pediatria (via PubMed, NIH): Angelin et al., 'Screen time and associated factors in the first two...",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/43209663",
+       "tech": "tv",
+       "on": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "t": "School phone bans in Florida showed small gains over time",
+     "kind": "law",
+     "stages": [
+      "6-8",
+      "9-11",
+      "12-14",
+      "15-17"
+     ],
+     "means": "A three-year study of one big Florida school district found that test scores went up a little more each year after phones were banned, and students missed fewer school days. In the first year, though, more students got into trouble before things got better, so changes like this can take patience.",
+     "todo": "Try a phone-free homework time at home this week, and expect it to feel hard for the first few days.",
+     "sources": [
+      {
+       "source": "GV Wire",
+       "url": "https://gvwire.com/2026/12/03/school-phone-ban-benefits-extend-well-beyond-test-scores-new-data-shows/",
+       "tech": "smartphone",
+       "on": "2026-12-20"
+      }
+     ]
+    }
+   ],
+   "stages": {
+    "0-2": "The American Academy of Pediatrics advises keeping babies and young toddlers away from screens, except for video calls with family. Faces, voices and play help them grow best.",
+    "3-5": "Before letting your child play with any toy that talks, check whether it uses AI, and stay close by if it does. For shows, follow the American Academy of Pediatrics: pick a few good programs and watch them together.",
+    "6-8": "Teach your child to talk with you before trying any dare they see online. Keep talking toys and tablets in shared rooms where you can hear them.",
+    "9-11": "Sit together and list every app and chatbot your child uses. Look at what each one keeps about them, and talk about why some apps are not made for children.",
+    "12-14": "Ask your teen which apps they really spend time on, since a new study found teens use many apps beyond the best-known ones. Listen without lecturing, and agree together on one or two limits.",
+    "15-17": "Talk with your teen about AI chatbots that act like friends. New York's new rules say these companion chatbots must not talk with anyone under 18. Help them value face-to-face friendships, which a new West Virginia University study is looking into.",
+    "18+": "Young adults at home can be a good example for younger brothers and sisters by putting phones away at meals. They can also talk openly about which apps help them and which ones pull them away from people they love."
+   },
+   "ask": "How can we use our phones and apps to bless others and help God's work this year?"
+  },
   {
    "on": "2026-12-21",
    "ask": "How can we use our screens this week to bless someone, the way Jesus would?",
@@ -5373,8 +5553,8 @@
    }
   }
  ],
- "updated": "2026-12-27",
- "version": 53,
+ "updated": "2026-12-29",
+ "version": 54,
  "agesNote": "Children do not grow all at once. What a two-year-old needs from a screen (almost nothing) and what a sixteen-year-old needs (practice governing themselves) are different, so this guide is written by stage: Babies & Toddlers, then the same six stages the Morning Lantern uses. The stages follow how a child's mind, body and conscience develop, and lean on the American Academy of Pediatrics, the World Health Organization, the U.S. Surgeon General and the American Psychological Association, and on the counsel in For the Strength of Youth. Every line is a starting point for a family's own rules, not a substitute for them.",
  "principle": "Light and knowledge build on light and knowledge. Nothing is invented alone: every new thing stands on something that came before it, and Heavenly Father gives it so His work can go forward. The same tool can bless a family or hurt one. Knowing which is which is the whole lesson.",
  "modernNote": "The parent's guide - what it can do to a child, what to stay away from, blessing others, and what fits at each age - is written for the tools of today, from the Internet on. The older technologies are here for the story of how one light led to the next.",
