@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-30T14:24:46.839Z",
+ "updated": "2026-12-30T19:24:18.346Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-an-angel-in-the-temple",
+   "type": "story",
+   "title": "An Angel in the Temple",
+   "nightLabel": "Week 1 · Night 1",
+   "download": "NewTestament_Story_AnAngelInTheTemple_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 1,
+   "date": "2026-12-31",
+   "story": "an-angel-in-the-temple",
+   "ref": "Luke 1:5–25",
+   "storyId": "nt-b13-w1n1",
+   "files": {
+    "lds": {
+     "url": "/lantern/an-angel-in-the-temple/printables/story.pdf?v=81868d1a53",
+     "pages": 5,
+     "bytes": 566400
+    },
+    "christian": {
+     "url": "/lantern/an-angel-in-the-temple/printables/story-christian.pdf?v=81868d1a53",
+     "pages": 5,
+     "bytes": 566400
+    }
+   },
+   "thumb": "/lantern/an-angel-in-the-temple/printables/story.jpg?v=81868d1a53",
+   "src": "81868d1a538569c3422d5ffb3ebd97d30ba2d1a3bbc954708b4ac4e0b2dffe9a",
+   "updated": "2026-12-30",
+   "created": "2026-12-30",
+   "stored": "81868d1a538569c3422d5ffb3ebd97d30ba2d1a3bbc954708b4ac4e0b2dffe9a"
+  },
+  {
+   "id": "song-an-angel-in-the-temple",
+   "type": "song",
+   "title": "Your Prayer Is Heard",
+   "storyTitle": "An Angel in the Temple",
+   "download": "NewTestament_Song_YourPrayerIsHeard_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 1,
+   "date": "2026-12-31",
+   "story": "an-angel-in-the-temple",
+   "ref": "Luke 1:5–25",
+   "storyId": "nt-b13-w1n1",
+   "files": {
+    "lds": {
+     "url": "/lantern/an-angel-in-the-temple/printables/song.pdf?v=2cf179b56e",
+     "pages": 1,
+     "bytes": 35838
+    }
+   },
+   "thumb": "/lantern/an-angel-in-the-temple/printables/song.jpg?v=2cf179b56e",
+   "src": "2cf179b56ef602890d6d93b2a46eb9ccc60ba0c3ff40dc91463f9b11841bf6b6",
+   "updated": "2026-12-30",
+   "created": "2026-12-30",
+   "stored": "2cf179b56ef602890d6d93b2a46eb9ccc60ba0c3ff40dc91463f9b11841bf6b6"
+  },
   {
    "id": "story-we-have-waited-for-him",
    "type": "story",
