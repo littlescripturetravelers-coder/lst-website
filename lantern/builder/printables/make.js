@@ -4,7 +4,8 @@
    for now, Levi: "drop the coloring pictures for now").
 
    Makes, in the storybook design (page.html), US Letter PDFs and a small cover picture for each:
-     - every night's Story (both editions: the Christian one reads "God" for "Heavenly Father"),
+     - every night's Story (both editions; before 31 Dec 2026 the Christian one reads "God" for "Heavenly Father",
+       from then on both say "Heavenly Father": Levi, 30 Dec 2026),
        lantern/<slug>/printables/story.pdf, story-christian.pdf (only when the words differ), story.jpg
      - every night's Song (the words of its lullaby.json), lantern/<slug>/printables/song.pdf, song.jpg
      - the Lantern Lullaby, Old and New Testament, print/lullaby-ot.pdf, print/lullaby-nt.pdf
@@ -50,6 +51,7 @@ const TRAV = {
 const volumeOf = n => (+n.book >= 13 && +n.book <= 24) ? 'nt' : 'ot';
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const fileTitle = t => String(t || '').replace(/&[a-z]+;/g, '').replace(/[’'"“”]/g, '').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('');
+const FATHER_FROM = '2026-12-31';   // nights from this date keep "Heavenly Father" in both editions (NIGHTLY-RUN.md); older ones stay as printed
 const godWords = s => s.replace(/Heavenly Father’s/g, 'God’s').replace(/Heavenly Father's/g, "God's").replace(/Heavenly Father/g, 'God');
 
 function storyOf(html) {   // the picture book's STORY object, read the way the app reads it
@@ -157,7 +159,7 @@ async function render(browser, doc, pdfOut, thumbOut, page) {
       if (!S) warnings.push({ story: n.dir, date: n.publish_date, why: 'its picture book could not be read' });
       else if (!feel || feel.stones.length < 5) warnings.push({ story: n.dir, date: n.publish_date, why: 'its Five Stones are missing, so its Story printable was not made' });
       else {
-        const sj = JSON.stringify(S), chrSj = godWords(sj), two = chrSj !== sj;
+        const sj = JSON.stringify(S), swapped = godWords(sj), two = swapped !== sj, chrSj = n.publish_date >= FATHER_FROM ? sj : swapped;
         const rel = `lantern/${n.dir}/printables/`;
         const docOf = s => ({ kind: 'story', theme: T, story: s, traveler: n.traveler, travInfo: TRAV[String(n.traveler || '').toLowerCase()] || null });
         const r = await one('story-' + n.dir, sha(tpl + sj + (n.traveler || '')), [rel + 'story.pdf', rel + 'story.jpg'].concat(two ? [rel + 'story-christian.pdf'] : []), () =>

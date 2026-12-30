@@ -59,10 +59,16 @@ forgiveness or salvation, or that we must be good enough first.
   or believer's baptism, once saved always saved, the end times. Leave out what only Latter-day Saints teach: a life
   before birth, eternal marriage and temples, exaltation, ordinances as saving, Heavenly Parents, the Book of Mormon,
   modern prophets, "covenant path", "Holy Ghost" (say the Holy Spirit).
-- Words: God, Jesus, the Holy Spirit, grace, faith, the gospel, the cross, repentance, God's Word.
+- Words: Heavenly Father, Jesus, the Savior, the Holy Spirit, grace, faith, the gospel, the cross, repentance, the Bible.
+  (The lines above say "God" because they state the doctrine. On the page, follow the naming rule under Both editions.)
 
 ## Both editions
 
+- The naming rule (Levi, 30 Dec 2026, nights from 31 December 2026 on): in LST's own words the Father is "Heavenly
+  Father", never bare "God"; "the Lord" when the LORD speaks or acts in an Old Testament story; "Jesus" or "the
+  Savior" for the Son. Exact scripture and quotations keep every word, and titles such as "Son of God" and "Lamb of
+  God" stay. If a point needs the word "God" (Jesus is fully God, one God in three persons), quote the verse. Never
+  find-and-replace. The full rule is THE HEAVENLY FATHER RULE in NIGHTLY-RUN.md.
 - Never invent a scripture, a quotation, or a teaching; quote the verse when the point is fine.
 - Jesus Christ is the Son of God, our Savior and Redeemer, who died for us and rose again.
 - When a sentence could be read either way, write the true one plainly. A tired parent should never come away

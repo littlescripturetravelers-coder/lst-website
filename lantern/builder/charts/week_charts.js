@@ -15,7 +15,8 @@
    scripture, the child's own "Remember This" line from the book, and the Traveler of the Night with a star to color), and
    "Color a star each night!" with a star for every day. Everything comes from the book itself (the app's stories/<month>.html
    and its night pages), so nothing is asked of any paid service, and a week is drawn before its first night is published.
-   The Christian edition reads "God" where the book says "Heavenly Father" (week-N-c.*).
+   The Christian edition (-c) says "Heavenly Father" as the book does, for weeks from 4 Jan 2027 on (Levi, 30 Dec 2026);
+   the weeks before that read "God" there.
 
    Writes lantern/charts/<book>/week-N.pdf, week-N.jpg (1224 x 1584), week-N-thumb.jpg (and -c for the Christian edition),
    and data/charts.json, the list the app's cards page, Tonight's Resources and the website read. A chart already made is
@@ -96,7 +97,7 @@ async function readNight(href) {
 }
 
 function pageHtml(wk, nights, edition) {
-  const fx = s => edition === 'c' ? String(s).replace(/Heavenly Father/g, 'God') : s;
+  const fx = s => edition === 'c' && wk.from < '2027-01-04' ? String(s).replace(/Heavenly Father/g, 'God') : s;
   const d0 = wk.from, d1 = wk.to;
   const D = s => new Date(s + 'T12:00:00Z');
   const span = (a, b) => { const x = D(a), y = D(b); return MON[x.getUTCMonth()] + ' ' + x.getUTCDate() + '–' + (x.getUTCMonth() === y.getUTCMonth() ? '' : MON[y.getUTCMonth()] + ' ') + y.getUTCDate(); };
