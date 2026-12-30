@@ -218,7 +218,8 @@
     if (openQ === i) {
       var ta = document.getElementById("hq-text-" + i);
       if (ta) {
-        ta.addEventListener("input", function () { setDraft(q, this.value); });
+        ta.addEventListener("input", function () { setDraft(q, this.value); later(i, q, ta); });
+        ta.addEventListener("blur", function () { now(i, q, ta); });
         setTimeout(function () { try { ta.focus(); } catch (e) {} }, 40);
       }
     }
@@ -278,7 +279,37 @@
     if (save) { doSave(parseInt(save.getAttribute("data-save"), 10)); return; }
   }
 
+  /* TYPING IS ENOUGH (Levi, 30 Dec 2026: "Just typed an answer into that and it didn't save it. I don't see it under the
+     family stories section. That must be fixed so everyone can always see their family stories."): an answer is saved to
+     the account by itself a moment after the typing stops, when the box is left and when the page is left. It is the
+     question's one answer (saveAnswer replaces the same question), so the Save button afterwards keeps it once. An answer
+     marked as someone's own waits for the button, since it is saved under their name. Saves go one after another. */
+  var chain = Promise.resolve(), timers = {}, live = {};
+  function later(i, q, ta) {
+    clearTimeout(timers[i]); live[i] = { q: q, ta: ta };
+    timers[i] = setTimeout(function () { now(i, q, ta); }, 1500);
+  }
+  function now(i, q, ta) {
+    clearTimeout(timers[i]); delete live[i];
+    var body = ta ? String(ta.value || "").trim() : "";
+    if (!body || body === saved[q] || (people[q] || []).length || !signedIn()) return;
+    if (!window.LSTData || !window.LSTData.familyStories) return;
+    chain = chain.then(function () {
+      if (body === saved[q]) return;
+      return window.LSTData.familyStories.saveAnswer(night, q, body, { tags: tags[q] || [], person: "" }).then(function (r) {
+        if (r && r.error) return;
+        saved[q] = body;
+        var note = document.getElementById("hq-note-" + i);
+        if (note && ta && ta.isConnected) note.textContent = "Saved to your Family Stories.";
+      });
+    }).catch(function () {});
+  }
+  function flushAll() { Object.keys(live).forEach(function (i) { now(+i, live[i].q, live[i].ta); }); }
+  window.addEventListener("pagehide", flushAll);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") flushAll(); });
+
   function doSave(i) {
+    clearTimeout(timers[i]); delete live[i];
     var q = questionText(i);
     var ta = document.getElementById("hq-text-" + i);
     var note = document.getElementById("hq-note-" + i);
@@ -295,13 +326,16 @@
        name, so it comes back to them later rather than to you. */
     var targets = who.length ? who : [""];
 
-    var work = targets.map(function (name) {
-      return window.LSTData.familyStories.saveAnswer(night, q, body, {
-        tags: tags[q] || [], person: name
-      });
+    var run = chain.then(function () {
+      return Promise.all(targets.map(function (name) {
+        return window.LSTData.familyStories.saveAnswer(night, q, body, {
+          tags: tags[q] || [], person: name
+        });
+      }));
     });
+    chain = run.catch(function () {});
 
-    Promise.all(work).then(function (results) {
+    run.then(function (results) {
       for (var k = 0; k < results.length; k++) {
         if (results[k] && results[k].error) {
           if (note) note.textContent = results[k].error.message;
