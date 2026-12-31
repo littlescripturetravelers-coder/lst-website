@@ -646,7 +646,8 @@ def main():
         # (lst-app supabase/functions) has Aerisita perform the picture book, a voice for each Traveler, in the background
         # (narration/story/<date>-cast-t.mp3); a night already recorded is skipped, one whose words changed is recorded again.
         # About 3,100 ElevenLabs credits a night (Levi said go). LANTERN_CAST=0 leaves it out.
-        if CAST and live_night(date) and row.get("book_html"):
+        # only tonight and the nights ahead, so a big republish of old nights never spends credit on them
+        if CAST and str(date) >= (datetime.date.today() - datetime.timedelta(days=1)).isoformat() and row.get("book_html"):
             try:
                 cs, cr = http("POST", URL + "/functions/v1/story-cast", {"date": date, "force": bool(NARRATE and row["story_text"] and reword and story_changed)},
                               {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}, timeout=60)
