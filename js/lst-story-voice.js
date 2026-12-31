@@ -276,7 +276,7 @@
     if (sleepAt) SLEEPS.forEach(function (n) { if (!best && n >= left) best = n; });
     g.querySelectorAll("[data-z]").forEach(function (x) { var n = Number(x.getAttribute("data-z")); x.classList.toggle("on", sleepAt ? n === best : n === 0); });
     var v = VOICES.filter(function (x) { return x[0] === voice; })[0];
-    g.querySelector(".kd").textContent = (key && key.tale ? (key.kind || "Read by Levi") : "Read by " + (v ? v[1] : "Eli")) + (sleepAt ? " · stops in " + left + " min" : "");
+    g.querySelector(".kd").textContent = (key && key.tale ? (key.kind || "Read by Levi") : key && key.castReader ? "Read by " + key.castReader + " in many voices" : "Read by " + (v ? v[1] : "Eli")) + (sleepAt ? " · stops in " + left + " min" : "");
   }
   function say(t) { var b = bar(); b.querySelector(".msg").textContent = t || ""; var g = el("lstVoiceBig"); if (g) g.querySelector(".msg").textContent = t || ""; }
   function paint() {
@@ -396,6 +396,16 @@
       busy = true; say("Opening the story…"); paint();
       if (key.times) W.load(key.times);
       return use(key.url, at);
+    }
+    /* THE SCRIPTURE STORY IN MANY VOICES (Levi, 31 Dec 2026, as the app): Aerisita's reading, a voice for each Traveler
+       (story-cast, story/<date>-cast-t.mp3), when the night has one; else Eli or Hannah as before */
+    if (key.story && !plain && !key.noCast) {
+      var cast = BASE + "story/" + key.story + "-cast-t.mp3";
+      busy = true; say("Opening the story…"); paint();
+      return exists(cast).then(function (ok) {
+        if (ok) { key.castReader = "Aerisita"; W.load(cast.replace(/\.mp3$/, ".json")); return use(cast, at); }
+        busy = false; key.noCast = true; return play(at, plain);
+      });
     }
     var name = fileName(voice, plain); if (!name) { say("This story has no recording yet."); return; }
     var full = BASE + name;

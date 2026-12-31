@@ -341,6 +341,7 @@ def narrate(date, edition=None, force=False):
 # story ... with my voice narrating it"): night-tale (lst-app supabase/functions) writes it with Claude, rates it,
 # and records it in Levi's voice in the background; it answers at once. LANTERN_TALE=0 leaves it out.
 TALE = os.environ.get("LANTERN_TALE", "1") != "0"
+CAST = os.environ.get("LANTERN_CAST", "1") != "0"
 def tale(date):
     hdr = {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}
     status, resp = http("POST", URL + "/functions/v1/night-tale", {"date": date}, hdr, timeout=60)
@@ -618,7 +619,8 @@ def main():
             if reword and story_changed:
                 # the picture book's own reading (narration/story/<date>-<voice>.mp3, the app's and the website's
                 # headphones) read the old words: take it away, and the next tap on the headphones records it anew
-                names = [f"story/{date}-{v}{x}.mp3" for v in ("eli", "hannah") for x in ("", "-start")]
+                names = [f"story/{date}-{v}{x}.mp3" for v in ("eli", "hannah") for x in ("", "-start", "-t", "-t-start")]
+                names += [f"story/{date}-{v}-t.json" for v in ("eli", "hannah")] + [f"story/{date}-cast-t.mp3", f"story/{date}-cast-t.json"]
                 st, rp = http("DELETE", URL + "/storage/v1/object/narration", {"prefixes": names},
                               {"apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
                 print("    story voice: the old reading " + ("taken away; it is recorded again on the next play" if st == 200 else f"not taken away ({st}) {rp[:160]}"))
@@ -638,6 +640,19 @@ def main():
                 status, body = narrate(date, "christian", force=guarded)
                 if status == 200: print(f"    Christian narration: recorded")
                 else:             print(f"    Christian narration: not recorded ({status}) {body}")
+
+        # THE SCRIPTURE STORY IN MANY VOICES (Levi, 31 Dec 2026: "the scripture stories to use the different voices for the different
+        # characters and then the person that reads the story to be the same person that does the animal stories"): story-cast
+        # (lst-app supabase/functions) has Aerisita perform the picture book, a voice for each Traveler, in the background
+        # (narration/story/<date>-cast-t.mp3); a night already recorded is skipped, one whose words changed is recorded again.
+        # About 3,100 ElevenLabs credits a night (Levi said go). LANTERN_CAST=0 leaves it out.
+        if CAST and live_night(date) and row.get("book_html"):
+            try:
+                cs, cr = http("POST", URL + "/functions/v1/story-cast", {"date": date, "force": bool(NARRATE and row["story_text"] and reword and story_changed)},
+                              {"Authorization": "Bearer " + KEY, "Content-Type": "application/json"}, timeout=60)
+                print(f"    story in many voices: {cs} {str(cr)[:120]}")
+            except Exception as e:
+                print(f"    story in many voices: not asked ({e})")
 
         if TALE and live_night(date):
             status, body = tale(date)
