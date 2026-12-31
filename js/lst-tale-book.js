@@ -57,7 +57,7 @@
   }
   /* AN ANIMAL STORY OF ... (Levi, 23 Dec 2026, chosen "An animal story of…"): under the cover's title, the night's scripture
      story and its verses (lst_tale_source); not read along, since the recording does not say it */
-  function subOf(t) { var s = t && t.source; return s && s.title ? "An animal story of <i>" + esc(s.title) + "</i>" + (s.scripture ? " &middot; " + esc(s.scripture) : "") : ""; }
+  function subOf(t) { var s = t && t.source; return s && s.title ? "A symbolic animal story of <i>" + esc(s.title) + "</i>" + (s.scripture ? " &middot; " + esc(s.scripture) : "") : ""; }
   function backUrl() { return /^[a-z0-9-]+\.html(\?[^"'<>]*)?$/i.test(BACK) ? BACK : "kids.html" + (DATE ? "?date=" + encodeURIComponent(DATE) : ""); }
   function goBack() { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: "lst:kids-back" }, location.origin); return; } catch (e) {} } location.href = backUrl(); }
   function client() { var a = window.LSTAuth; return a && a.client && a.client(); }
