@@ -1,7 +1,68 @@
 {
- "updated": "2026-12-31T14:19:36.495Z",
+ "updated": "2026-12-31T19:23:15.573Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-mary-says-yes",
+   "type": "story",
+   "title": "Mary Says Yes",
+   "nightLabel": "Week 1 · Night 2",
+   "download": "NewTestament_Story_MarySaysYes_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 2,
+   "date": "2027-01-01",
+   "story": "mary-says-yes",
+   "ref": "Luke 1:26–38",
+   "storyId": "nt-b13-w1n2",
+   "files": {
+    "lds": {
+     "url": "/lantern/mary-says-yes/printables/story.pdf?v=bbe3f54342",
+     "pages": 5,
+     "bytes": 566113
+    },
+    "christian": {
+     "url": "/lantern/mary-says-yes/printables/story-christian.pdf?v=bbe3f54342",
+     "pages": 5,
+     "bytes": 566113
+    }
+   },
+   "thumb": "/lantern/mary-says-yes/printables/story.jpg?v=bbe3f54342",
+   "src": "bbe3f543429a77b041e47aa3abead6ed715d94d589cdff536ad4a0aae4dbc807",
+   "updated": "2026-12-31",
+   "created": "2026-12-31",
+   "stored": "bbe3f543429a77b041e47aa3abead6ed715d94d589cdff536ad4a0aae4dbc807"
+  },
+  {
+   "id": "song-mary-says-yes",
+   "type": "song",
+   "title": "A Brave Yes",
+   "storyTitle": "Mary Says Yes",
+   "download": "NewTestament_Song_ABraveYes_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 2,
+   "date": "2027-01-01",
+   "story": "mary-says-yes",
+   "ref": "Luke 1:26–38",
+   "storyId": "nt-b13-w1n2",
+   "files": {
+    "lds": {
+     "url": "/lantern/mary-says-yes/printables/song.pdf?v=74cee435bf",
+     "pages": 1,
+     "bytes": 36199
+    }
+   },
+   "thumb": "/lantern/mary-says-yes/printables/song.jpg?v=74cee435bf",
+   "src": "74cee435bf5c4da5dc9ba08d4b5c317f5b5f1d849a147f20195b99474ead36ab",
+   "updated": "2026-12-31",
+   "created": "2026-12-31",
+   "stored": "74cee435bf5c4da5dc9ba08d4b5c317f5b5f1d849a147f20195b99474ead36ab"
+  },
   {
    "id": "story-an-angel-in-the-temple",
    "type": "story",
