@@ -90,8 +90,9 @@ async function readNight(href) {
   const html = await get('stories/' + href); const m = html.match(/const STORY = (\{.*?\});\n/s); if (!m) return null;
   const st = JSON.parse(m[1]), beats = st.beats || [];
   const pic = (beats.find(b => b.type === 'story' && b.img) || beats.find(b => b.type === 'cover' && b.img) || beats.find(b => b.img) || {}).img || '';
-  const rem = beats.find(b => /Remember This/i.test(b.heading || ''));
-  const trav = beats.find(b => /Traveler of the Night/i.test(b.eyebrow || ''));
+  /* the 2027 book's nights keep their Remember This line and Traveler in the STORY itself (no pages for them) */
+  const rem = beats.find(b => /Remember This/i.test(b.heading || '')) || (st.remember ? { text: [st.remember] } : null);
+  const trav = beats.find(b => /Traveler of the Night/i.test(b.eyebrow || '')) || (st.traveler ? { heading: st.traveler } : null);
   const tk = trav && Object.keys(TRAV).find(k => new RegExp('^' + k, 'i').test(strip(trav.heading)));
   return { title: st.title || '', ref: st.reference || '', bookTitle: st.bookTitle || '', pic, line: rem ? shortLine(strip((rem.text || [])[0])) : '', trav: tk || '' };
 }

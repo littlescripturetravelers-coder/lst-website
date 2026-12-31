@@ -21,6 +21,7 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const LAN = path.join(ROOT, 'lantern'), OUT_INDEX = path.join(ROOT, 'data', 'printables.json');
 const PAGE = path.join(__dirname, 'page.html');
+const PAGE_2027 = path.join(__dirname, 'page-2027.html');   // the 2027 book's nights (a STORY with a subtitle): no Five Stones page
 const LULLABY_PAGE = path.join(__dirname, 'lullaby.html');   // the Lantern Lullaby's own one-page design (Levi's Canva sheet, 19 Nov 2026)
 const VERSION = '1';
 /* THE FREE PRINTABLES (Levi, 19 Nov 2026: "make it so the free samples they can print so they can test out if they like
@@ -120,6 +121,7 @@ async function render(browser, doc, pdfOut, thumbOut, page) {
   const args = process.argv.slice(2), all = args.includes('--all');
   const only = (args[args.indexOf('--only') + 1] && args.includes('--only')) ? args[args.indexOf('--only') + 1].split(',') : null;
   const tpl = sha(fs.readFileSync(PAGE, 'utf8') + VERSION).slice(0, 12);
+  const tpl27 = sha(fs.readFileSync(PAGE_2027, 'utf8') + VERSION).slice(0, 12);
   const ltpl = sha(fs.readFileSync(LULLABY_PAGE, 'utf8')).slice(0, 12);   // the lullaby look: the Lantern Lullaby AND every night's song   // the look; raise VERSION when make.js changes what goes on a page
   let index = { items: [] }; try { index = JSON.parse(fs.readFileSync(OUT_INDEX, 'utf8')); } catch (e) {}
   const prev = new Map((index.items || []).map(x => [x.id, x]));
@@ -157,13 +159,14 @@ async function render(browser, doc, pdfOut, thumbOut, page) {
     if (fs.existsSync(bookFile)) {
       const feel = S && (S.beats || []).find(b => b.type === 'moment' && Array.isArray(b.stones));
       if (!S) warnings.push({ story: n.dir, date: n.publish_date, why: 'its picture book could not be read' });
-      else if (!feel || feel.stones.length < 5) warnings.push({ story: n.dir, date: n.publish_date, why: 'its Five Stones are missing, so its Story printable was not made' });
+      else if (!S.subtitle && (!feel || feel.stones.length < 5)) warnings.push({ story: n.dir, date: n.publish_date, why: 'its Five Stones are missing, so its Story printable was not made' });
       else {
         const sj = JSON.stringify(S), swapped = godWords(sj), two = swapped !== sj, chrSj = n.publish_date >= FATHER_FROM ? sj : swapped;
         const rel = `lantern/${n.dir}/printables/`;
         const docOf = s => ({ kind: 'story', theme: T, story: s, traveler: n.traveler, travInfo: TRAV[String(n.traveler || '').toLowerCase()] || null });
-        const r = await one('story-' + n.dir, sha(tpl + sj + (n.traveler || '')), [rel + 'story.pdf', rel + 'story.jpg'].concat(two ? [rel + 'story-christian.pdf'] : []), () =>
-          [{ ed: 'lds', doc: docOf(S), pdf: rel + 'story.pdf', thumb: rel + 'story.jpg' }].concat(two ? [{ ed: 'christian', doc: docOf(JSON.parse(chrSj)), pdf: rel + 'story-christian.pdf' }] : []));
+        const NEW = !!S.subtitle, look = NEW ? PAGE_2027 : undefined;
+        const r = await one('story-' + n.dir, sha((NEW ? tpl27 : tpl) + sj + (n.traveler || '')), [rel + 'story.pdf', rel + 'story.jpg'].concat(two ? [rel + 'story-christian.pdf'] : []), () =>
+          [{ ed: 'lds', doc: docOf(S), pdf: rel + 'story.pdf', thumb: rel + 'story.jpg', page: look }].concat(two ? [{ ed: 'christian', doc: docOf(JSON.parse(chrSj)), pdf: rel + 'story-christian.pdf', page: look }] : []));
         items.push(Object.assign({ id: 'story-' + n.dir, type: 'story', title: S.title || n.title, nightLabel: (S.night || '').replace(/&middot;/g, '·'), download: `${T.file}_Story_${fileTitle(S.title || n.title)}_Letter.pdf` }, base, r));
       }
     }

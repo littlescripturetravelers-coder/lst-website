@@ -442,7 +442,7 @@
     }
     function beatTokens(st) {
       var toks = (st.beats || []).map(function () { return []; });
-      var P = function (bi, t) { var x = decode(t).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); if (!x || bi < 0) return; x.split(" ").forEach(function (w) { toks[bi].push(norm(w)); }); };
+      var P = function (bi, t) { var x = decode(t).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); if (!x || bi < 0 || /^Find it\b/i.test(x)) return;   /* "Find it:" lines are shown, never read */ x.split(" ").forEach(function (w) { toks[bi].push(norm(w)); }); };
       var cover = -1; (st.beats || []).forEach(function (b, k) { if (cover < 0 && b && b.type === "cover") cover = k; });
       P(cover, st.title); if (st.reference) P(cover, refWords(st.reference));
       (st.beats || []).forEach(function (b, bi) {
