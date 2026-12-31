@@ -21,7 +21,7 @@
     var beats = [{ type: "cover", img: pics.cover || t.image_url || null, alt: "Cover picture for “" + title + "”", audio: null }];
     pages.forEach(function (txt, i) { beats.push({ type: "story", img: pics[String(i + 1)] || null, alt: pics[String(i + 1)] ? "Picture " + (i + 1) + " of " + title : "", text: txt.map(esc), audio: null }); });
     beats.push({ type: "end", audio: null });
-    if (t.adventure) return { id: "adv-" + t.publish_date, night: "Tonight’s Traveler Adventure", title: esc(title), reference: "", sub: "", sig: "Traveler Adventures &middot; read by " + esc(t.voice_name || "Aerisita"), beats: beats };
+    if (t.adventure) return { id: "adv-" + t.publish_date, night: "Tonight’s Scripture Traveler Adventure", title: esc(title), reference: "", sub: "", sig: "Scripture Traveler Adventures &middot; read by " + esc(t.voice_name || "Aerisita"), beats: beats };
     if (t.special) return { id: "special-" + t.publish_date, night: esc(t.kind || "A Special Story"), title: esc(title), reference: "", sub: esc(t.sub || ""), sig: "Scripture Travelers Specials &middot; read by " + esc(t.voice_name || "Aerisita"), beats: beats };
     return { id: "tale-" + t.publish_date, night: "Tonight’s Animal Story", title: esc(title), reference: "", sub: subOf(t), sig: "Animal Stories &middot; read by " + esc(t.voice_name || "Levi"), beats: beats };
   }
@@ -78,9 +78,9 @@
   }
   function openAdventure() {
     whenReady(function (c) {
-      if (!c) { say("Sign in to read tonight’s Traveler Adventure."); return; }
+      if (!c) { say("Sign in to read tonight’s Scripture Traveler Adventure."); return; }
       Promise.all([c.rpc("lst_adventure_public", { d: DATE }).then(function (r) { return r && r.data; }), fetch("tale-book.html").then(function (r) { if (!r.ok) throw new Error("page"); return r.text(); })])
-        .then(function (got) { if (!got[0] || !got[0].title) { say("That night’s Traveler Adventure is not here yet."); return; } show.tpl = got[1]; var r = adventureRow(got[0]); show(r.t, r.bk); })
+        .then(function (got) { if (!got[0] || !got[0].title) { say("That night’s Scripture Traveler Adventure is not here yet."); return; } show.tpl = got[1]; var r = adventureRow(got[0]); show(r.t, r.bk); })
         .catch(function () { say("The picture book could not open. Check the connection."); });
     });
   }
