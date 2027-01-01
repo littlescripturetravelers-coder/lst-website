@@ -387,6 +387,7 @@
 <script src="js/lst-book-place.js"></script>
 <script>/* the timeline and map buttons in the book's row (js/lst-book-place.js) */
 (function(){var n=0;function t(){var P=window.LSTBookPlace;if(!P)return;var q="";try{q=new URLSearchParams(location.search).get("id")||"";}catch(e){}var E=window.LSTBookEngine,s=E&&E.story&&E.story();var id=P.idFor(q,s&&s.title);if(id&&P.add(document,id))return;if(++n<40)setTimeout(t,250);}if(document.readyState!=="loading")t();else document.addEventListener("DOMContentLoaded",t);})();</script>
+<script src="js/lst-story-pics.js"></script>
 <script src="js/lst-book.js"></script>
 </body>
 </html>

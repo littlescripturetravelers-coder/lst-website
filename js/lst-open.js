@@ -329,6 +329,7 @@
     var d = f.contentDocument || (f.contentWindow && f.contentWindow.document);
     if (!d) return;
     d.open(); d.write(n.bookHtml); d.close();
+    if (window.LSTStoryPics) window.LSTStoryPics.swapFrame(d);   /* the owner's full-size pictures (js/lst-story-pics.js, 1 Jan 2027) */
     if (window.LSTScrLinks) window.LSTScrLinks.hook(d);   /* a scripture link in the book opens where My Account says */
     var q = nightQuery(n);
     var go = function (url) { window.location.href = url; };

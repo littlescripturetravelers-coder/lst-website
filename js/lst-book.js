@@ -442,6 +442,8 @@
     window.addEventListener("orientationchange", function () { setTimeout(remeasure, 280); });
 
     STORY.beats.forEach(function (b) { if (b.img) { var im = new Image(); im.src = b.img; } });
+    /* the owner's full-size pictures (js/lst-story-pics.js, 1 Jan 2027): the page on screen drawn again with them */
+    if (window.LSTStoryPics) window.LSTStoryPics.swapStory(STORY, function () { drawSheet(sheets[front], i); drawSheet(sheets[1 - front], Math.min(i + 1, STORY.beats.length - 1)); });
   }
 
   /* --------------------------------------------------------------- the door */
