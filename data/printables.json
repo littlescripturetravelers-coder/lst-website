@@ -1,7 +1,68 @@
 {
- "updated": "2027-01-01T17:18:24.580Z",
+ "updated": "2027-01-01T19:30:59.650Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-the-baby-who-jumped-for-joy",
+   "type": "story",
+   "title": "The Baby Who Jumped for Joy",
+   "nightLabel": "Week 1 · Night 3",
+   "download": "NewTestament_Story_TheBabyWhoJumpedForJoy_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 3,
+   "date": "2027-01-02",
+   "story": "the-baby-who-jumped-for-joy",
+   "ref": "Luke 1:39–45",
+   "storyId": "nt-b13-w1n3",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-baby-who-jumped-for-joy/printables/story.pdf?v=e230dc219e",
+     "pages": 7,
+     "bytes": 809488
+    },
+    "christian": {
+     "url": "/lantern/the-baby-who-jumped-for-joy/printables/story-christian.pdf?v=e230dc219e",
+     "pages": 7,
+     "bytes": 809488
+    }
+   },
+   "thumb": "/lantern/the-baby-who-jumped-for-joy/printables/story.jpg?v=e230dc219e",
+   "src": "e230dc219ecefcd919a575d72b86799ef74dc5c69861ead5cb8131b261c85278",
+   "updated": "2027-01-01",
+   "created": "2027-01-01",
+   "stored": "e230dc219ecefcd919a575d72b86799ef74dc5c69861ead5cb8131b261c85278"
+  },
+  {
+   "id": "song-the-baby-who-jumped-for-joy",
+   "type": "song",
+   "title": "Jump for Joy",
+   "storyTitle": "The Baby Who Jumped for Joy",
+   "download": "NewTestament_Song_JumpForJoy_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 3,
+   "date": "2027-01-02",
+   "story": "the-baby-who-jumped-for-joy",
+   "ref": "Luke 1:39–45",
+   "storyId": "nt-b13-w1n3",
+   "files": {
+    "lds": {
+     "url": "/lantern/the-baby-who-jumped-for-joy/printables/song.pdf?v=3f7146c17c",
+     "pages": 1,
+     "bytes": 35881
+    }
+   },
+   "thumb": "/lantern/the-baby-who-jumped-for-joy/printables/song.jpg?v=3f7146c17c",
+   "src": "3f7146c17c719583c09ebeae7bbde1aa96986c38ce1fe126a5fbd6e9dc068f07",
+   "updated": "2027-01-01",
+   "created": "2027-01-01",
+   "stored": "3f7146c17c719583c09ebeae7bbde1aa96986c38ce1fe126a5fbd6e9dc068f07"
+  },
   {
    "id": "story-mary-says-yes",
    "type": "story",
