@@ -1,7 +1,68 @@
 {
- "updated": "2027-01-02T13:30:47.981Z",
+ "updated": "2027-01-02T19:26:56.205Z",
  "base": "https://littlescripturetravelers.com",
  "items": [
+  {
+   "id": "story-marys-thank-you-song",
+   "type": "story",
+   "title": "Mary’s Thank-You Song",
+   "nightLabel": "Week 1 · Night 4",
+   "download": "NewTestament_Story_MarysThankYouSong_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 4,
+   "date": "2027-01-03",
+   "story": "marys-thank-you-song",
+   "ref": "Luke 1:46–56",
+   "storyId": "nt-b13-w1n4",
+   "files": {
+    "lds": {
+     "url": "/lantern/marys-thank-you-song/printables/story.pdf?v=141ed88197",
+     "pages": 7,
+     "bytes": 753594
+    },
+    "christian": {
+     "url": "/lantern/marys-thank-you-song/printables/story-christian.pdf?v=141ed88197",
+     "pages": 7,
+     "bytes": 753594
+    }
+   },
+   "thumb": "/lantern/marys-thank-you-song/printables/story.jpg?v=141ed88197",
+   "src": "141ed881978d0a4fc55f470ffabe26ddf81d0c1953cf540f6adfa2fc121932c2",
+   "updated": "2027-01-02",
+   "created": "2027-01-02",
+   "stored": "141ed881978d0a4fc55f470ffabe26ddf81d0c1953cf540f6adfa2fc121932c2"
+  },
+  {
+   "id": "song-marys-thank-you-song",
+   "type": "song",
+   "title": "My Thank-You List",
+   "storyTitle": "Mary's Thank-You Song",
+   "download": "NewTestament_Song_MyThankYouList_Letter.pdf",
+   "volume": "nt",
+   "volumeLabel": "New Testament",
+   "book": 13,
+   "week": 1,
+   "night": 4,
+   "date": "2027-01-03",
+   "story": "marys-thank-you-song",
+   "ref": "Luke 1:46–56",
+   "storyId": "nt-b13-w1n4",
+   "files": {
+    "lds": {
+     "url": "/lantern/marys-thank-you-song/printables/song.pdf?v=6691963fec",
+     "pages": 1,
+     "bytes": 35857
+    }
+   },
+   "thumb": "/lantern/marys-thank-you-song/printables/song.jpg?v=6691963fec",
+   "src": "6691963fec907291bfdba7ca58c53f20c1c24cb0555794d6eb5e4afc1df2d185",
+   "updated": "2027-01-02",
+   "created": "2027-01-02",
+   "stored": "6691963fec907291bfdba7ca58c53f20c1c24cb0555794d6eb5e4afc1df2d185"
+  },
   {
    "id": "story-the-baby-who-jumped-for-joy",
    "type": "story",
